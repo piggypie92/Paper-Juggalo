@@ -1,0 +1,6 @@
+{
+  "name": "Paper Carnival — The Dark Carnival Gallery",
+  "description": "A modular Paper Mario-inspired 2.5D Dark Carnival gallery and theatrical turn-based battle sandbox featuring all 7 First Deck Joker's Card Star Spirits, Milenko-era Violent J Tattle commentary, and a live Customization Studio.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

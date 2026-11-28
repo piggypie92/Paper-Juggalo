@@ -1,0 +1,75 @@
+{
+  "pillars": {
+    "pm64": {
+      "starSpiritCount": 7,
+      "startingHp": 20,
+      "startingFp": 10,
+      "turnBasedActionCommands": true
+    },
+    "ttyd": {
+      "paperDollModularRig": true,
+      "partnerTattleEnabled": true,
+      "stageCurtainBattleRoom": true,
+      "guardTimingWindowMs": 240,
+      "superguardTimingWindowMs": 110
+    },
+    "spm": {
+      "paperFlipDurationMs": 180,
+      "boldOutlinePx": 3.5,
+      "snappyUiPopScale": 1.06
+    }
+  },
+  "presets": {
+    "pm64": {
+      "label": "PM64 Classic",
+      "description": "Crisp storybook outlines, generous Action Command timing, and steady flip speed.",
+      "strokeWidth": 2.8,
+      "stickerBorderWidth": 2.4,
+      "flipDurationMs": 220,
+      "actionCommandWindowMs": 310,
+      "walkSpeedMultiplier": 0.94
+    },
+    "ttyd": {
+      "label": "TTYD Standard",
+      "description": "Balanced Thousand-Year Door stage feel with punchy 180ms flips and classic ink weight.",
+      "strokeWidth": 3.5,
+      "stickerBorderWidth": 3.0,
+      "flipDurationMs": 180,
+      "actionCommandWindowMs": 260,
+      "walkSpeedMultiplier": 1.0
+    },
+    "spm": {
+      "label": "SPM Bold Vector",
+      "description": "Thick geometric ink outlines, snappy 135ms paper-flips, and brisk hallway stride.",
+      "strokeWidth": 4.4,
+      "stickerBorderWidth": 3.8,
+      "flipDurationMs": 135,
+      "actionCommandWindowMs": 225,
+      "walkSpeedMultiplier": 1.12
+    }
+  },
+  "movement": {
+    "walkSpeedPxPerSec": 265,
+    "depthMinZ": -60,
+    "depthMaxZ": 90,
+    "jumpVelocity": 500,
+    "gravity": 1480,
+    "partnerFollowDelayFrames": 14,
+    "galleryWidthPx": 2650,
+    "archwayX": 2490,
+    "interactRadiusPx": 118
+  },
+  "combat": {
+    "actionCommandWindowMs": 260,
+    "actionCommandBonusDamage": 2,
+    "guardDamageReduction": 1,
+    "superguardCounterDamage": 1,
+    "maxCarnivalPower": 700,
+    "spiritPowerUnitCost": 100,
+    "startingCarnivalPower": 300,
+    "faygoTossFpCost": 3,
+    "jumpBaseDamage": 2,
+    "faygoBaseDamage": 4,
+    "faygoArmorPierce": 1
+  }
+}

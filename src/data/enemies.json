@@ -1,0 +1,50 @@
+{
+  "_templateNote": "CUSTOMIZE: Duplicate any object inside 'enemies' with a new unique id, matching rigId in src/assets/rigs/enemyRigs.ts, and a matching tattleDialogueId in src/data/dialogue.json.",
+  "enemies": [
+    {
+      "id": "chicken",
+      "name": "Barn-Yard Chicken",
+      "archetypeLabel": "Chicken Huntin' Archetype",
+      "rigId": "enemy-chicken",
+      "maxHp": 10,
+      "atk": 2,
+      "def": 0,
+      "loreSource": "Inspired by 'Chicken Huntin'' (Ringmaster / Riddle Box era)",
+      "tattleDialogueId": "tattle-enemy-chicken",
+      "attackName": "Frantic Feather Charge",
+      "attackWarningText": "Barn-Yard Chicken ruffles up for a Frantic Feather Charge!",
+      "weaknessTag": "0 DEF — Easy Jump Stomp Practice",
+      "accentColor": "#ef4444"
+    },
+    {
+      "id": "richie",
+      "name": "Richie Boy",
+      "archetypeLabel": "Beverly Kills Greed Archetype",
+      "rigId": "enemy-richie",
+      "maxHp": 14,
+      "atk": 3,
+      "def": 2,
+      "loreSource": "Inspired by 'Richie Boy' & 'Beverly Kills 50187' greed targets",
+      "tattleDialogueId": "tattle-enemy-richie",
+      "attackName": "Gold-Sack Swing",
+      "attackWarningText": "Richie Boy adjusts his monocle and swings the heavy $ sack!",
+      "weaknessTag": "High 2 DEF — Pierce or Drop DEF",
+      "accentColor": "#eab308"
+    },
+    {
+      "id": "piggie",
+      "name": "Slumlord Piggie",
+      "archetypeLabel": "Piggy Pie Heavyweight Archetype",
+      "rigId": "enemy-piggie",
+      "maxHp": 18,
+      "atk": 4,
+      "def": 1,
+      "loreSource": "Inspired by 'Piggy Pie' (The Great Milenko, 1997)",
+      "tattleDialogueId": "tattle-enemy-piggie",
+      "attackName": "Crooked Crown Belly-Slam",
+      "attackWarningText": "Slumlord Piggie winds up a massive Belly-Slam! Ready your Guard!",
+      "weaknessTag": "Heavy 4 ATK — Superguard & Burn",
+      "accentColor": "#f472b6"
+    }
+  ]
+}

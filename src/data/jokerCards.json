@@ -1,0 +1,238 @@
+[
+  {
+    "id": "carnival-of-carnage",
+    "order": 1,
+    "title": "Carnival of Carnage",
+    "releaseYear": 1992,
+    "discogsMasterId": 81548,
+    "isDualSpirit": false,
+    "spiritRigIds": ["spirit-carnival-of-carnage"],
+    "accentColor": "#f0027f",
+    "secondaryColor": "#00a0c6",
+    "pedestalX": 320,
+    "loreSummary": "The First Joker's Card — raw Detroit street grit announcing that the Dark Carnival has arrived to judge the crooked and corrupt.",
+    "visualMotifs": [
+      "Split hot-magenta and electric-cyan jester cap with side bells",
+      "Puffy split harlequin curls, pitch-black furrowed brows, and fanged grin",
+      "Dual magenta/cyan chain links suspending the split ICP medallion plaque"
+    ],
+    "artworkAssets": {
+      "fullArtworkUrl": "/assets/aistudio/600DPI_aa9f24c5.png",
+      "vectorUrl": "/assets/aistudio/Carnival_Of_Carnage_Raw_Vector_01cf8cde.svg",
+      "layers": [
+        { "label": "Full 600DPI", "url": "/assets/aistudio/600DPI_aa9f24c5.png" },
+        { "label": "Jester Head", "url": "/assets/aistudio/head_e6dbf8a6.png" },
+        { "label": "Split Chains", "url": "/assets/aistudio/chain_983f42be.png" },
+        { "label": "ICP Plaque", "url": "/assets/aistudio/text_1ac17add.png" }
+      ]
+    },
+    "starPower": {
+      "name": "Ghetto Storm",
+      "cpCost": 100,
+      "target": "all-enemies",
+      "effectType": "pierce",
+      "baseValue": 5,
+      "statusEffect": "none",
+      "description": "Deals 5 piercing damage to every foe on stage, ignoring all Defense."
+    }
+  },
+  {
+    "id": "ringmaster",
+    "order": 2,
+    "title": "Ringmaster",
+    "releaseYear": 1994,
+    "discogsMasterId": 81554,
+    "isDualSpirit": false,
+    "spiritRigIds": ["spirit-ringmaster"],
+    "accentColor": "#a4874d",
+    "secondaryColor": "#e5c158",
+    "pedestalX": 640,
+    "loreSummary": "The Second Joker's Card — the tall-hatted conductor who orchestrates the wicked sideshow and strips the mask off every fake heavyweight.",
+    "visualMotifs": [
+      "Tall antique-gold and pitch-black top hat crowning a menacing silhouette",
+      "Sharp pointed-chin face with glowing gold eyes, hooked nose, and fanged grin",
+      "Giant outstretched clawed hands conducting the wicked midway from the dark"
+    ],
+    "artworkAssets": {
+      "fullArtworkUrl": "/assets/aistudio/600DPI_72f09e5a.png",
+      "vectorUrl": "/assets/aistudio/Ringmaster_OG_CD_1989bbb8.svg",
+      "layers": [
+        { "label": "Full 600DPI", "url": "/assets/aistudio/600DPI_72f09e5a.png" },
+        { "label": "Gold Art Only", "url": "/assets/aistudio/600DPI_41e38092.png" },
+        { "label": "Black Silhouette", "url": "/assets/aistudio/600DPI_e3b15aa7.png" }
+      ]
+    },
+    "starPower": {
+      "name": "Spotlight Command",
+      "cpCost": 100,
+      "target": "single",
+      "effectType": "defense-down",
+      "baseValue": 4,
+      "secondaryValue": 2,
+      "durationTurns": 3,
+      "statusEffect": "def-down",
+      "description": "Deals 4 damage and lowers target enemy Defense by 2 for 3 turns."
+    }
+  },
+  {
+    "id": "riddle-box",
+    "order": 3,
+    "title": "Riddle Box",
+    "releaseYear": 1995,
+    "discogsMasterId": 81557,
+    "isDualSpirit": false,
+    "spiritRigIds": ["spirit-riddle-box"],
+    "accentColor": "#8cd024",
+    "secondaryColor": "#a31f95",
+    "pedestalX": 960,
+    "loreSummary": "The Third Joker's Card — turn the crank of the neon-green and purple jack-in-the-box and face the grinning verdict that springs out of the dark.",
+    "visualMotifs": [
+      "Neon-green slouchy cap, spiky magenta-purple hair, and menacing black eyes",
+      "Wide purple fanged grin with a flicking forked lime-green tongue",
+      "Vivid purple jack-in-the-box marked with a neon-green '?' and side crank handle"
+    ],
+    "artworkAssets": {
+      "fullArtworkUrl": "/assets/aistudio/600DPI_16801b31.png",
+      "vectorUrl": "/assets/aistudio/Riddle_Box_Full_Art_Raw_Vector_5f4b5f9e.svg",
+      "layers": [
+        { "label": "Full 600DPI", "url": "/assets/aistudio/600DPI_16801b31.png" },
+        { "label": "Color Art Only", "url": "/assets/aistudio/600DPI_0c0530fe.png" },
+        { "label": "Black Silhouette", "url": "/assets/aistudio/600DPI_c5ed0e3c.png" }
+      ]
+    },
+    "starPower": {
+      "name": "Turn the Crank",
+      "cpCost": 200,
+      "target": "single",
+      "effectType": "random-effect",
+      "baseValue": 8,
+      "secondaryValue": 5,
+      "durationTurns": 1,
+      "statusEffect": "stun",
+      "description": "High-stakes roll: either 8 shock damage OR 5 damage + Stuns the enemy for 1 turn."
+    }
+  },
+  {
+    "id": "great-milenko",
+    "order": 4,
+    "title": "The Great Milenko",
+    "releaseYear": 1997,
+    "discogsMasterId": 81561,
+    "isDualSpirit": false,
+    "spiritRigIds": ["spirit-great-milenko"],
+    "accentColor": "#ef4fc9",
+    "secondaryColor": "#deb83b",
+    "pedestalX": 1280,
+    "loreSummary": "The Fourth Joker's Card — the holographic necromancer illusionist shifting across all four legendary foil editions (Gold, Green, Purple, and Red) to bend stage lights and revive the faithful.",
+    "visualMotifs": [
+      "Star-studded silver turban crowned by a curling holographic feather and jewel",
+      "X-eye wink, handlebar mustache, nose ring, and manic laughing grin",
+      "Two free-floating gloved hands holding a perched bird and a twirling magic wand"
+    ],
+    "artworkAssets": {
+      "fullArtworkUrl": "/assets/aistudio/600DPI_e33e771b.png",
+      "vectorUrl": "/assets/aistudio/The_Great_Milenko_Raw_Vector__Purple__e6064865.svg",
+      "layers": [
+        { "label": "Gold Foil", "url": "/assets/aistudio/600DPI_763e2c2a.png" },
+        { "label": "Green Foil", "url": "/assets/aistudio/600DPI_cfe9570b.png" },
+        { "label": "Purple Foil", "url": "/assets/aistudio/600DPI_e33e771b.png" },
+        { "label": "Red Foil", "url": "/assets/aistudio/600DPI_838d0750.png" }
+      ]
+    },
+    "starPower": {
+      "name": "Necromancer's Encore",
+      "cpCost": 200,
+      "target": "party",
+      "effectType": "heal",
+      "baseValue": 8,
+      "secondaryValue": 4,
+      "statusEffect": "none",
+      "description": "Restores +8 HP and +4 FP to the party in a burst of violet spotlight."
+    }
+  },
+  {
+    "id": "jeckel-brothers",
+    "order": 5,
+    "title": "The Amazing Jeckel Brothers",
+    "releaseYear": 1999,
+    "discogsMasterId": 81564,
+    "isDualSpirit": true,
+    "spiritRigIds": ["spirit-jeckel-jake", "spirit-jeckel-jack"],
+    "accentColor": "#f97316",
+    "secondaryColor": "#ef4444",
+    "pedestalX": 1600,
+    "loreSummary": "The Fifth Joker's Card — twin candle-headed jugglers Jake (just) and Jack (sinister) balancing nine burning balls of moral weight.",
+    "visualMotifs": [
+      "Dual floating candle-headed brothers hovering side-by-side",
+      "Jake: warm orange-gold wax flame and bright grin",
+      "Jack: deep crimson flame, furrowed brow, and 3 juggled fireballs each"
+    ],
+    "starPower": {
+      "name": "Twin Fireball Juggle",
+      "cpCost": 200,
+      "target": "all-enemies",
+      "effectType": "burn",
+      "baseValue": 7,
+      "secondaryValue": 2,
+      "durationTurns": 2,
+      "statusEffect": "burn",
+      "description": "Deals 7 fire damage to all foes and inflicts Burn (2 dmg/turn for 2 turns)."
+    }
+  },
+  {
+    "id": "wraith-shangri-la",
+    "order": 6,
+    "title": "The Wraith: Shangri-La",
+    "releaseYear": 2002,
+    "discogsMasterId": 81568,
+    "isDualSpirit": false,
+    "spiritRigIds": ["spirit-wraith-shangri-la"],
+    "accentColor": "#38bdf8",
+    "secondaryColor": "#fde047",
+    "pedestalX": 1920,
+    "loreSummary": "The Sixth Joker's Card (Light Aspect) — the final unveiling of the Dark Carnival's promise, welcoming the loyal soul toward Shangri-La.",
+    "visualMotifs": [
+      "Celestial indigo and sky-blue hooded shroud",
+      "Two glowing golden eyes shining from inside the shadowed cowl",
+      "Outstretched welcoming hand ringed by a radiant starlight halo"
+    ],
+    "starPower": {
+      "name": "Beacon of Shangri-La",
+      "cpCost": 300,
+      "target": "party",
+      "effectType": "shield",
+      "baseValue": 12,
+      "secondaryValue": 3,
+      "durationTurns": 3,
+      "statusEffect": "shield",
+      "description": "Restores +12 HP and raises a +3 Defense Shield around the party for 3 turns."
+    }
+  },
+  {
+    "id": "wraith-hells-pit",
+    "order": 7,
+    "title": "The Wraith: Hell's Pit",
+    "releaseYear": 2004,
+    "discogsMasterId": 81570,
+    "isDualSpirit": false,
+    "spiritRigIds": ["spirit-wraith-hells-pit"],
+    "accentColor": "#b91c1c",
+    "secondaryColor": "#fb923c",
+    "pedestalX": 2240,
+    "loreSummary": "The Sixth Joker's Card (Dark Aspect) — the searing descent beneath the floorboards for those who ignored every warning of the First Deck.",
+    "visualMotifs": [
+      "Tattered obsidian and blood-crimson shroud",
+      "Jagged dark-red horns piercing straight through the cowl",
+      "Glowing ember eyes and rising pit flames beneath the cloak"
+    ],
+    "starPower": {
+      "name": "Abyssal Reckoning",
+      "cpCost": 300,
+      "target": "all-enemies",
+      "effectType": "abyssal",
+      "baseValue": 11,
+      "statusEffect": "none",
+      "description": "Unleashes 11 defense-ignoring abyssal damage across every enemy on stage."
+    }
+  }
+]

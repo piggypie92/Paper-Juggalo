@@ -1,0 +1,19 @@
+{
+  "paperMarioPreset": "ttyd",
+  "sfxEnabled": true,
+  "sfxVolume": 0.35,
+  "showDebugHitboxes": false,
+  "protagonist": {
+    "displayName": "Juggalo Soul",
+    "facepaintPreset": "classic-triangles",
+    "hoodieColor": "#18181b",
+    "accentColor": "#dc2626",
+    "shoeColor": "#dc2626",
+    "propPreset": "faygo-moon-mist"
+  },
+  "rigVisualOverrides": {
+    "strokeWidth": 3.5,
+    "stickerBorderWidth": 3.0,
+    "flipDurationMs": 180
+  }
+}

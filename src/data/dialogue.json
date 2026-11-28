@@ -1,0 +1,362 @@
+[
+  {
+    "id": "intro-gallery",
+    "label": "Gallery Intro (Violent J)",
+    "lines": [
+      {
+        "speaker": "Violent J (Milenko Era)",
+        "speakerRole": "partner",
+        "portraitRigId": "partner-violent-j",
+        "accentColor": "#9333ea",
+        "text": "Yo, welcome to [color=#fbbf24]The Dark Carnival Gallery[/color]! All seven First Deck spirits are hovering right down this hall."
+      },
+      {
+        "speaker": "Violent J (Milenko Era)",
+        "speakerRole": "partner",
+        "portraitRigId": "partner-violent-j",
+        "accentColor": "#9333ea",
+        "text": "Walk up to any pedestal and hit [color=#38bdf8]E[/color] to hear the card speak, [color=#c084fc]T[/color] for my Milenko Tattle, or stroll to the archway at the far end to hit the [wave]Midway Stage[/wave]!"
+      }
+    ]
+  },
+  {
+    "id": "greet-carnival-of-carnage",
+    "label": "Card #1 — Carnival of Carnage Greeting",
+    "lines": [
+      {
+        "speaker": "Carnival of Carnage",
+        "speakerRole": "spirit",
+        "portraitRigId": "spirit-carnival-of-carnage",
+        "accentColor": "#f0027f",
+        "text": "[shake]Hear the bells rattle down the boulevard![/shake] I am the First Card, born in 1992 from cracked concrete and raw Detroit grit."
+      },
+      {
+        "speaker": "Carnival of Carnage",
+        "speakerRole": "spirit",
+        "portraitRigId": "spirit-carnival-of-carnage",
+        "accentColor": "#f0027f",
+        "text": "Call upon [color=#22d3ee]Ghetto Storm[/color] on the Midway Stage and no fancy armor will shield a crook from my lightning."
+      }
+    ]
+  },
+  {
+    "id": "tattle-carnival-of-carnage",
+    "label": "Card #1 — Violent J Tattle",
+    "lines": [
+      {
+        "speaker": "Violent J (Milenko Era)",
+        "speakerRole": "partner",
+        "portraitRigId": "partner-violent-j",
+        "accentColor": "#9333ea",
+        "text": "That's [color=#f472b6]Carnival of Carnage[/color] from '92 — the very first Joker's Card that rolled the wagons into town with zero polish and pure street thunder."
+      },
+      {
+        "speaker": "Violent J (Milenko Era)",
+        "speakerRole": "partner",
+        "portraitRigId": "partner-violent-j",
+        "accentColor": "#9333ea",
+        "text": "Battle tip: [color=#22d3ee]Ghetto Storm[/color] costs just 100 CP and ignores DEF completely. Save it when armored richies try hiding behind their wallets!"
+      }
+    ]
+  },
+  {
+    "id": "greet-ringmaster",
+    "label": "Card #2 — Ringmaster Greeting",
+    "lines": [
+      {
+        "speaker": "Ringmaster",
+        "speakerRole": "spirit",
+        "portraitRigId": "spirit-ringmaster",
+        "accentColor": "#8c6f38",
+        "text": "Step right under the center beam, wanderer. [wave]Every phony tough guy cracks[/wave] when the Ringmaster raises his claws."
+      },
+      {
+        "speaker": "Ringmaster",
+        "speakerRole": "spirit",
+        "portraitRigId": "spirit-ringmaster",
+        "accentColor": "#8c6f38",
+        "text": "Summon [color=#e5c158]Spotlight Command[/color] to expose their weak spots and shred their Defense for three straight turns."
+      }
+    ]
+  },
+  {
+    "id": "tattle-ringmaster",
+    "label": "Card #2 — Violent J Tattle",
+    "lines": [
+      {
+        "speaker": "Violent J (Milenko Era)",
+        "speakerRole": "partner",
+        "portraitRigId": "partner-violent-j",
+        "accentColor": "#9333ea",
+        "text": "The [color=#e5c158]Ringmaster[/color], 1994! He's the wicked mastermind running the midway — tall antique-gold top hat, razor chin, and giant clawed hands gleaming in the dark."
+      },
+      {
+        "speaker": "Violent J (Milenko Era)",
+        "speakerRole": "partner",
+        "portraitRigId": "partner-violent-j",
+        "accentColor": "#9333ea",
+        "text": "Battle tip: Use [color=#e5c158]Spotlight Command[/color] early on tanky foes like Richie Boy — dropping his DEF by 2 lets every Jump Stomp hit way harder."
+      }
+    ]
+  },
+  {
+    "id": "greet-riddle-box",
+    "label": "Card #3 — Riddle Box Greeting",
+    "lines": [
+      {
+        "speaker": "Riddle Box",
+        "speakerRole": "spirit",
+        "portraitRigId": "spirit-riddle-box",
+        "accentColor": "#4d7c0f",
+        "text": "[wave]Creeeak... click... POP![/wave] Dare to turn the crank and face the grinning clown behind the question mark?"
+      },
+      {
+        "speaker": "Riddle Box",
+        "speakerRole": "spirit",
+        "portraitRigId": "spirit-riddle-box",
+        "accentColor": "#4d7c0f",
+        "text": "[color=#8cd024]Turn the Crank[/color] never plays safe — it either blasts a foe for heavy shock damage or freezes them stiff in terror!"
+      }
+    ]
+  },
+  {
+    "id": "tattle-riddle-box",
+    "label": "Card #3 — Violent J Tattle",
+    "lines": [
+      {
+        "speaker": "Violent J (Milenko Era)",
+        "speakerRole": "partner",
+        "portraitRigId": "partner-violent-j",
+        "accentColor": "#9333ea",
+        "text": "Whoa, the [color=#8cd024]Riddle Box[/color] from '95! One spin of that neon-green and purple jack-in-the-box springs the final truth waiting right after the curtain falls."
+      },
+      {
+        "speaker": "Violent J (Milenko Era)",
+        "speakerRole": "partner",
+        "portraitRigId": "partner-violent-j",
+        "accentColor": "#9333ea",
+        "text": "Battle tip: [color=#8cd024]Turn the Crank[/color] costs 200 CP and rolls fate — 8 huge damage OR 5 damage plus a full-turn Stun. High-stakes magic!"
+      }
+    ]
+  },
+  {
+    "id": "greet-great-milenko",
+    "label": "Card #4 — The Great Milenko Greeting",
+    "lines": [
+      {
+        "speaker": "The Great Milenko",
+        "speakerRole": "spirit",
+        "portraitRigId": "spirit-great-milenko",
+        "accentColor": "#9333ea",
+        "text": "[wave]Ahahaha! Behold the necromancer of the purple stage![/wave] Temptation gleams bright, yet the faithful walk away stronger."
+      },
+      {
+        "speaker": "The Great Milenko",
+        "speakerRole": "spirit",
+        "portraitRigId": "spirit-great-milenko",
+        "accentColor": "#9333ea",
+        "text": "Invoke [color=#c084fc]Necromancer's Encore[/color] whenever your HP or FP runs dry and watch the spotlight stitch your spirit right back together."
+      }
+    ]
+  },
+  {
+    "id": "tattle-great-milenko",
+    "label": "Card #4 — Violent J Tattle",
+    "lines": [
+      {
+        "speaker": "Violent J (Milenko Era)",
+        "speakerRole": "partner",
+        "portraitRigId": "partner-violent-j",
+        "accentColor": "#9333ea",
+        "text": "Hey now, [color=#ef4fc9]The Great Milenko[/color], 1997 — my prime era! Watch his star-studded silver turban, perched bird, and magic wand shift across all four holographic foil colors!"
+      },
+      {
+        "speaker": "Violent J (Milenko Era)",
+        "speakerRole": "partner",
+        "portraitRigId": "partner-violent-j",
+        "accentColor": "#9333ea",
+        "text": "Battle tip: [color=#fbbf24]Necromancer's Encore[/color] restores +8 HP and +4 FP at once. It's the ultimate mid-fight refresher for long Trio Waves."
+      }
+    ]
+  },
+  {
+    "id": "greet-jeckel-brothers",
+    "label": "Card #5 — The Amazing Jeckel Brothers Greeting",
+    "lines": [
+      {
+        "speaker": "Jake Jeckel",
+        "speakerRole": "spirit",
+        "portraitRigId": "spirit-jeckel-jake",
+        "accentColor": "#f97316",
+        "text": "[wave]Keep your eyes on the flames, friend![/wave] I'm Jake — I juggle the righteous sparks so the righteous soul stays lit!"
+      },
+      {
+        "speaker": "Jack Jeckel",
+        "speakerRole": "spirit",
+        "portraitRigId": "spirit-jeckel-jack",
+        "accentColor": "#ef4444",
+        "text": "[shake]And I'm Jack — drop ONE ball and the whole midway catches fire![/shake] Together we scorch the stage with [color=#fb923c]Twin Fireball Juggle[/color]!"
+      }
+    ]
+  },
+  {
+    "id": "tattle-jeckel-brothers",
+    "label": "Card #5 — Violent J Tattle",
+    "lines": [
+      {
+        "speaker": "Violent J (Milenko Era)",
+        "speakerRole": "partner",
+        "portraitRigId": "partner-violent-j",
+        "accentColor": "#9333ea",
+        "text": "Two spirits on one shrine! That's [color=#fb923c]Jake[/color] and [color=#ef4444]Jack Jeckel[/color] from '99 — candle-headed brothers weighing good deeds against wicked sins with fireballs."
+      },
+      {
+        "speaker": "Violent J (Milenko Era)",
+        "speakerRole": "partner",
+        "portraitRigId": "partner-violent-j",
+        "accentColor": "#9333ea",
+        "text": "Battle tip: [color=#fb923c]Twin Fireball Juggle[/color] hits every enemy for 7 fire damage AND leaves them Burning for 2 extra damage over 2 turns!"
+      }
+    ]
+  },
+  {
+    "id": "greet-wraith-shangri-la",
+    "label": "Card #6 — The Wraith: Shangri-La Greeting",
+    "lines": [
+      {
+        "speaker": "The Wraith: Shangri-La",
+        "speakerRole": "spirit",
+        "portraitRigId": "spirit-wraith-shangri-la",
+        "accentColor": "#38bdf8",
+        "text": "[wave]Peace to the steadfast heart.[/wave] Beneath the painted masks, the Dark Carnival has always pointed toward the light of Shangri-La."
+      },
+      {
+        "speaker": "The Wraith: Shangri-La",
+        "speakerRole": "spirit",
+        "portraitRigId": "spirit-wraith-shangri-la",
+        "accentColor": "#38bdf8",
+        "text": "Raise the [color=#fde047]Beacon of Shangri-La[/color] to mend +12 HP and wrap your party in a radiant +3 Defense Shield."
+      }
+    ]
+  },
+  {
+    "id": "tattle-wraith-shangri-la",
+    "label": "Card #6 — Violent J Tattle",
+    "lines": [
+      {
+        "speaker": "Violent J (Milenko Era)",
+        "speakerRole": "partner",
+        "portraitRigId": "partner-violent-j",
+        "accentColor": "#9333ea",
+        "text": "Chills every time... [color=#38bdf8]The Wraith: Shangri-La[/color] (2002). The light half of the Sixth Card — golden eyes glowing under a starlit blue hood."
+      },
+      {
+        "speaker": "Violent J (Milenko Era)",
+        "speakerRole": "partner",
+        "portraitRigId": "partner-violent-j",
+        "accentColor": "#9333ea",
+        "text": "Battle tip: [color=#fde047]Beacon of Shangri-La[/color] costs 300 CP, heals +12 HP, and gives +3 DEF for 3 turns. Slumlord Piggie's Belly-Slam barely scratches through it!"
+      }
+    ]
+  },
+  {
+    "id": "greet-wraith-hells-pit",
+    "label": "Card #7 — The Wraith: Hell's Pit Greeting",
+    "lines": [
+      {
+        "speaker": "The Wraith: Hell's Pit",
+        "speakerRole": "spirit",
+        "portraitRigId": "spirit-wraith-hells-pit",
+        "accentColor": "#b91c1c",
+        "text": "[shake]Look down through the cracked floorboards...[/shake] For the cruel and unrepentant, the Sixth Card carries a second, scorching face."
+      },
+      {
+        "speaker": "The Wraith: Hell's Pit",
+        "speakerRole": "spirit",
+        "portraitRigId": "spirit-wraith-hells-pit",
+        "accentColor": "#b91c1c",
+        "text": "Unleash [color=#fb923c]Abyssal Reckoning[/color] and watch 11 unstoppable damage sweep straight across the entire stage."
+      }
+    ]
+  },
+  {
+    "id": "tattle-wraith-hells-pit",
+    "label": "Card #7 — Violent J Tattle",
+    "lines": [
+      {
+        "speaker": "Violent J (Milenko Era)",
+        "speakerRole": "partner",
+        "portraitRigId": "partner-violent-j",
+        "accentColor": "#9333ea",
+        "text": "Keep your hoodie buttoned tight — that's [color=#ef4444]The Wraith: Hell's Pit[/color] (2004). Tattered crimson cowl, jagged horns, and zero mercy."
+      },
+      {
+        "speaker": "Violent J (Milenko Era)",
+        "speakerRole": "partner",
+        "portraitRigId": "partner-violent-j",
+        "accentColor": "#9333ea",
+        "text": "Battle tip: [color=#fb923c]Abyssal Reckoning[/color] costs 300 CP and slams ALL enemies for 11 defense-ignoring damage. Save it to clear a whole Trio Wave in one flash!"
+      }
+    ]
+  },
+  {
+    "id": "tattle-enemy-chicken",
+    "label": "Enemy Tattle — Barn-Yard Chicken",
+    "lines": [
+      {
+        "speaker": "Violent J (Milenko Era)",
+        "speakerRole": "partner",
+        "portraitRigId": "partner-violent-j",
+        "accentColor": "#9333ea",
+        "text": "That's a [color=#ef4444]Barn-Yard Chicken[/color] straight out of Chicken Huntin'! Stats: [color=#fde047]10 HP · 2 ATK · 0 DEF[/color]."
+      },
+      {
+        "speaker": "Violent J (Milenko Era)",
+        "speakerRole": "partner",
+        "portraitRigId": "partner-violent-j",
+        "accentColor": "#9333ea",
+        "text": "Zero defense means your basic [color=#4ade80]Jump Stomp[/color] nails full damage! Time that Action Command bar for a sweet +2 bonus!"
+      }
+    ]
+  },
+  {
+    "id": "tattle-enemy-richie",
+    "label": "Enemy Tattle — Richie Boy",
+    "lines": [
+      {
+        "speaker": "Violent J (Milenko Era)",
+        "speakerRole": "partner",
+        "portraitRigId": "partner-violent-j",
+        "accentColor": "#9333ea",
+        "text": "Ugh, a tuxedo-wearing [color=#eab308]Richie Boy[/color] clutching a fat dollar sack! Stats: [color=#fde047]14 HP · 3 ATK · 2 DEF[/color]."
+      },
+      {
+        "speaker": "Violent J (Milenko Era)",
+        "speakerRole": "partner",
+        "portraitRigId": "partner-violent-j",
+        "accentColor": "#9333ea",
+        "text": "His 2 DEF blocks weak jumps! Crack him open with [color=#38bdf8]Faygo Toss[/color] (pierces 1 DEF), Ringmaster's [color=#fb923c]Spotlight Command[/color], or [color=#ef4444]Ghetto Storm[/color]!"
+      }
+    ]
+  },
+  {
+    "id": "tattle-enemy-piggie",
+    "label": "Enemy Tattle — Slumlord Piggie",
+    "lines": [
+      {
+        "speaker": "Violent J (Milenko Era)",
+        "speakerRole": "partner",
+        "portraitRigId": "partner-violent-j",
+        "accentColor": "#9333ea",
+        "text": "Heavyweight alert — [color=#f472b6]Slumlord Piggie[/color] wearing a crooked gold crown! Stats: [color=#fde047]18 HP · 4 ATK · 1 DEF[/color]."
+      },
+      {
+        "speaker": "Violent J (Milenko Era)",
+        "speakerRole": "partner",
+        "portraitRigId": "partner-violent-j",
+        "accentColor": "#9333ea",
+        "text": "That 4 ATK Belly-Slam stings! Nail the tight [color=#38bdf8]Superguard[/color] window to bounce 1 damage right back, or lean on Milenko and Shangri-La to stay topped off."
+      }
+    ]
+  }
+]
