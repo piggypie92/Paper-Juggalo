@@ -1,0 +1,1414 @@
+{
+  "missing": [],
+  "runtime_assets": [
+    {
+      "src": "C:\\Users\\Patrick\\Documents\\Antigravity\\Juggalo Game\\archive_downloads\\MP1\\Full_Front\\003_Rat_E.png",
+      "dest_rel": "sprites/enemies/003_Rat_E.png",
+      "role": "2.5D cutout enemy/boss",
+      "bytes": 292812,
+      "orig_size": [
+        633,
+        673
+      ],
+      "staged_size": [
+        633,
+        673
+      ]
+    },
+    {
+      "src": "C:\\Users\\Patrick\\Documents\\Antigravity\\Juggalo Game\\archive_downloads\\MP1\\Full_Front\\005_Mushroom_1_Aa.png",
+      "dest_rel": "sprites/enemies/005_Mushroom_1_Aa.png",
+      "role": "2.5D cutout enemy/boss",
+      "bytes": 154497,
+      "orig_size": [
+        541,
+        492
+      ],
+      "staged_size": [
+        541,
+        492
+      ]
+    },
+    {
+      "src": "C:\\Users\\Patrick\\Documents\\Antigravity\\Juggalo Game\\archive_downloads\\MP1\\Full_Front\\007_Witch_A.png",
+      "dest_rel": "sprites/enemies/007_Witch_A.png",
+      "role": "2.5D cutout enemy/boss",
+      "bytes": 615292,
+      "orig_size": [
+        1455,
+        2000
+      ],
+      "staged_size": [
+        745,
+        1024
+      ]
+    },
+    {
+      "src": "C:\\Users\\Patrick\\Documents\\Antigravity\\Juggalo Game\\archive_downloads\\MP1\\Full_Front\\009_Eyeball_A.png",
+      "dest_rel": "sprites/enemies/009_Eyeball_A.png",
+      "role": "2.5D cutout enemy/boss",
+      "bytes": 398762,
+      "orig_size": [
+        900,
+        1200
+      ],
+      "staged_size": [
+        768,
+        1024
+      ]
+    },
+    {
+      "src": "C:\\Users\\Patrick\\Documents\\Antigravity\\Juggalo Game\\archive_downloads\\MP1\\Full_Front\\010_Buer_A.png",
+      "dest_rel": "sprites/enemies/010_Buer_A.png",
+      "role": "2.5D cutout enemy/boss",
+      "bytes": 547794,
+      "orig_size": [
+        723,
+        1100
+      ],
+      "staged_size": [
+        673,
+        1024
+      ]
+    },
+    {
+      "src": "C:\\Users\\Patrick\\Documents\\Antigravity\\Juggalo Game\\archive_downloads\\MP1\\Full_Front\\012_Specter_A.png",
+      "dest_rel": "sprites/enemies/012_Specter_A.png",
+      "role": "2.5D cutout enemy/boss",
+      "bytes": 450997,
+      "orig_size": [
+        715,
+        1312
+      ],
+      "staged_size": [
+        558,
+        1024
+      ]
+    },
+    {
+      "src": "C:\\Users\\Patrick\\Documents\\Antigravity\\Juggalo Game\\archive_downloads\\MP1\\Full_Front\\013_Spirit_A.png",
+      "dest_rel": "sprites/enemies/013_Spirit_A.png",
+      "role": "2.5D cutout enemy/boss",
+      "bytes": 488014,
+      "orig_size": [
+        939,
+        1400
+      ],
+      "staged_size": [
+        687,
+        1024
+      ]
+    },
+    {
+      "src": "C:\\Users\\Patrick\\Documents\\Antigravity\\Juggalo Game\\archive_downloads\\MP1\\Full_Front\\014_Switcharms_A.png",
+      "dest_rel": "sprites/enemies/014_Switcharms_A.png",
+      "role": "2.5D cutout enemy/boss",
+      "bytes": 728957,
+      "orig_size": [
+        985,
+        1121
+      ],
+      "staged_size": [
+        900,
+        1024
+      ]
+    },
+    {
+      "src": "C:\\Users\\Patrick\\Documents\\Antigravity\\Juggalo Game\\archive_downloads\\MP1\\Full_Front\\015_Mask_A.png",
+      "dest_rel": "sprites/enemies/015_Mask_A.png",
+      "role": "2.5D cutout enemy/boss",
+      "bytes": 348582,
+      "orig_size": [
+        661,
+        1250
+      ],
+      "staged_size": [
+        541,
+        1024
+      ]
+    },
+    {
+      "src": "C:\\Users\\Patrick\\Documents\\Antigravity\\Juggalo Game\\archive_downloads\\MP1\\Full_Front\\016_FlyingSkull_A.png",
+      "dest_rel": "sprites/enemies/016_FlyingSkull_A.png",
+      "role": "2.5D cutout enemy/boss",
+      "bytes": 595154,
+      "orig_size": [
+        897,
+        1300
+      ],
+      "staged_size": [
+        707,
+        1024
+      ]
+    },
+    {
+      "src": "C:\\Users\\Patrick\\Documents\\Antigravity\\Juggalo Game\\archive_downloads\\MP1\\Full_Front\\017_Vampire_A.png",
+      "dest_rel": "sprites/enemies/017_Vampire_A.png",
+      "role": "2.5D cutout enemy/boss",
+      "bytes": 528131,
+      "orig_size": [
+        2024,
+        2024
+      ],
+      "staged_size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "src": "C:\\Users\\Patrick\\Documents\\Antigravity\\Juggalo Game\\archive_downloads\\MP1\\Full_Front\\021_stolas_A.png",
+      "dest_rel": "sprites/enemies/021_stolas_A.png",
+      "role": "2.5D cutout enemy/boss",
+      "bytes": 943465,
+      "orig_size": [
+        1737,
+        1689
+      ],
+      "staged_size": [
+        1024,
+        996
+      ]
+    },
+    {
+      "src": "C:\\Users\\Patrick\\Documents\\Antigravity\\Juggalo Game\\archive_downloads\\MP1\\Full_Front\\035_IronGiant_A.png",
+      "dest_rel": "sprites/enemies/035_IronGiant_A.png",
+      "role": "2.5D cutout enemy/boss",
+      "bytes": 597934,
+      "orig_size": [
+        2000,
+        2000
+      ],
+      "staged_size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "src": "C:\\Users\\Patrick\\Documents\\Antigravity\\Juggalo Game\\archive_downloads\\MP1\\Full_Front\\037_Death_A.png",
+      "dest_rel": "sprites/enemies/037_Death_A.png",
+      "role": "2.5D cutout enemy/boss",
+      "bytes": 468555,
+      "orig_size": [
+        1658,
+        1880
+      ],
+      "staged_size": [
+        903,
+        1024
+      ]
+    },
+    {
+      "src": "C:\\Users\\Patrick\\Documents\\Antigravity\\Juggalo Game\\archive_downloads\\MP1\\Full_Front\\040_Darkgod_A.png",
+      "dest_rel": "sprites/enemies/040_Darkgod_A.png",
+      "role": "2.5D cutout enemy/boss",
+      "bytes": 1063967,
+      "orig_size": [
+        3000,
+        3000
+      ],
+      "staged_size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "src": "C:\\Users\\Patrick\\Documents\\Antigravity\\Juggalo Game\\archive_downloads\\Kenney Game Assets 1 version 42\\3D assets\\Fantasy Town Kit\\Models\\GLTF format\\cart.glb",
+      "dest_rel": "models/stage/cart.glb",
+      "role": "3D diorama prop",
+      "bytes": 47076,
+      "orig_size": null,
+      "staged_size": null
+    },
+    {
+      "src": "C:\\Users\\Patrick\\Documents\\Antigravity\\Juggalo Game\\archive_downloads\\Kenney Game Assets 1 version 42\\3D assets\\Fantasy Town Kit\\Models\\GLTF format\\cartHigh.glb",
+      "dest_rel": "models/stage/cartHigh.glb",
+      "role": "3D diorama prop",
+      "bytes": 72288,
+      "orig_size": null,
+      "staged_size": null
+    },
+    {
+      "src": "C:\\Users\\Patrick\\Documents\\Antigravity\\Juggalo Game\\archive_downloads\\Kenney Game Assets 1 version 42\\3D assets\\Fantasy Town Kit\\Models\\GLTF format\\fence.glb",
+      "dest_rel": "models/stage/fence.glb",
+      "role": "3D diorama prop",
+      "bytes": 6284,
+      "orig_size": null,
+      "staged_size": null
+    },
+    {
+      "src": "C:\\Users\\Patrick\\Documents\\Antigravity\\Juggalo Game\\archive_downloads\\Kenney Game Assets 1 version 42\\3D assets\\Fantasy Town Kit\\Models\\GLTF format\\fenceBroken.glb",
+      "dest_rel": "models/stage/fenceBroken.glb",
+      "role": "3D diorama prop",
+      "bytes": 10012,
+      "orig_size": null,
+      "staged_size": null
+    },
+    {
+      "src": "C:\\Users\\Patrick\\Documents\\Antigravity\\Juggalo Game\\archive_downloads\\Kenney Game Assets 1 version 42\\3D assets\\Fantasy Town Kit\\Models\\GLTF format\\fenceGate.glb",
+      "dest_rel": "models/stage/fenceGate.glb",
+      "role": "3D diorama prop",
+      "bytes": 27364,
+      "orig_size": null,
+      "staged_size": null
+    },
+    {
+      "src": "C:\\Users\\Patrick\\Documents\\Antigravity\\Juggalo Game\\archive_downloads\\Kenney Game Assets 1 version 42\\3D assets\\Fantasy Town Kit\\Models\\GLTF format\\lantern.glb",
+      "dest_rel": "models/stage/lantern.glb",
+      "role": "3D diorama prop",
+      "bytes": 13904,
+      "orig_size": null,
+      "staged_size": null
+    },
+    {
+      "src": "C:\\Users\\Patrick\\Documents\\Antigravity\\Juggalo Game\\archive_downloads\\Kenney Game Assets 1 version 42\\3D assets\\Fantasy Town Kit\\Models\\GLTF format\\pillarStone.glb",
+      "dest_rel": "models/stage/pillarStone.glb",
+      "role": "3D diorama prop",
+      "bytes": 9524,
+      "orig_size": null,
+      "staged_size": null
+    },
+    {
+      "src": "C:\\Users\\Patrick\\Documents\\Antigravity\\Juggalo Game\\archive_downloads\\Kenney Game Assets 1 version 42\\3D assets\\Fantasy Town Kit\\Models\\GLTF format\\pillarWood.glb",
+      "dest_rel": "models/stage/pillarWood.glb",
+      "role": "3D diorama prop",
+      "bytes": 4716,
+      "orig_size": null,
+      "staged_size": null
+    },
+    {
+      "src": "C:\\Users\\Patrick\\Documents\\Antigravity\\Juggalo Game\\archive_downloads\\Kenney Game Assets 1 version 42\\3D assets\\Fantasy Town Kit\\Models\\GLTF format\\planks.glb",
+      "dest_rel": "models/stage/planks.glb",
+      "role": "3D diorama prop",
+      "bytes": 15392,
+      "orig_size": null,
+      "staged_size": null
+    },
+    {
+      "src": "C:\\Users\\Patrick\\Documents\\Antigravity\\Juggalo Game\\archive_downloads\\Kenney Game Assets 1 version 42\\3D assets\\Fantasy Town Kit\\Models\\GLTF format\\planksHalf.glb",
+      "dest_rel": "models/stage/planksHalf.glb",
+      "role": "3D diorama prop",
+      "bytes": 13092,
+      "orig_size": null,
+      "staged_size": null
+    },
+    {
+      "src": "C:\\Users\\Patrick\\Documents\\Antigravity\\Juggalo Game\\archive_downloads\\Kenney Game Assets 1 version 42\\3D assets\\Fantasy Town Kit\\Models\\GLTF format\\road.glb",
+      "dest_rel": "models/stage/road.glb",
+      "role": "3D diorama prop",
+      "bytes": 2328,
+      "orig_size": null,
+      "staged_size": null
+    },
+    {
+      "src": "C:\\Users\\Patrick\\Documents\\Antigravity\\Juggalo Game\\archive_downloads\\Kenney Game Assets 1 version 42\\3D assets\\Fantasy Town Kit\\Models\\GLTF format\\roofHighGable.glb",
+      "dest_rel": "models/stage/roofHighGable.glb",
+      "role": "3D diorama prop",
+      "bytes": 7164,
+      "orig_size": null,
+      "staged_size": null
+    },
+    {
+      "src": "C:\\Users\\Patrick\\Documents\\Antigravity\\Juggalo Game\\archive_downloads\\Kenney Game Assets 1 version 42\\3D assets\\Fantasy Town Kit\\Models\\GLTF format\\stairsStone.glb",
+      "dest_rel": "models/stage/stairsStone.glb",
+      "role": "3D diorama prop",
+      "bytes": 9792,
+      "orig_size": null,
+      "staged_size": null
+    },
+    {
+      "src": "C:\\Users\\Patrick\\Documents\\Antigravity\\Juggalo Game\\archive_downloads\\Kenney Game Assets 1 version 42\\3D assets\\Fantasy Town Kit\\Models\\GLTF format\\stallRed.glb",
+      "dest_rel": "models/stage/stallRed.glb",
+      "role": "3D diorama prop",
+      "bytes": 45356,
+      "orig_size": null,
+      "staged_size": null
+    },
+    {
+      "src": "C:\\Users\\Patrick\\Documents\\Antigravity\\Juggalo Game\\archive_downloads\\Kenney Game Assets 1 version 42\\3D assets\\Fantasy Town Kit\\Models\\GLTF format\\stallBench.glb",
+      "dest_rel": "models/stage/stallBench.glb",
+      "role": "3D diorama prop",
+      "bytes": 10584,
+      "orig_size": null,
+      "staged_size": null
+    },
+    {
+      "src": "C:\\Users\\Patrick\\Documents\\Antigravity\\Juggalo Game\\archive_downloads\\Kenney Game Assets 1 version 42\\3D assets\\Fantasy Town Kit\\Models\\GLTF format\\treeCrooked.glb",
+      "dest_rel": "models/stage/treeCrooked.glb",
+      "role": "3D diorama prop",
+      "bytes": 16252,
+      "orig_size": null,
+      "staged_size": null
+    },
+    {
+      "src": "C:\\Users\\Patrick\\Documents\\Antigravity\\Juggalo Game\\archive_downloads\\Kenney Game Assets 1 version 42\\3D assets\\Fantasy Town Kit\\Models\\GLTF format\\treeHighCrooked.glb",
+      "dest_rel": "models/stage/treeHighCrooked.glb",
+      "role": "3D diorama prop",
+      "bytes": 18168,
+      "orig_size": null,
+      "staged_size": null
+    },
+    {
+      "src": "C:\\Users\\Patrick\\Documents\\Antigravity\\Juggalo Game\\archive_downloads\\Kenney Game Assets 1 version 42\\3D assets\\Fantasy Town Kit\\Models\\GLTF format\\wallBroken.glb",
+      "dest_rel": "models/stage/wallBroken.glb",
+      "role": "3D diorama prop",
+      "bytes": 12864,
+      "orig_size": null,
+      "staged_size": null
+    },
+    {
+      "src": "C:\\Users\\Patrick\\Documents\\Antigravity\\Juggalo Game\\archive_downloads\\Kenney Game Assets 1 version 42\\3D assets\\Fantasy Town Kit\\Models\\GLTF format\\wallWoodDoor.glb",
+      "dest_rel": "models/stage/wallWoodDoor.glb",
+      "role": "3D diorama prop",
+      "bytes": 26888,
+      "orig_size": null,
+      "staged_size": null
+    },
+    {
+      "src": "C:\\Users\\Patrick\\Documents\\Antigravity\\Juggalo Game\\archive_downloads\\Kenney Game Assets 1 version 42\\3D assets\\Fantasy Town Kit\\Models\\GLTF format\\wheel.glb",
+      "dest_rel": "models/stage/wheel.glb",
+      "role": "3D diorama prop",
+      "bytes": 16000,
+      "orig_size": null,
+      "staged_size": null
+    },
+    {
+      "src": "C:\\Users\\Patrick\\Documents\\Antigravity\\Juggalo Game\\archive_downloads\\Pixel Art plataformer painted style\\PREVIEWS\\Backgrounds\\Background-5-3.png",
+      "dest_rel": "backdrops/cemetery_moon_horizon.png",
+      "role": "2.5D stage backdrop flat",
+      "bytes": 40924,
+      "orig_size": [
+        950,
+        382
+      ],
+      "staged_size": [
+        950,
+        382
+      ]
+    },
+    {
+      "src": "C:\\Users\\Patrick\\Documents\\Antigravity\\Juggalo Game\\archive_downloads\\Pixel Art plataformer painted style\\PNG\\Night\\Layer 1.png",
+      "dest_rel": "backdrops/night_sky_layer1.png",
+      "role": "2.5D stage backdrop flat",
+      "bytes": 30216,
+      "orig_size": [
+        950,
+        382
+      ],
+      "staged_size": [
+        950,
+        382
+      ]
+    },
+    {
+      "src": "C:\\Users\\Patrick\\Documents\\Antigravity\\Juggalo Game\\archive_downloads\\Pixel Art plataformer painted style\\PNG\\Night\\Layer 2.png",
+      "dest_rel": "backdrops/night_stars_layer2.png",
+      "role": "2.5D stage backdrop flat",
+      "bytes": 6480,
+      "orig_size": [
+        950,
+        382
+      ],
+      "staged_size": [
+        950,
+        382
+      ]
+    },
+    {
+      "src": "C:\\Users\\Patrick\\Documents\\Antigravity\\Juggalo Game\\archive_downloads\\Pixel Art plataformer painted style\\PNG\\Night\\Layer 3.png",
+      "dest_rel": "backdrops/night_fog_layer3.png",
+      "role": "2.5D stage backdrop flat",
+      "bytes": 16682,
+      "orig_size": [
+        950,
+        382
+      ],
+      "staged_size": [
+        950,
+        382
+      ]
+    },
+    {
+      "src": "C:\\Users\\Patrick\\Documents\\Antigravity\\Juggalo Game\\archive_downloads\\Pixel Art plataformer painted style\\PNG\\Night\\Layer 4.png",
+      "dest_rel": "backdrops/night_treeline_layer4.png",
+      "role": "2.5D stage backdrop flat",
+      "bytes": 4656,
+      "orig_size": [
+        950,
+        382
+      ],
+      "staged_size": [
+        950,
+        382
+      ]
+    },
+    {
+      "src": "C:\\Users\\Patrick\\Documents\\Antigravity\\Juggalo Game\\archive_downloads\\Pixel Art plataformer painted style\\PNG\\Library (update 3.0)\\layer3.png",
+      "dest_rel": "backdrops/gothic_library_layer3.png",
+      "role": "2.5D stage backdrop flat",
+      "bytes": 19042,
+      "orig_size": [
+        648,
+        364
+      ],
+      "staged_size": [
+        648,
+        364
+      ]
+    },
+    {
+      "src": "C:\\Users\\Patrick\\Documents\\Antigravity\\Juggalo Game\\archive_downloads\\Pixel Art plataformer painted style\\PNG\\Dungeon 01\\Layer 1 anim 1.png",
+      "dest_rel": "backdrops/dungeon_torch_wall.png",
+      "role": "2.5D stage backdrop flat",
+      "bytes": 18732,
+      "orig_size": [
+        912,
+        364
+      ],
+      "staged_size": [
+        912,
+        364
+      ]
+    },
+    {
+      "src": "C:\\Users\\Patrick\\Documents\\Antigravity\\Juggalo Game\\archive_downloads\\Pixel Art plataformer painted style\\PNG\\Dungeon 2\\Layer 2 anim 2.png",
+      "dest_rel": "backdrops/dungeon_gears_silhouette.png",
+      "role": "2.5D stage backdrop flat",
+      "bytes": 33786,
+      "orig_size": [
+        912,
+        364
+      ],
+      "staged_size": [
+        912,
+        364
+      ]
+    },
+    {
+      "src": "C:\\Users\\Patrick\\Documents\\Antigravity\\Juggalo Game\\archive_downloads\\Glitch Brushes 2\\CSP\\glitch brushes 2 patterns\\pattern12.png",
+      "dest_rel": "overlays/pattern12.png",
+      "role": "paper-grime/glitch alpha overlay",
+      "bytes": 8584,
+      "orig_size": [
+        272,
+        272
+      ],
+      "staged_size": [
+        272,
+        272
+      ]
+    },
+    {
+      "src": "C:\\Users\\Patrick\\Documents\\Antigravity\\Juggalo Game\\archive_downloads\\Glitch Brushes 2\\CSP\\glitch brushes 2 patterns\\pattern22.png",
+      "dest_rel": "overlays/pattern22.png",
+      "role": "paper-grime/glitch alpha overlay",
+      "bytes": 16210,
+      "orig_size": [
+        400,
+        400
+      ],
+      "staged_size": [
+        400,
+        400
+      ]
+    },
+    {
+      "src": "C:\\Users\\Patrick\\Documents\\Antigravity\\Juggalo Game\\archive_downloads\\Glitch Brushes 2\\CSP\\glitch brushes 2 patterns\\pattern26.png",
+      "dest_rel": "overlays/pattern26.png",
+      "role": "paper-grime/glitch alpha overlay",
+      "bytes": 23537,
+      "orig_size": [
+        400,
+        400
+      ],
+      "staged_size": [
+        400,
+        400
+      ]
+    },
+    {
+      "src": "C:\\Users\\Patrick\\Documents\\Antigravity\\Juggalo Game\\archive_downloads\\Glitch Brushes 2\\CSP\\glitch brushes 2 patterns\\pattern63.png",
+      "dest_rel": "overlays/pattern63.png",
+      "role": "paper-grime/glitch alpha overlay",
+      "bytes": 24253,
+      "orig_size": [
+        320,
+        320
+      ],
+      "staged_size": [
+        320,
+        320
+      ]
+    },
+    {
+      "src": "C:\\Users\\Patrick\\Documents\\Antigravity\\Juggalo Game\\archive_downloads\\Glitch Brushes (Dithering & Text)\\CSP\\dither patterns\\dither1.png",
+      "dest_rel": "overlays/dither1.png",
+      "role": "dither/paper grain overlay",
+      "bytes": 37248,
+      "orig_size": [
+        640,
+        400
+      ],
+      "staged_size": [
+        640,
+        400
+      ]
+    },
+    {
+      "src": "C:\\Users\\Patrick\\Documents\\Antigravity\\Juggalo Game\\archive_downloads\\Glitch Brushes (Dithering & Text)\\CSP\\dither patterns\\dither4.png",
+      "dest_rel": "overlays/dither4.png",
+      "role": "dither/paper grain overlay",
+      "bytes": 398575,
+      "orig_size": [
+        640,
+        800
+      ],
+      "staged_size": [
+        512,
+        640
+      ]
+    },
+    {
+      "src": "C:\\Users\\Patrick\\Documents\\Antigravity\\Juggalo Game\\archive_downloads\\Glitch Brushes (Dithering & Text)\\CSP\\dither patterns\\texture1.png",
+      "dest_rel": "overlays/texture1.png",
+      "role": "dither/paper grain overlay",
+      "bytes": 68853,
+      "orig_size": [
+        640,
+        640
+      ],
+      "staged_size": [
+        640,
+        640
+      ]
+    },
+    {
+      "src": "C:\\Users\\Patrick\\Documents\\Antigravity\\Juggalo Game\\archive_downloads\\Glitch Brushes (Dithering & Text)\\CSP\\dither patterns\\texture2.png",
+      "dest_rel": "overlays/texture2.png",
+      "role": "dither/paper grain overlay",
+      "bytes": 34602,
+      "orig_size": [
+        640,
+        640
+      ],
+      "staged_size": [
+        640,
+        640
+      ]
+    },
+    {
+      "src": "C:\\Users\\Patrick\\Documents\\Antigravity\\Juggalo Game\\archive_downloads\\Kenney Game Assets 1 version 42\\2D assets\\Smoke Particles\\PNG\\Black smoke\\blackSmoke00.png",
+      "dest_rel": "vfx/blackSmoke00.png",
+      "role": "smoke/hit VFX",
+      "bytes": 52454,
+      "orig_size": [
+        362,
+        336
+      ],
+      "staged_size": [
+        362,
+        336
+      ]
+    },
+    {
+      "src": "C:\\Users\\Patrick\\Documents\\Antigravity\\Juggalo Game\\archive_downloads\\Kenney Game Assets 1 version 42\\2D assets\\Smoke Particles\\PNG\\Black smoke\\blackSmoke01.png",
+      "dest_rel": "vfx/blackSmoke01.png",
+      "role": "smoke/hit VFX",
+      "bytes": 56263,
+      "orig_size": [
+        398,
+        364
+      ],
+      "staged_size": [
+        398,
+        364
+      ]
+    },
+    {
+      "src": "C:\\Users\\Patrick\\Documents\\Antigravity\\Juggalo Game\\archive_downloads\\Kenney Game Assets 1 version 42\\2D assets\\Smoke Particles\\PNG\\Black smoke\\blackSmoke02.png",
+      "dest_rel": "vfx/blackSmoke02.png",
+      "role": "smoke/hit VFX",
+      "bytes": 51902,
+      "orig_size": [
+        386,
+        342
+      ],
+      "staged_size": [
+        386,
+        342
+      ]
+    },
+    {
+      "src": "C:\\Users\\Patrick\\Documents\\Antigravity\\Juggalo Game\\archive_downloads\\Kenney Game Assets 1 version 42\\2D assets\\Smoke Particles\\PNG\\Black smoke\\blackSmoke03.png",
+      "dest_rel": "vfx/blackSmoke03.png",
+      "role": "smoke/hit VFX",
+      "bytes": 54464,
+      "orig_size": [
+        351,
+        367
+      ],
+      "staged_size": [
+        351,
+        367
+      ]
+    },
+    {
+      "src": "C:\\Users\\Patrick\\Documents\\Antigravity\\Juggalo Game\\archive_downloads\\Kenney Game Assets 1 version 42\\2D assets\\Smoke Particles\\PNG\\Black smoke\\blackSmoke04.png",
+      "dest_rel": "vfx/blackSmoke04.png",
+      "role": "smoke/hit VFX",
+      "bytes": 56049,
+      "orig_size": [
+        386,
+        364
+      ],
+      "staged_size": [
+        386,
+        364
+      ]
+    },
+    {
+      "src": "C:\\Users\\Patrick\\Documents\\Antigravity\\Juggalo Game\\archive_downloads\\Kenney Game Assets 1 version 42\\2D assets\\Smoke Particles\\PNG\\Black smoke\\blackSmoke05.png",
+      "dest_rel": "vfx/blackSmoke05.png",
+      "role": "smoke/hit VFX",
+      "bytes": 56442,
+      "orig_size": [
+        377,
+        348
+      ],
+      "staged_size": [
+        377,
+        348
+      ]
+    },
+    {
+      "src": "C:\\Users\\Patrick\\Documents\\Antigravity\\Juggalo Game\\archive_downloads\\Kenney Game Assets 1 version 42\\2D assets\\Boardgame Pack\\PNG\\Cards\\cardBack_red1.png",
+      "dest_rel": "cards/cardBack_red1.png",
+      "role": "carnival/battle card prop",
+      "bytes": 407,
+      "orig_size": [
+        140,
+        190
+      ],
+      "staged_size": [
+        140,
+        190
+      ]
+    },
+    {
+      "src": "C:\\Users\\Patrick\\Documents\\Antigravity\\Juggalo Game\\archive_downloads\\Kenney Game Assets 1 version 42\\2D assets\\Boardgame Pack\\PNG\\Cards\\cardBack_red5.png",
+      "dest_rel": "cards/cardBack_red5.png",
+      "role": "carnival/battle card prop",
+      "bytes": 1052,
+      "orig_size": [
+        140,
+        190
+      ],
+      "staged_size": [
+        140,
+        190
+      ]
+    },
+    {
+      "src": "C:\\Users\\Patrick\\Documents\\Antigravity\\Juggalo Game\\archive_downloads\\Kenney Game Assets 1 version 42\\2D assets\\Boardgame Pack\\PNG\\Cards\\cardClubsA.png",
+      "dest_rel": "cards/cardClubsA.png",
+      "role": "carnival/battle card prop",
+      "bytes": 1822,
+      "orig_size": [
+        140,
+        190
+      ],
+      "staged_size": [
+        140,
+        190
+      ]
+    },
+    {
+      "src": "C:\\Users\\Patrick\\Documents\\Antigravity\\Juggalo Game\\archive_downloads\\Kenney Game Assets 1 version 42\\2D assets\\Boardgame Pack\\PNG\\Cards\\cardDiamondsA.png",
+      "dest_rel": "cards/cardDiamondsA.png",
+      "role": "carnival/battle card prop",
+      "bytes": 1731,
+      "orig_size": [
+        140,
+        190
+      ],
+      "staged_size": [
+        140,
+        190
+      ]
+    },
+    {
+      "src": "C:\\Users\\Patrick\\Documents\\Antigravity\\Juggalo Game\\archive_downloads\\Kenney Game Assets 1 version 42\\2D assets\\Boardgame Pack\\PNG\\Cards\\cardHeartsA.png",
+      "dest_rel": "cards/cardHeartsA.png",
+      "role": "carnival/battle card prop",
+      "bytes": 1730,
+      "orig_size": [
+        140,
+        190
+      ],
+      "staged_size": [
+        140,
+        190
+      ]
+    },
+    {
+      "src": "C:\\Users\\Patrick\\Documents\\Antigravity\\Juggalo Game\\archive_downloads\\Kenney Game Assets 1 version 42\\2D assets\\Boardgame Pack\\PNG\\Cards\\cardSpadesA.png",
+      "dest_rel": "cards/cardSpadesA.png",
+      "role": "carnival/battle card prop",
+      "bytes": 1745,
+      "orig_size": [
+        140,
+        190
+      ],
+      "staged_size": [
+        140,
+        190
+      ]
+    },
+    {
+      "src": "C:\\Users\\Patrick\\Documents\\Antigravity\\Juggalo Game\\archive_downloads\\Kenney Game Assets 1 version 42\\2D assets\\Boardgame Pack\\PNG\\Cards\\cardSpadesK.png",
+      "dest_rel": "cards/cardSpadesK.png",
+      "role": "carnival/battle card prop",
+      "bytes": 2076,
+      "orig_size": [
+        140,
+        190
+      ],
+      "staged_size": [
+        140,
+        190
+      ]
+    },
+    {
+      "src": "C:\\Users\\Patrick\\Documents\\Antigravity\\Juggalo Game\\archive_downloads\\Kenney Game Assets 1 version 42\\2D assets\\Boardgame Pack\\PNG\\Cards\\cardJoker.png",
+      "dest_rel": "cards/cardJoker.png",
+      "role": "carnival/battle card prop",
+      "bytes": 2594,
+      "orig_size": [
+        140,
+        190
+      ],
+      "staged_size": [
+        140,
+        190
+      ]
+    },
+    {
+      "src": "C:\\Users\\Patrick\\Documents\\Antigravity\\Juggalo Game\\archive_downloads\\Kenney Game Assets 1 version 42\\2D assets\\Game Icons\\PNG\\White\\1x\\star.png",
+      "dest_rel": "ui/icons/star.png",
+      "role": "HUD/action icon",
+      "bytes": 353,
+      "orig_size": [
+        50,
+        50
+      ],
+      "staged_size": [
+        50,
+        50
+      ]
+    },
+    {
+      "src": "C:\\Users\\Patrick\\Documents\\Antigravity\\Juggalo Game\\archive_downloads\\Kenney Game Assets 1 version 42\\2D assets\\Game Icons\\PNG\\White\\1x\\exclamation.png",
+      "dest_rel": "ui/icons/exclamation.png",
+      "role": "HUD/action icon",
+      "bytes": 238,
+      "orig_size": [
+        50,
+        50
+      ],
+      "staged_size": [
+        50,
+        50
+      ]
+    },
+    {
+      "src": "C:\\Users\\Patrick\\Documents\\Antigravity\\Juggalo Game\\archive_downloads\\Kenney Game Assets 1 version 42\\2D assets\\Game Icons\\PNG\\White\\1x\\audioOn.png",
+      "dest_rel": "ui/icons/audioOn.png",
+      "role": "HUD/action icon",
+      "bytes": 368,
+      "orig_size": [
+        50,
+        50
+      ],
+      "staged_size": [
+        50,
+        50
+      ]
+    },
+    {
+      "src": "C:\\Users\\Patrick\\Documents\\Antigravity\\Juggalo Game\\archive_downloads\\Kenney Game Assets 1 version 42\\2D assets\\Game Icons\\PNG\\White\\1x\\audioOff.png",
+      "dest_rel": "ui/icons/audioOff.png",
+      "role": "HUD/action icon",
+      "bytes": 232,
+      "orig_size": [
+        50,
+        50
+      ],
+      "staged_size": [
+        50,
+        50
+      ]
+    },
+    {
+      "src": "C:\\Users\\Patrick\\Documents\\Antigravity\\Juggalo Game\\archive_downloads\\Kenney Game Assets 1 version 42\\2D assets\\Game Icons\\PNG\\White\\1x\\pause.png",
+      "dest_rel": "ui/icons/pause.png",
+      "role": "HUD/action icon",
+      "bytes": 183,
+      "orig_size": [
+        50,
+        50
+      ],
+      "staged_size": [
+        50,
+        50
+      ]
+    },
+    {
+      "src": "C:\\Users\\Patrick\\Documents\\Antigravity\\Juggalo Game\\archive_downloads\\Kenney Game Assets 1 version 42\\2D assets\\Game Icons\\PNG\\White\\1x\\gear.png",
+      "dest_rel": "ui/icons/gear.png",
+      "role": "HUD/action icon",
+      "bytes": 502,
+      "orig_size": [
+        50,
+        50
+      ],
+      "staged_size": [
+        50,
+        50
+      ]
+    },
+    {
+      "src": "C:\\Users\\Patrick\\Documents\\Antigravity\\Juggalo Game\\archive_downloads\\Kenney Game Assets 1 version 42\\2D assets\\Game Icons\\PNG\\White\\1x\\checkmark.png",
+      "dest_rel": "ui/icons/checkmark.png",
+      "role": "HUD/action icon",
+      "bytes": 386,
+      "orig_size": [
+        50,
+        50
+      ],
+      "staged_size": [
+        50,
+        50
+      ]
+    },
+    {
+      "src": "C:\\Users\\Patrick\\Documents\\Antigravity\\Juggalo Game\\archive_downloads\\Kenney Game Assets 1 version 42\\2D assets\\Game Icons\\PNG\\White\\1x\\cross.png",
+      "dest_rel": "ui/icons/cross.png",
+      "role": "HUD/action icon",
+      "bytes": 341,
+      "orig_size": [
+        50,
+        50
+      ],
+      "staged_size": [
+        50,
+        50
+      ]
+    },
+    {
+      "src": "C:\\Users\\Patrick\\Documents\\Antigravity\\Juggalo Game\\archive_downloads\\Kenney Game Assets 1 version 42\\2D assets\\UI Adventure Pack\\PNG\\panel_brown.png",
+      "dest_rel": "ui/frames/panel_brown.png",
+      "role": "battle/menu frame",
+      "bytes": 525,
+      "orig_size": [
+        100,
+        100
+      ],
+      "staged_size": [
+        100,
+        100
+      ]
+    },
+    {
+      "src": "C:\\Users\\Patrick\\Documents\\Antigravity\\Juggalo Game\\archive_downloads\\Kenney Game Assets 1 version 42\\2D assets\\UI Adventure Pack\\PNG\\panelInset_beige.png",
+      "dest_rel": "ui/frames/panelInset_beige.png",
+      "role": "battle/menu frame",
+      "bytes": 467,
+      "orig_size": [
+        93,
+        94
+      ],
+      "staged_size": [
+        93,
+        94
+      ]
+    },
+    {
+      "src": "C:\\Users\\Patrick\\Documents\\Antigravity\\Juggalo Game\\archive_downloads\\Kenney Game Assets 1 version 42\\2D assets\\UI Adventure Pack\\PNG\\buttonLong_brown.png",
+      "dest_rel": "ui/frames/buttonLong_brown.png",
+      "role": "battle/menu frame",
+      "bytes": 496,
+      "orig_size": [
+        190,
+        49
+      ],
+      "staged_size": [
+        190,
+        49
+      ]
+    },
+    {
+      "src": "C:\\Users\\Patrick\\Documents\\Antigravity\\Juggalo Game\\archive_downloads\\Kenney Game Assets 1 version 42\\2D assets\\UI Adventure Pack\\PNG\\buttonLong_brown_pressed.png",
+      "dest_rel": "ui/frames/buttonLong_brown_pressed.png",
+      "role": "battle/menu frame",
+      "bytes": 434,
+      "orig_size": [
+        190,
+        45
+      ],
+      "staged_size": [
+        190,
+        45
+      ]
+    },
+    {
+      "src": "C:\\Users\\Patrick\\Documents\\Antigravity\\Juggalo Game\\archive_downloads\\Kenney Game Assets 1 version 42\\2D assets\\UI Adventure Pack\\PNG\\buttonSquare_brown.png",
+      "dest_rel": "ui/frames/buttonSquare_brown.png",
+      "role": "battle/menu frame",
+      "bytes": 401,
+      "orig_size": [
+        45,
+        49
+      ],
+      "staged_size": [
+        45,
+        49
+      ]
+    },
+    {
+      "src": "C:\\Users\\Patrick\\Documents\\Antigravity\\Juggalo Game\\archive_downloads\\Kenney Game Assets 1 version 42\\2D assets\\UI Adventure Pack\\PNG\\buttonSquare_brown_pressed.png",
+      "dest_rel": "ui/frames/buttonSquare_brown_pressed.png",
+      "role": "battle/menu frame",
+      "bytes": 346,
+      "orig_size": [
+        45,
+        45
+      ],
+      "staged_size": [
+        45,
+        45
+      ]
+    },
+    {
+      "src": "C:\\Users\\Patrick\\Documents\\Antigravity\\Juggalo Game\\archive_downloads\\Kenney Game Assets 1 version 42\\2D assets\\UI Adventure Pack\\PNG\\arrowBrown_left.png",
+      "dest_rel": "ui/frames/arrowBrown_left.png",
+      "role": "battle/menu frame",
+      "bytes": 454,
+      "orig_size": [
+        22,
+        21
+      ],
+      "staged_size": [
+        22,
+        21
+      ]
+    },
+    {
+      "src": "C:\\Users\\Patrick\\Documents\\Antigravity\\Juggalo Game\\archive_downloads\\Kenney Game Assets 1 version 42\\2D assets\\UI Adventure Pack\\PNG\\arrowBrown_right.png",
+      "dest_rel": "ui/frames/arrowBrown_right.png",
+      "role": "battle/menu frame",
+      "bytes": 451,
+      "orig_size": [
+        22,
+        21
+      ],
+      "staged_size": [
+        22,
+        21
+      ]
+    },
+    {
+      "src": "C:\\Users\\Patrick\\Documents\\Antigravity\\Juggalo Game\\archive_downloads\\Kenney Game Assets 1 version 42\\Fonts\\Kenney Thick.ttf",
+      "dest_rel": "fonts/Kenney Thick.ttf",
+      "role": "UI display/pixel font",
+      "bytes": 9448,
+      "orig_size": null,
+      "staged_size": null
+    },
+    {
+      "src": "C:\\Users\\Patrick\\Documents\\Antigravity\\Juggalo Game\\archive_downloads\\Kenney Game Assets 1 version 42\\Fonts\\Kenney Pixel.ttf",
+      "dest_rel": "fonts/Kenney Pixel.ttf",
+      "role": "UI display/pixel font",
+      "bytes": 28276,
+      "orig_size": null,
+      "staged_size": null
+    },
+    {
+      "src": "C:\\Users\\Patrick\\Documents\\Antigravity\\Juggalo Game\\archive_downloads\\Kenney Game Assets 1 version 42\\Audio\\RPG sounds (50 sounds)\\footstep00.ogg",
+      "dest_rel": "audio/footstep00.ogg",
+      "role": "SFX",
+      "bytes": 9475,
+      "orig_size": null,
+      "staged_size": null
+    },
+    {
+      "src": "C:\\Users\\Patrick\\Documents\\Antigravity\\Juggalo Game\\archive_downloads\\Kenney Game Assets 1 version 42\\Audio\\RPG sounds (50 sounds)\\footstep01.ogg",
+      "dest_rel": "audio/footstep01.ogg",
+      "role": "SFX",
+      "bytes": 9900,
+      "orig_size": null,
+      "staged_size": null
+    },
+    {
+      "src": "C:\\Users\\Patrick\\Documents\\Antigravity\\Juggalo Game\\archive_downloads\\Kenney Game Assets 1 version 42\\Audio\\RPG sounds (50 sounds)\\drawKnife1.ogg",
+      "dest_rel": "audio/drawKnife1.ogg",
+      "role": "SFX",
+      "bytes": 11134,
+      "orig_size": null,
+      "staged_size": null
+    },
+    {
+      "src": "C:\\Users\\Patrick\\Documents\\Antigravity\\Juggalo Game\\archive_downloads\\Kenney Game Assets 1 version 42\\Audio\\RPG sounds (50 sounds)\\knifeSlice.ogg",
+      "dest_rel": "audio/knifeSlice.ogg",
+      "role": "SFX",
+      "bytes": 15532,
+      "orig_size": null,
+      "staged_size": null
+    },
+    {
+      "src": "C:\\Users\\Patrick\\Documents\\Antigravity\\Juggalo Game\\archive_downloads\\Kenney Game Assets 1 version 42\\Audio\\RPG sounds (50 sounds)\\creak1.ogg",
+      "dest_rel": "audio/creak1.ogg",
+      "role": "SFX",
+      "bytes": 15761,
+      "orig_size": null,
+      "staged_size": null
+    },
+    {
+      "src": "C:\\Users\\Patrick\\Documents\\Antigravity\\Juggalo Game\\archive_downloads\\Kenney Game Assets 1 version 42\\Audio\\RPG sounds (50 sounds)\\doorOpen_1.ogg",
+      "dest_rel": "audio/doorOpen_1.ogg",
+      "role": "SFX",
+      "bytes": 22848,
+      "orig_size": null,
+      "staged_size": null
+    },
+    {
+      "src": "C:\\Users\\Patrick\\Documents\\Antigravity\\Juggalo Game\\archive_downloads\\Kenney Game Assets 1 version 42\\Audio\\RPG sounds (50 sounds)\\doorClose_1.ogg",
+      "dest_rel": "audio/doorClose_1.ogg",
+      "role": "SFX",
+      "bytes": 18564,
+      "orig_size": null,
+      "staged_size": null
+    },
+    {
+      "src": "C:\\Users\\Patrick\\Documents\\Antigravity\\Juggalo Game\\archive_downloads\\Kenney Game Assets 1 version 42\\Audio\\RPG sounds (50 sounds)\\bookFlip1.ogg",
+      "dest_rel": "audio/bookFlip1.ogg",
+      "role": "SFX",
+      "bytes": 18248,
+      "orig_size": null,
+      "staged_size": null
+    },
+    {
+      "src": "C:\\Users\\Patrick\\Documents\\Antigravity\\Juggalo Game\\archive_downloads\\Kenney Game Assets 1 version 42\\Audio\\RPG sounds (50 sounds)\\handleCoins.ogg",
+      "dest_rel": "audio/handleCoins.ogg",
+      "role": "SFX",
+      "bytes": 25394,
+      "orig_size": null,
+      "staged_size": null
+    },
+    {
+      "src": "C:\\Users\\Patrick\\Documents\\Antigravity\\Juggalo Game\\archive_downloads\\Kenney Game Assets 1 version 42\\Audio\\RPG sounds (50 sounds)\\metalClick.ogg",
+      "dest_rel": "audio/metalClick.ogg",
+      "role": "SFX",
+      "bytes": 13615,
+      "orig_size": null,
+      "staged_size": null
+    },
+    {
+      "src": "C:\\Users\\Patrick\\Documents\\Antigravity\\Juggalo Game\\archive_downloads\\Kenney Game Assets 1 version 42\\Audio\\UI sounds (50 sounds)\\click1.ogg",
+      "dest_rel": "audio/click1.ogg",
+      "role": "SFX",
+      "bytes": 6952,
+      "orig_size": null,
+      "staged_size": null
+    },
+    {
+      "src": "C:\\Users\\Patrick\\Documents\\Antigravity\\Juggalo Game\\archive_downloads\\Kenney Game Assets 1 version 42\\Audio\\UI sounds (50 sounds)\\rollover1.ogg",
+      "dest_rel": "audio/rollover1.ogg",
+      "role": "SFX",
+      "bytes": 9144,
+      "orig_size": null,
+      "staged_size": null
+    },
+    {
+      "src": "C:\\Users\\Patrick\\Documents\\Antigravity\\Juggalo Game\\archive_downloads\\Kenney Game Assets 1 version 42\\Audio\\UI sounds (50 sounds)\\switch10.ogg",
+      "dest_rel": "audio/switch10.ogg",
+      "role": "SFX",
+      "bytes": 12328,
+      "orig_size": null,
+      "staged_size": null
+    },
+    {
+      "src": "C:\\Users\\Patrick\\Documents\\Antigravity\\Juggalo Game\\archive_downloads\\Kenney Game Assets 1 version 42\\Audio\\Casino sounds (50 sounds)\\cardFan1.ogg",
+      "dest_rel": "audio/cardFan1.ogg",
+      "role": "SFX",
+      "bytes": 30824,
+      "orig_size": null,
+      "staged_size": null
+    },
+    {
+      "src": "C:\\Users\\Patrick\\Documents\\Antigravity\\Juggalo Game\\archive_downloads\\Kenney Game Assets 1 version 42\\Audio\\Casino sounds (50 sounds)\\cardPlace1.ogg",
+      "dest_rel": "audio/cardPlace1.ogg",
+      "role": "SFX",
+      "bytes": 21967,
+      "orig_size": null,
+      "staged_size": null
+    },
+    {
+      "src": "C:\\Users\\Patrick\\Documents\\Antigravity\\Juggalo Game\\archive_downloads\\Kenney Game Assets 1 version 42\\Audio\\Casino sounds (50 sounds)\\cardShuffle.ogg",
+      "dest_rel": "audio/cardShuffle.ogg",
+      "role": "SFX",
+      "bytes": 82048,
+      "orig_size": null,
+      "staged_size": null
+    }
+  ],
+  "style_refs": [
+    {
+      "src": "C:\\Users\\Patrick\\Documents\\Antigravity\\Juggalo Game\\ICP assets\\extracted\\Vectors+PNGs\\Carnival Of Carnage\\600DPI.png",
+      "dest_rel": "icp/coc_600dpi.png",
+      "role": "ICP Dark Carnival visual DNA",
+      "bytes": 182319,
+      "orig_size": [
+        2303,
+        3709
+      ],
+      "staged_size": [
+        636,
+        1024
+      ]
+    },
+    {
+      "src": "C:\\Users\\Patrick\\Documents\\Antigravity\\Juggalo Game\\ICP assets\\extracted\\Vectors+PNGs\\Riddle Box\\No Background\\600DPI.png",
+      "dest_rel": "icp/riddle_box.png",
+      "role": "ICP Dark Carnival visual DNA",
+      "bytes": 279442,
+      "orig_size": [
+        1814,
+        2743
+      ],
+      "staged_size": [
+        677,
+        1024
+      ]
+    },
+    {
+      "src": "C:\\Users\\Patrick\\Documents\\Antigravity\\Juggalo Game\\ICP assets\\extracted\\Vectors+PNGs\\Ringmaster\\No Background\\600DPI.png",
+      "dest_rel": "icp/ringmaster.png",
+      "role": "ICP Dark Carnival visual DNA",
+      "bytes": 255035,
+      "orig_size": [
+        2193,
+        2573
+      ],
+      "staged_size": [
+        873,
+        1024
+      ]
+    },
+    {
+      "src": "C:\\Users\\Patrick\\Documents\\Antigravity\\Juggalo Game\\ICP assets\\extracted\\Vectors+PNGs\\Milenko\\Red\\600DPI.png",
+      "dest_rel": "icp/milenko_red.png",
+      "role": "ICP Dark Carnival visual DNA",
+      "bytes": 371936,
+      "orig_size": [
+        1552,
+        1713
+      ],
+      "staged_size": [
+        928,
+        1024
+      ]
+    },
+    {
+      "src": "C:\\Users\\Patrick\\Documents\\Antigravity\\Juggalo Game\\ICP assets\\extracted\\Vectors+PNGs\\Jeckel Brothers\\Split\\600DPI.png",
+      "dest_rel": "icp/jeckel_split.png",
+      "role": "ICP Dark Carnival visual DNA",
+      "bytes": 160396,
+      "orig_size": [
+        2599,
+        3454
+      ],
+      "staged_size": [
+        771,
+        1024
+      ]
+    },
+    {
+      "src": "C:\\Users\\Patrick\\Documents\\Antigravity\\Juggalo Game\\ICP assets\\extracted\\Vectors+PNGs\\The Wraith\\Black\\600DPI.png",
+      "dest_rel": "icp/wraith_black.png",
+      "role": "ICP Dark Carnival visual DNA",
+      "bytes": 247087,
+      "orig_size": [
+        2114,
+        3533
+      ],
+      "staged_size": [
+        613,
+        1024
+      ]
+    },
+    {
+      "src": "C:\\Users\\Patrick\\Documents\\Antigravity\\Juggalo Game\\ICP assets\\extracted\\Vectors+PNGs\\Hatchetman\\600DPI.png",
+      "dest_rel": "icp/hatchetman.png",
+      "role": "ICP Dark Carnival visual DNA",
+      "bytes": 214939,
+      "orig_size": [
+        2013,
+        1889
+      ],
+      "staged_size": [
+        1024,
+        961
+      ]
+    },
+    {
+      "src": "C:\\Users\\Patrick\\Pictures\\JuggaloPaperMario\\PMTTYD_Sprites\\Bosses\\Atomic Boo.png",
+      "dest_rel": "pmttyd/atomic_boo_sheet.png",
+      "role": "Paper Mario TTYD puppet-cutout rig ref",
+      "bytes": 350901,
+      "orig_size": [
+        1119,
+        1671
+      ],
+      "staged_size": [
+        686,
+        1024
+      ]
+    },
+    {
+      "src": "C:\\Users\\Patrick\\Pictures\\JuggaloPaperMario\\PMTTYD_Sprites\\Bosses\\Doopliss.png",
+      "dest_rel": "pmttyd/doopliss_sheet.png",
+      "role": "Paper Mario TTYD puppet-cutout rig ref",
+      "bytes": 80983,
+      "orig_size": [
+        838,
+        774
+      ],
+      "staged_size": [
+        838,
+        774
+      ]
+    },
+    {
+      "src": "C:\\Users\\Patrick\\Pictures\\JuggaloPaperMario\\PMTTYD_Sprites\\Enemies\\Boo.png",
+      "dest_rel": "pmttyd/boo_sheet.png",
+      "role": "Paper Mario TTYD puppet-cutout rig ref",
+      "bytes": 55751,
+      "orig_size": [
+        860,
+        417
+      ],
+      "staged_size": [
+        860,
+        417
+      ]
+    },
+    {
+      "src": "C:\\Users\\Patrick\\Pictures\\JuggaloPaperMario\\PMTTYD_Sprites\\Playable Characters\\Mario.png",
+      "dest_rel": "pmttyd/mario_rig_sheet.png",
+      "role": "Paper Mario TTYD puppet-cutout rig ref",
+      "bytes": 558532,
+      "orig_size": [
+        1302,
+        1599
+      ],
+      "staged_size": [
+        834,
+        1024
+      ]
+    },
+    {
+      "src": "C:\\Users\\Patrick\\Pictures\\JuggaloPaperMario\\PMTTYD_Textures\\Locations\\Creepy Steeple.png",
+      "dest_rel": "pmttyd/creepy_steeple.png",
+      "role": "PMTTYD stage texture ref",
+      "bytes": 527846,
+      "orig_size": [
+        1024,
+        1217
+      ],
+      "staged_size": [
+        1024,
+        1217
+      ]
+    },
+    {
+      "src": "C:\\Users\\Patrick\\Pictures\\JuggaloPaperMario\\PMTTYD_Textures\\Locations\\Twilight Town.png",
+      "dest_rel": "pmttyd/twilight_town.png",
+      "role": "PMTTYD stage texture ref",
+      "bytes": 324303,
+      "orig_size": [
+        768,
+        1248
+      ],
+      "staged_size": [
+        768,
+        1248
+      ]
+    },
+    {
+      "src": "C:\\Users\\Patrick\\Pictures\\JuggaloPaperMario\\PMTTYD_Textures\\Locations\\Backdrops.png",
+      "dest_rel": "pmttyd/backdrops.png",
+      "role": "PMTTYD stage texture ref",
+      "bytes": 645984,
+      "orig_size": [
+        1536,
+        4320
+      ],
+      "staged_size": [
+        546,
+        1536
+      ]
+    },
+    {
+      "src": "C:\\Users\\Patrick\\Documents\\Antigravity\\Juggalo Game\\asset_audit\\reports\\contact_sheets\\00_ref_icp_assets.png",
+      "dest_rel": "contact_sheets/00_ref_icp_assets.png",
+      "role": "Visual reference overview grid",
+      "bytes": 610310,
+      "orig_size": [
+        1600,
+        1198
+      ],
+      "staged_size": [
+        1600,
+        1198
+      ]
+    },
+    {
+      "src": "C:\\Users\\Patrick\\Documents\\Antigravity\\Juggalo Game\\asset_audit\\reports\\contact_sheets\\mp1_full_front.png",
+      "dest_rel": "contact_sheets/mp1_full_front.png",
+      "role": "Visual reference overview grid",
+      "bytes": 1273731,
+      "orig_size": [
+        1600,
+        1198
+      ],
+      "staged_size": [
+        1600,
+        1198
+      ]
+    },
+    {
+      "src": "C:\\Users\\Patrick\\Documents\\Antigravity\\Juggalo Game\\asset_audit\\reports\\contact_sheets\\kenney_3d_01.png",
+      "dest_rel": "contact_sheets/kenney_3d_01.png",
+      "role": "Visual reference overview grid",
+      "bytes": 489037,
+      "orig_size": [
+        1600,
+        1200
+      ],
+      "staged_size": [
+        1600,
+        1200
+      ]
+    }
+  ],
+  "totals": {
+    "runtime_assets": {
+      "files": 99,
+      "bytes": 10098707
+    },
+    "style_refs": {
+      "files": 17,
+      "bytes": 6628532
+    }
+  },
+  "within_budget": true
+}
