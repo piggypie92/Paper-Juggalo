@@ -3,6 +3,8 @@ import { getRigRegistry } from './assets/rigs/rigRegistry';
 import { CustomizationDrawer } from './components/CustomizationDrawer';
 import { DialogueBox } from './components/DialogueBox';
 import { SpriteViewerModal } from './components/SpriteViewerModal';
+import { CarnivalStageBackdrop } from './components/CarnivalStageBackdrop';
+import { CARNIVAL_ASSETS } from './data/carnivalAssetManifest';
 import defaultCustomization from './data/customizationConfig.json';
 import defaultDialogue from './data/dialogue.json';
 import jokerCardsData from './data/jokerCards.json';
@@ -209,18 +211,65 @@ export default function App() {
       {/* === DIEGETIC TITLE OVERLAY OVER LIVE DARK CARNIVAL GALLERY === */}
       {screenState === 'title' && (
         <div
-          className="fixed inset-0 z-50 flex flex-col items-center justify-between py-10 px-6 bg-gradient-to-b from-[#0a0612]/90 via-[#0d0818]/70 to-[#090510]/92 pointer-events-auto"
+          className="fixed inset-0 z-50 flex flex-col items-center justify-between py-10 px-6 bg-[#090510]/85 pointer-events-auto overflow-hidden"
           role="dialog"
           aria-modal="true"
           aria-label="Paper Carnival Title Screen"
         >
-          <div className="h-4" />
+          {/* Macabre Moonlit Carnival Stage Backdrop */}
+          <CarnivalStageBackdrop variant="title" />
+
+          {/* Hanging Corner Joker & Ace Playing Cards (Decorative, Pointer-Safe) */}
+          <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex items-start justify-between px-6 sm:px-14">
+            <div className="flex items-start gap-4">
+              <div className="pm-card-pennant flex flex-col items-center">
+                <div className="w-[2px] h-10 bg-amber-400/65" />
+                <img
+                  src={CARNIVAL_ASSETS.cards.joker}
+                  alt=""
+                  draggable={false}
+                  className="w-12 sm:w-14 h-auto -rotate-12 drop-shadow-[0_8px_12px_rgba(0,0,0,0.85)]"
+                />
+              </div>
+              <div className="pm-card-pennant hidden md:flex flex-col items-center" style={{ animationDelay: '-1.3s' }}>
+                <div className="w-[2px] h-16 bg-amber-400/50" />
+                <img
+                  src={CARNIVAL_ASSETS.cards.backRed1}
+                  alt=""
+                  draggable={false}
+                  className="w-11 h-auto rotate-6 drop-shadow-[0_8px_12px_rgba(0,0,0,0.85)] opacity-90"
+                />
+              </div>
+            </div>
+            <div className="flex items-start gap-4">
+              <div className="pm-card-pennant hidden md:flex flex-col items-center" style={{ animationDelay: '-0.8s' }}>
+                <div className="w-[2px] h-16 bg-amber-400/50" />
+                <img
+                  src={CARNIVAL_ASSETS.cards.spadesA}
+                  alt=""
+                  draggable={false}
+                  className="w-11 h-auto -rotate-6 drop-shadow-[0_8px_12px_rgba(0,0,0,0.85)] opacity-90"
+                />
+              </div>
+              <div className="pm-card-pennant flex flex-col items-center" style={{ animationDelay: '-1.9s' }}>
+                <div className="w-[2px] h-10 bg-amber-400/65" />
+                <img
+                  src={CARNIVAL_ASSETS.cards.joker}
+                  alt=""
+                  draggable={false}
+                  className="w-12 sm:w-14 h-auto rotate-12 drop-shadow-[0_8px_12px_rgba(0,0,0,0.85)]"
+                />
+              </div>
+            </div>
+          </div>
+
+          <div className="h-4 relative z-20" />
 
           {/* Bespoke Inline SVG Title Emblem Lockup */}
-          <div className="flex flex-col items-center text-center max-w-3xl">
+          <div className="relative z-20 flex flex-col items-center text-center max-w-3xl">
             <svg
               viewBox="0 0 740 225"
-              className="w-full max-w-[660px] h-auto drop-shadow-[0_10px_0_rgba(9,9,11,0.95)]"
+              className="w-full max-w-[660px] h-auto drop-shadow-[0_12px_0_rgba(9,9,11,0.95)]"
               role="img"
               aria-label="Paper Carnival — The Dark Carnival Gallery"
             >
@@ -252,27 +301,27 @@ export default function App() {
                 stroke="#09090b"
                 strokeWidth="2.5"
               />
-              {/* Main Display Wordmark */}
+              {/* Main Display Wordmark in Kenney Thick Marquee Font */}
               <text
                 x="370"
-                y="112"
+                y="108"
                 textAnchor="middle"
-                fontFamily="Bricolage Grotesque, sans-serif"
+                fontFamily="'Kenney Thick', 'Bricolage Grotesque', sans-serif"
                 fontWeight="800"
-                fontSize="56"
-                letterSpacing="2"
+                fontSize="36"
+                letterSpacing="1.5"
                 fill="#fafaf9"
                 stroke="#09090b"
-                strokeWidth="9"
+                strokeWidth="8"
                 paintOrder="stroke fill"
               >
                 PAPER CARNIVAL
               </text>
               {/* Sub-Plaque with Generous Padding */}
               <rect
-                x="165"
+                x="155"
                 y="142"
-                width="410"
+                width="430"
                 height="46"
                 rx="7"
                 fill="#f59e0b"
@@ -321,7 +370,7 @@ export default function App() {
           </div>
 
           {/* Flat Borderless Bottom Control Hint */}
-          <p className="text-xs md:text-sm font-medium text-stone-300/85 tracking-wide text-center">
+          <p className="relative z-20 text-xs md:text-sm font-medium text-stone-300/85 tracking-wide text-center">
             WASD / Arrows Move · Space Jump · E Talk · T Violent J Tattle · I Inspect Card · C Customize Studio
           </p>
         </div>

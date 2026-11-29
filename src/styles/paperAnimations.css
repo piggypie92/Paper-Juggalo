@@ -482,10 +482,201 @@
   62% { transform: translate(3px, -11px) rotate(14deg) scale(1.06); }
 }
 
+/* === PAPER-MARIO 2.5D CARDSTOCK PUPPET PHYSICS (JOKER'S CARDS) === */
+.paper-cardstock-spirit {
+  perspective: 680px;
+}
+
+.paper-cardstock-spirit svg {
+  transform-origin: 50% 55%;
+  transform-style: preserve-3d;
+  animation: pm-cardstock-tilt 4.6s ease-in-out infinite;
+  will-change: transform;
+}
+
+.paper-cardstock-spirit .rig-anim-float .rig-part-head,
+.paper-cardstock-spirit .rig-anim-float .rig-part-faceNeutral,
+.paper-cardstock-spirit .rig-anim-float .rig-part-faceTalk {
+  animation: pm-cardstock-bob 2.8s ease-in-out -0.35s infinite;
+}
+
+.paper-cardstock-spirit:not([data-rig-id='spirit-great-milenko']):not([data-rig-id='spirit-jeckel-jake']):not([data-rig-id='spirit-jeckel-jack']) .rig-anim-float .rig-part-leftArm {
+  animation-delay: -0.45s;
+}
+
+.paper-cardstock-spirit:not([data-rig-id='spirit-great-milenko']):not([data-rig-id='spirit-jeckel-jake']):not([data-rig-id='spirit-jeckel-jack']) .rig-anim-float .rig-part-rightArm,
+.paper-cardstock-spirit:not([data-rig-id='spirit-great-milenko']):not([data-rig-id='spirit-jeckel-jake']):not([data-rig-id='spirit-jeckel-jack']) .rig-anim-float .rig-part-frontProp {
+  animation-delay: -0.9s;
+}
+
+@keyframes pm-cardstock-tilt {
+  0%, 100% {
+    transform: perspective(680px) rotateY(-6deg) rotateX(1.8deg) scale(1);
+  }
+  25% {
+    transform: perspective(680px) rotateY(0deg) rotateX(-1.2deg) scale(1.015);
+  }
+  50% {
+    transform: perspective(680px) rotateY(6deg) rotateX(1.8deg) scale(1);
+  }
+  75% {
+    transform: perspective(680px) rotateY(0deg) rotateX(-1.4deg) scale(1.012);
+  }
+}
+
+@keyframes pm-cardstock-bob {
+  0%, 100% {
+    transform: translateY(0px) rotate(-0.8deg);
+  }
+  50% {
+    transform: translateY(-2.4px) rotate(0.9deg);
+  }
+}
+
+/* === DARK CARNIVAL STAGE, SMOKE, AUDIENCE & GLITCH ANIMATIONS === */
+.pm-smoke-drift {
+  animation: pm-smoke-drift-kf 28s ease-in-out infinite alternate;
+  will-change: transform, opacity;
+}
+
+.pm-card-pennant {
+  transform-origin: top center;
+  animation: pm-pennant-sway 4.2s ease-in-out infinite;
+  will-change: transform;
+}
+
+.pm-glitch-pulse {
+  animation: pm-glitch-pulse-kf 260ms steps(2, end) 1 forwards;
+  will-change: opacity, transform;
+}
+
+.pm-marquee-bulb {
+  animation: pm-marquee-bulb-kf 1.6s ease-in-out infinite;
+}
+
+.pm-marquee-bulb:nth-child(2n) {
+  animation-delay: -0.8s;
+}
+
+.pm-audience-idle {
+  animation: pm-audience-idle-kf 3.1s ease-in-out infinite;
+}
+
+.pm-audience-cheer {
+  animation: pm-audience-cheer-kf 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) infinite;
+}
+
+.pm-audience-gasp {
+  animation: pm-audience-gasp-kf 0.42s ease-in-out infinite;
+}
+
+.pm-audience-hype {
+  animation: pm-audience-hype-kf 0.38s cubic-bezier(0.34, 1.56, 0.64, 1) infinite;
+}
+
+@keyframes pm-smoke-drift-kf {
+  0% {
+    transform: translate3d(-18px, 6px, 0) scale(0.96);
+    opacity: 0.22;
+  }
+  50% {
+    transform: translate3d(24px, -10px, 0) scale(1.06);
+    opacity: 0.34;
+  }
+  100% {
+    transform: translate3d(-10px, -4px, 0) scale(1.01);
+    opacity: 0.24;
+  }
+}
+
+@keyframes pm-pennant-sway {
+  0%, 100% {
+    transform: rotate(-3.2deg);
+  }
+  50% {
+    transform: rotate(3.2deg);
+  }
+}
+
+@keyframes pm-glitch-pulse-kf {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0);
+  }
+  35% {
+    opacity: 0.28;
+    transform: translate3d(3px, -1px, 0);
+  }
+  70% {
+    opacity: 0.14;
+    transform: translate3d(-2px, 1px, 0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes pm-marquee-bulb-kf {
+  0%, 100% {
+    opacity: 0.55;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+
+@keyframes pm-audience-idle-kf {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-2.5px) rotate(1.2deg);
+  }
+}
+
+@keyframes pm-audience-cheer-kf {
+  0%, 100% {
+    transform: translateY(0px) scaleY(1);
+  }
+  45% {
+    transform: translateY(-11px) scaleY(1.06) rotate(-3deg);
+  }
+}
+
+@keyframes pm-audience-gasp-kf {
+  0%, 100% {
+    transform: translateY(2px) scaleX(1.04) scaleY(0.92);
+  }
+  50% {
+    transform: translateY(4px) scaleX(1.08) scaleY(0.88) rotate(2deg);
+  }
+}
+
+@keyframes pm-audience-hype-kf {
+  0%, 100% {
+    transform: translateY(0px) rotate(-4deg) scale(1);
+  }
+  50% {
+    transform: translateY(-14px) rotate(4deg) scale(1.08);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .paper-rig-wrapper,
   .paper-rig-wrapper > div,
   .paper-rig-part,
+  .paper-cardstock-spirit svg,
+  .pm-smoke-drift,
+  .pm-card-pennant,
+  .pm-glitch-pulse,
+  .pm-marquee-bulb,
+  .pm-audience-idle,
+  .pm-audience-cheer,
+  .pm-audience-gasp,
+  .pm-audience-hype,
   [data-twinkle='true'],
   .dlg-wave-char,
   .dlg-shake-char,

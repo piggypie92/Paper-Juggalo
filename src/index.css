@@ -1,8 +1,26 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: 'Kenney Thick';
+  src: url('/assets/carnival/fonts/Kenney%20Thick.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Kenney Pixel';
+  src: url('/assets/carnival/fonts/Kenney%20Pixel.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 @layer base {
   :root {
     --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
+    --font-marquee: 'Kenney Thick', 'Bricolage Grotesque', system-ui, sans-serif;
+    --font-pixel: 'Kenney Pixel', 'JetBrains Mono', ui-monospace, monospace;
     --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
     --font-mono: 'JetBrains Mono', ui-monospace, monospace;
   }
@@ -18,6 +36,15 @@
 
   h1, h2, h3, .font-display {
     font-family: var(--font-display);
+  }
+
+  .font-marquee {
+    font-family: var(--font-marquee);
+    letter-spacing: 0.04em;
+  }
+
+  .font-pixel-accent {
+    font-family: var(--font-pixel);
   }
 
   .font-mono-num {

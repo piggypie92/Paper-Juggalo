@@ -24,6 +24,8 @@ export type RigAnimationState =
   | 'float'
   | 'celebrate';
 
+export type PaperFinishMode = 'auto' | 'standard' | 'cardstock';
+
 export type RigPartId =
   | 'backProp'
   | 'leftLeg'

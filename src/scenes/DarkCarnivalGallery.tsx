@@ -14,6 +14,8 @@ import { soundEngine } from '../utils/soundEngine';
 import { PaperDollRig } from '../components/PaperDollRig';
 import { JeckelBrothersTandem } from '../components/JeckelBrothersTandem';
 import { StarPowerCardModal } from '../components/StarPowerCardModal';
+import { CarnivalStageBackdrop } from '../components/CarnivalStageBackdrop';
+import { CARNIVAL_ASSETS } from '../data/carnivalAssetManifest';
 
 const mechanics = mechanicsData as PaperMarioMechanicsConfig;
 
@@ -474,42 +476,33 @@ export const DarkCarnivalGallery: React.FC<DarkCarnivalGalleryProps> = ({
         className="absolute inset-y-0 left-0 will-change-transform"
         style={{ width: mechanics.movement.galleryWidthPx }}
       >
-        {/* Back Wall: Deep Purple & Crimson Carnival Tent Drapes */}
-        <div
-          className="absolute inset-x-0 top-0 h-[56%]"
-          style={{
-            backgroundImage:
-              'repeating-linear-gradient(90deg, #1b0f2e 0px, #1b0f2e 68px, #2b1027 68px, #2b1027 136px)',
-            borderBottom: '6px solid #09090b',
-          }}
-        >
-          {/* Scalloped Valance Banner Along Ceiling */}
-          <div
-            className="absolute inset-x-0 top-0 h-14 opacity-90"
-            style={{
-              backgroundImage:
-                'radial-gradient(circle at 34px 0, #7f1d1d 26px, #09090b 29px, transparent 30px)',
-              backgroundSize: '68px 56px',
-            }}
-          />
-
-          {/* Subtle Architectural Wainscoting */}
-          <div className="absolute inset-x-0 bottom-0 h-16 bg-[#130c20] border-t-2 border-amber-500/20" />
+        {/* Back Wall & Atmospheric Dark Carnival Horizon */}
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-[56%] z-0 overflow-hidden">
+          <CarnivalStageBackdrop variant="gallery" />
         </div>
 
-        {/* Floor: 2.5D Checkered Dark Marble Hallway */}
+        {/* Floor: 2.5D Checkered Dark Marble Hallway with Dithered Print Grain */}
         <div
           className="absolute inset-x-0 top-[56%] bottom-0"
           style={{
-            backgroundColor: '#1b1626',
+            backgroundColor: '#171123',
             backgroundImage:
-              'linear-gradient(45deg, #241d34 25%, transparent 25%), linear-gradient(-45deg, #241d34 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #241d34 75%), linear-gradient(-45deg, transparent 75%, #241d34 75%)',
+              'linear-gradient(45deg, #231936 25%, transparent 25%), linear-gradient(-45deg, #231936 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #231936 75%), linear-gradient(-45deg, transparent 75%, #231936 75%)',
             backgroundSize: '64px 44px',
             backgroundPosition: '0 0, 0 22px, 32px -22px, -32px 0',
           }}
         >
-          {/* Red Carpet Runner Down Center of Hallway */}
-          <div className="absolute inset-x-0 top-[24%] h-[42%] bg-gradient-to-b from-[#5c121b] via-[#7f1d1d] to-[#5c121b] border-y-4 border-amber-400/70 opacity-90" />
+          {/* Subtle CC0 Dither Floor Grain */}
+          <div
+            className="pointer-events-none absolute inset-0 opacity-[0.14] mix-blend-overlay"
+            style={{
+              backgroundImage: `url(${CARNIVAL_ASSETS.overlays.dither1})`,
+              backgroundRepeat: 'repeat',
+              backgroundSize: '96px 96px',
+            }}
+          />
+          {/* Crimson Velvet Runner Down Center of Hallway */}
+          <div className="absolute inset-x-0 top-[24%] h-[42%] bg-gradient-to-b from-[#4f0d17] via-[#7f1d1d] to-[#4f0d17] border-y-4 border-amber-400/75 shadow-[inset_0_0_24px_rgba(0,0,0,0.55)] opacity-95" />
         </div>
 
         {/* === THE 7 FIRST DECK JOKER'S CARD SHRINE PEDESTALS === */}
@@ -527,6 +520,31 @@ export const DarkCarnivalGallery: React.FC<DarkCarnivalGalleryProps> = ({
                 zIndex: 25,
               }}
             >
+              {/* Wrought-Iron Gothic Shrine Arch Frame Behind Pedestal */}
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 192 220"
+                className="pointer-events-none absolute -top-2 left-0 w-48 h-[220px] opacity-85"
+              >
+                <path
+                  d="M22 216 L22 72 Q22 18 96 10 Q170 18 170 72 L170 216"
+                  fill="rgba(10,6,18,0.48)"
+                  stroke="#09090b"
+                  strokeWidth="8"
+                />
+                <path
+                  d="M22 216 L22 72 Q22 18 96 10 Q170 18 170 72 L170 216"
+                  fill="none"
+                  stroke={isNearest ? card.accentColor : '#57466b'}
+                  strokeWidth="2.5"
+                  strokeOpacity={isNearest ? 0.9 : 0.6}
+                />
+                {/* Gothic finial spikes */}
+                <path d="M96 2 L92 14 L100 14 Z" fill={card.accentColor} stroke="#09090b" strokeWidth="1.5" />
+                <circle cx="22" cy="72" r="4" fill="#fbbf24" stroke="#09090b" strokeWidth="1.5" />
+                <circle cx="170" cy="72" r="4" fill="#fbbf24" stroke="#09090b" strokeWidth="1.5" />
+              </svg>
+
               {/* Overhead Golden Spotlight Cone */}
               <div
                 className="pointer-events-none mx-auto w-44 h-[330px] -mb-[300px] transition-opacity duration-200"
@@ -616,12 +634,20 @@ export const DarkCarnivalGallery: React.FC<DarkCarnivalGalleryProps> = ({
           className="absolute top-[18%] flex flex-col items-center"
           style={{ left: mechanics.movement.archwayX - 110, width: 220, zIndex: 28 }}
         >
-          {/* Neon-Gold Marquee Sign */}
-          <div className="paper-card-panel px-4 py-1.5 rounded-lg bg-[#7f1d1d] border-amber-400 text-center mb-2">
-            <p className="font-display font-extrabold text-sm text-amber-300 tracking-wide">
-              MIDWAY BATTLE STAGE
+          {/* Neon-Gold Marquee Sign with Lit Carnival Bulbs */}
+          <div className="paper-card-panel px-4 py-2 rounded-lg bg-[#7f1d1d] border-amber-400 text-center mb-2 relative">
+            <div className="pointer-events-none flex items-center justify-between gap-2 mb-1 px-0.5">
+              {Array.from({ length: 7 }).map((_, i) => (
+                <span
+                  key={i}
+                  className="pm-marquee-bulb w-2 h-2 rounded-full bg-amber-300 shadow-[0_0_6px_#fde047]"
+                />
+              ))}
+            </div>
+            <p className="font-marquee text-[11px] text-amber-300 tracking-wide leading-tight">
+              MIDWAY STAGE
             </p>
-            <p className="text-[10px] font-semibold text-stone-200">
+            <p className="text-[10px] font-semibold text-stone-200 mt-0.5">
               Room 2 · Combat Practice
             </p>
           </div>
@@ -642,10 +668,10 @@ export const DarkCarnivalGallery: React.FC<DarkCarnivalGalleryProps> = ({
             <div className="absolute inset-y-0 left-0 w-11 bg-gradient-to-r from-[#7f1d1d] to-[#991b1b] border-r-2 border-stone-950" />
             <div className="absolute inset-y-0 right-0 w-11 bg-gradient-to-l from-[#7f1d1d] to-[#991b1b] border-l-2 border-stone-950" />
             <div className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center">
-              <span className="font-display font-extrabold text-lg text-amber-300 paper-text-stroke">
+              <span className="font-marquee text-sm text-amber-300 paper-text-stroke">
                 ENTER
               </span>
-              <span className="mt-1 text-xs font-bold text-stone-200">Press [E]</span>
+              <span className="mt-1.5 text-xs font-bold text-stone-200">Press [E]</span>
             </div>
           </button>
         </div>

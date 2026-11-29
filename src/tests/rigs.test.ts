@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import defaultConfig from '../data/customizationConfig.json';
-import { buildProtagonistRig } from '../assets/rigs/partyRigs';
+import { buildProtagonistRig, VIOLENT_J_MILENKO_RIG } from '../assets/rigs/partyRigs';
 import { getRigRegistry } from '../assets/rigs/rigRegistry';
 import type { CustomizationConfig } from '../types/game';
 
@@ -294,6 +294,31 @@ test('all 13 rigs define unique scoped SVG gradient/clip IDs and clean sticker-h
       `${wraithId} backProp must not contain translucent <circle> blobs that dilate into white sticker halos`
     );
   }
+});
+
+test('Protagonist and Violent J rigs include sculpted TTYD hand mittens, boots, and layered backProp silhouettes', () => {
+  const hero = buildProtagonistRig(cfg.protagonist);
+  const heroParts = Object.fromEntries(hero.parts.map((p) => [p.id, p.svgPaths]));
+  const vjParts = Object.fromEntries(VIOLENT_J_MILENKO_RIG.parts.map((p) => [p.id, p.svgPaths]));
+  assert.ok(
+    !/<circle[^>]*r="6(\.[0-9]+)?"/i.test(heroParts.leftArm),
+    'Protagonist leftArm should use sculpted TTYD mitten paths, not plain circle hands'
+  );
+  assert.ok(
+    !/<circle[^>]*r="6(\.[0-9]+)?"/i.test(heroParts.rightArm),
+    'Protagonist rightArm should use sculpted TTYD mitten paths, not plain circle hands'
+  );
+  assert.ok(
+    !/<circle[^>]*r="6(\.[0-9]+)?"/i.test(vjParts.leftArm),
+    'Violent J leftArm should use sculpted TTYD mitten paths, not plain circle hands'
+  );
+  assert.ok(
+    !/<circle[^>]*r="6(\.[0-9]+)?"/i.test(vjParts.rightArm),
+    'Violent J rightArm should use sculpted TTYD mitten paths, not plain circle hands'
+  );
+  assert.ok(heroParts.backProp.includes('rig-protag-'), 'Protagonist backProp should use scoped rig-protag-* shading');
+  assert.ok(vjParts.backProp.includes('rig-vj-'), 'Violent J backProp should use scoped rig-vj-* velvet coat-tail shading');
+  assert.ok(vjParts.backProp.includes('coat-tail') || vjParts.backProp.includes('M25 96') || vjParts.backProp.includes('rig-vj-velvet'), 'Violent J backProp should include Milenko coat-tails');
 });
 
 

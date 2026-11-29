@@ -32,13 +32,73 @@ import {
 import { soundEngine } from '../utils/soundEngine';
 import { JeckelBrothersTandem } from '../components/JeckelBrothersTandem';
 import { PaperDollRig } from '../components/PaperDollRig';
+import { CarnivalStageBackdrop } from '../components/CarnivalStageBackdrop';
+import { MacabreAudienceRow, type AudienceMood } from '../components/MacabreAudienceRow';
+import { CutoutSpriteActor } from '../components/CutoutSpriteActor';
+import { CARNIVAL_ASSETS } from '../data/carnivalAssetManifest';
 
 const mechanics = mechanicsData as PaperMarioMechanicsConfig;
 const ENEMY_SPECS = enemiesFile.enemies as EnemySpec[];
 
+interface DarkCarnivalCutoutSpec extends EnemySpec {
+  cutoutSrc: string;
+}
+
+const DARK_CARNIVAL_WAVE_SPECS: DarkCarnivalCutoutSpec[] = [
+  {
+    id: 'chicken',
+    name: 'Phantom Mask',
+    archetypeLabel: 'Dark Carnival Cutout',
+    rigId: 'enemy-chicken',
+    maxHp: 11,
+    atk: 3,
+    def: 0,
+    loreSource: 'Haunted Midway Sideshow',
+    tattleDialogueId: 'tattle-enemy-chicken',
+    attackName: 'Hollow Gaze Slash',
+    attackWarningText: 'Phantom Mask lunges from the shadows — GUARD!',
+    weaknessTag: 'Frail paper mask — hits hard with Jump Stomp!',
+    accentColor: '#c084fc',
+    cutoutSrc: CARNIVAL_ASSETS.mp1Enemies.mask,
+  },
+  {
+    id: 'richie',
+    name: 'Midway Switcharms',
+    archetypeLabel: 'Dark Carnival Cutout',
+    rigId: 'enemy-richie',
+    maxHp: 13,
+    atk: 4,
+    def: 1,
+    loreSource: 'Backstage Marionette Rack',
+    tattleDialogueId: 'tattle-enemy-richie',
+    attackName: 'Blade Marionette Swipe',
+    attackWarningText: 'Midway Switcharms winds up a twin swipe — GUARD!',
+    weaknessTag: 'DEF 1 — Faygo Toss pierces its wooden armor!',
+    accentColor: '#f59e0b',
+    cutoutSrc: CARNIVAL_ASSETS.mp1Enemies.switcharms,
+  },
+  {
+    id: 'piggie',
+    name: 'Cackling Skull',
+    archetypeLabel: 'Dark Carnival Cutout',
+    rigId: 'enemy-piggie',
+    maxHp: 10,
+    atk: 4,
+    def: 0,
+    loreSource: 'Cemetery Midway Lantern',
+    tattleDialogueId: 'tattle-enemy-piggie',
+    attackName: 'Spectral Divebomb',
+    attackWarningText: 'Cackling Skull dives through the fog — SUPERGUARD!',
+    weaknessTag: 'Fast flyer — Multi-target Joker Spirits wreck it!',
+    accentColor: '#f43f5e',
+    cutoutSrc: CARNIVAL_ASSETS.mp1Enemies.flyingSkull,
+  },
+];
+
 interface ActiveEnemy {
   instanceId: string;
   spec: EnemySpec;
+  cutoutSrc?: string;
   hp: number;
   maxHp: number;
   defDebuff: number;
@@ -101,10 +161,11 @@ type BattlePhase =
   | 'victory'
   | 'defeat';
 
-function spawnEnemyInstance(spec: EnemySpec, suffix: string): ActiveEnemy {
+function spawnEnemyInstance(spec: EnemySpec, suffix: string, cutoutSrc?: string): ActiveEnemy {
   return {
     instanceId: `${spec.id}-${suffix}`,
     spec,
+    cutoutSrc,
     hp: spec.maxHp,
     maxHp: spec.maxHp,
     defDebuff: 0,
@@ -150,6 +211,8 @@ export const MidwayBattleStage: React.FC<MidwayBattleStageProps> = ({
   const [heroAnim, setHeroAnim] = useState<RigAnimationState>('idle');
   const [partnerAnim, setPartnerAnim] = useState<RigAnimationState>('idle');
   const [spotlightSide, setSpotlightSide] = useState<'party' | 'enemies' | 'center'>('party');
+  const [audienceMood, setAudienceMood] = useState<AudienceMood>('idle');
+  const [glitchPulseKey, setGlitchPulseKey] = useState(0);
 
   const [actionCmd, setActionCmd] = useState<ActionCommandState | null>(null);
   const [guardPrompt, setGuardPrompt] = useState<GuardPromptState | null>(null);
@@ -204,6 +267,20 @@ export const MidwayBattleStage: React.FC<MidwayBattleStageProps> = ({
     }
   }, [livingEnemies, selectedEnemyId]);
 
+  const triggerAudienceMood = useCallback(
+    (mood: AudienceMood, holdMs = 1100) => {
+      setAudienceMood(mood);
+      if (mood !== 'idle' && holdMs > 0) {
+        schedule(() => setAudienceMood('idle'), holdMs);
+      }
+    },
+    [schedule]
+  );
+
+  const triggerGlitchPulse = useCallback(() => {
+    setGlitchPulseKey((k) => k + 1);
+  }, []);
+
   const spawnSingleEnemy = useCallback(
     (enemyId: EnemyId) => {
       clearScheduledTimers();
@@ -216,6 +293,7 @@ export const MidwayBattleStage: React.FC<MidwayBattleStageProps> = ({
       setSpiritFlash(null);
       setHeroAnim('idle');
       setPartnerAnim('idle');
+      setAudienceMood('idle');
       setSpotlightSide('party');
       setPhase('player-turn');
       setBattleBanner(`Spawned ${spec.name} (${spec.maxHp} HP). Your Turn!`);
@@ -235,11 +313,33 @@ export const MidwayBattleStage: React.FC<MidwayBattleStageProps> = ({
     setSpiritFlash(null);
     setHeroAnim('idle');
     setPartnerAnim('idle');
+    setAudienceMood('idle');
     setSpotlightSide('party');
     setPhase('player-turn');
     setBattleBanner('Trio Wave Ready! Test multi-target Joker’s Card Star Powers!');
     if (hpRef.current <= 0) setHp(maxHp);
   }, [clearScheduledTimers, maxHp]);
+
+  const spawnDarkCarnivalWave = useCallback(() => {
+    clearScheduledTimers();
+    const stamp = String(Date.now());
+    const wave = DARK_CARNIVAL_WAVE_SPECS.map((spec, idx) =>
+      spawnEnemyInstance(spec, `dark-${stamp}-${idx}`, spec.cutoutSrc)
+    );
+    setEnemies(wave);
+    setSelectedEnemyId(wave[0].instanceId);
+    setActionCmd(null);
+    setGuardPrompt(null);
+    setSpiritFlash(null);
+    setHeroAnim('idle');
+    setPartnerAnim('idle');
+    setAudienceMood('hype');
+    schedule(() => setAudienceMood('idle'), 950);
+    setSpotlightSide('party');
+    setPhase('player-turn');
+    setBattleBanner('Dark Carnival Wave! Phantom Mask, Switcharms & Cackling Skull take the stage!');
+    if (hpRef.current <= 0) setHp(maxHp);
+  }, [clearScheduledTimers, maxHp, schedule]);
 
   const refillSandbox = useCallback(() => {
     setHp(maxHp);
@@ -250,6 +350,7 @@ export const MidwayBattleStage: React.FC<MidwayBattleStageProps> = ({
     if (phase === 'defeat') {
       setPhase('player-turn');
       setHeroAnim('idle');
+      setAudienceMood('idle');
     }
     soundEngine.playActionNice();
     pushPopup('party', 'MAX HP · FP · 700 CP!', '#fbbf24');
@@ -297,6 +398,7 @@ export const MidwayBattleStage: React.FC<MidwayBattleStageProps> = ({
       if (hpRef.current <= 0) {
         setPhase('defeat');
         setHeroAnim('hurt');
+        setAudienceMood('gasp');
         setBattleBanner('Curtain Call — Your party fell! Refill Sandbox to jump right back in.');
         return;
       }
@@ -305,8 +407,9 @@ export const MidwayBattleStage: React.FC<MidwayBattleStageProps> = ({
         setPhase('victory');
         setHeroAnim('celebrate');
         setPartnerAnim('celebrate');
+        setAudienceMood('cheer');
         soundEngine.playActionNice();
-        setBattleBanner('Stage Cleared! Spawn another enemy or Trio Wave to keep practicing.');
+        setBattleBanner('Stage Cleared! Spawn another enemy, Trio Wave, or Dark Carnival Wave.');
         return;
       }
       setSpotlightSide('party');
@@ -376,8 +479,9 @@ export const MidwayBattleStage: React.FC<MidwayBattleStageProps> = ({
       setPhase('victory');
       setHeroAnim('celebrate');
       setPartnerAnim('celebrate');
+      setAudienceMood('cheer');
       soundEngine.playActionNice();
-      setBattleBanner('Stage Cleared! Spawn another enemy or Trio Wave to keep practicing.');
+      setBattleBanner('Stage Cleared! Spawn another enemy, Trio Wave, or Dark Carnival Wave.');
       return;
     }
     enemyQueueRef.current = { ids: aliveIds, index: 0 };
@@ -405,6 +509,7 @@ export const MidwayBattleStage: React.FC<MidwayBattleStageProps> = ({
       if (calc.guardOutcome === 'superguard') {
         soundEngine.playActionNice();
         setHeroAnim('guard');
+        triggerAudienceMood('cheer', 1100);
         pushPopup('party', 'SUPERGUARD!', '#38bdf8');
         pushPopup(attacker.instanceId, `-${calc.counterDamage} COUNTER!`, '#fbbf24');
         setCp((c) => Math.min(maxCp, c + 75));
@@ -421,6 +526,7 @@ export const MidwayBattleStage: React.FC<MidwayBattleStageProps> = ({
       } else if (calc.guardOutcome === 'guard') {
         soundEngine.playPaperFlip();
         setHeroAnim('guard');
+        triggerAudienceMood('cheer', 750);
         pushPopup(
           'party',
           calc.damageTaken > 0 ? `GUARD -${calc.damageTaken}` : 'GUARD BLOCKED!',
@@ -431,6 +537,8 @@ export const MidwayBattleStage: React.FC<MidwayBattleStageProps> = ({
       } else {
         soundEngine.playHit();
         setHeroAnim('hurt');
+        triggerAudienceMood('gasp', 950);
+        triggerGlitchPulse();
         pushPopup('party', calc.damageTaken > 0 ? `-${calc.damageTaken} HP` : 'SHIELDED!', '#ef4444');
         setHp((h) => Math.max(0, h - calc.damageTaken));
         setBattleBanner(
@@ -445,7 +553,7 @@ export const MidwayBattleStage: React.FC<MidwayBattleStageProps> = ({
         runEnemyQueue(enemyQueueRef.current.ids, enemyQueueRef.current.index);
       }, 620);
     },
-    [maxCp, pushPopup, runEnemyQueue, schedule]
+    [maxCp, pushPopup, runEnemyQueue, schedule, triggerAudienceMood, triggerGlitchPulse]
   );
 
   // Drive Guard Telegraph Bar via rAF
@@ -517,6 +625,7 @@ export const MidwayBattleStage: React.FC<MidwayBattleStageProps> = ({
       setSpotlightSide('party');
       if (success) {
         soundEngine.playActionNice();
+        triggerAudienceMood('cheer', 1000);
         pushPopup('party', 'NICE! +2 DMG', '#4ade80');
       } else {
         soundEngine.playHit();
@@ -550,7 +659,7 @@ export const MidwayBattleStage: React.FC<MidwayBattleStageProps> = ({
         startEnemyPhase();
       }, 650);
     },
-    [maxCp, pushPopup, schedule, startEnemyPhase]
+    [maxCp, pushPopup, schedule, startEnemyPhase, triggerAudienceMood]
   );
 
   useEffect(() => {
@@ -629,6 +738,8 @@ export const MidwayBattleStage: React.FC<MidwayBattleStageProps> = ({
     setCp((c) => Math.max(0, c - card.starPower.cpCost));
     setPhase('animating');
     setSpotlightSide('center');
+    triggerAudienceMood('hype', 1350);
+    triggerGlitchPulse();
     soundEngine.playSpiritSummon();
 
     const res = resolveSpiritPower(card);
@@ -762,6 +873,13 @@ export const MidwayBattleStage: React.FC<MidwayBattleStageProps> = ({
             >
               Spawn Trio Wave
             </button>
+            <button
+              type="button"
+              onClick={spawnDarkCarnivalWave}
+              className="paper-btn px-2.5 py-1.5 rounded-md bg-purple-700 hover:bg-purple-600 text-amber-200 text-xs font-bold whitespace-nowrap cursor-pointer"
+            >
+              Dark Carnival Wave
+            </button>
           </div>
         </div>
 
@@ -816,29 +934,17 @@ export const MidwayBattleStage: React.FC<MidwayBattleStageProps> = ({
 
       {/* === CENTER THEATRICAL TTYD STAGE === */}
       <main className="relative flex-1 overflow-hidden flex flex-col justify-between">
-        {/* Back Stage Backdrop */}
-        <div
-          className="absolute inset-0 pointer-events-none"
-          style={{
-            background:
-              'radial-gradient(ellipse at 50% 20%, #2d143b 0%, #160a22 55%, #0a0510 100%)',
-          }}
-        />
-
-        {/* Overhead Dynamic Spotlight Cone */}
-        <div
-          className="absolute top-0 w-[380px] h-[82%] pointer-events-none transition-all duration-300"
-          style={{
-            left:
-              spotlightSide === 'party'
-                ? '16%'
-                : spotlightSide === 'enemies'
-                  ? '56%'
-                  : '36%',
-            clipPath: 'polygon(36% 0%, 64% 0%, 100% 100%, 0% 100%)',
-            background:
-              'linear-gradient(180deg, rgba(253, 224, 71, 0.28) 0%, rgba(251, 191, 36, 0.08) 65%, transparent 100%)',
-          }}
+        {/* Macabre Dark Carnival Theatrical Backdrop, Clockwork Gears, Smoke & Spotlight */}
+        <CarnivalStageBackdrop
+          variant="battle"
+          spotlightSide={
+            spotlightSide === 'party'
+              ? 'left'
+              : spotlightSide === 'enemies'
+                ? 'right'
+                : 'center'
+          }
+          glitchPulseKey={glitchPulseKey}
         />
 
         {/* Left & Right Red Velvet Stage Curtains */}
@@ -993,17 +1099,29 @@ export const MidwayBattleStage: React.FC<MidwayBattleStageProps> = ({
                     </div>
                   )}
 
-                  {rig && (
-                    <PaperDollRig
-                      rig={rig}
+                  {enemy.cutoutSrc ? (
+                    <CutoutSpriteActor
+                      src={enemy.cutoutSrc}
+                      label={enemy.spec.name}
                       facing="left"
-                      animation={alive ? enemy.anim : 'hurt'}
+                      anim={alive ? enemy.anim : 'hurt'}
                       width={122}
                       height={142}
-                      strokeWidthOverride={config.rigVisualOverrides.strokeWidth}
-                      stickerBorderOverride={config.rigVisualOverrides.stickerBorderWidth}
-                      flipDurationMs={config.rigVisualOverrides.flipDurationMs}
+                      accentColor={enemy.spec.accentColor}
                     />
+                  ) : (
+                    rig && (
+                      <PaperDollRig
+                        rig={rig}
+                        facing="left"
+                        animation={alive ? enemy.anim : 'hurt'}
+                        width={122}
+                        height={142}
+                        strokeWidthOverride={config.rigVisualOverrides.strokeWidth}
+                        stickerBorderOverride={config.rigVisualOverrides.stickerBorderWidth}
+                        flipDurationMs={config.rigVisualOverrides.flipDurationMs}
+                      />
+                    )
                   )}
 
                   {/* Enemy HP & Tattle Info Bar */}
@@ -1044,15 +1162,28 @@ export const MidwayBattleStage: React.FC<MidwayBattleStageProps> = ({
           </div>
         </div>
 
-        {/* Wooden Stage Planks Floor */}
+        {/* Wooden Stage Planks Floor + Amber Footlights Apron */}
         <div
-          className="relative z-10 h-14 border-t-[4px] border-stone-950"
+          className="relative z-10 h-16 border-t-[4px] border-stone-950"
           style={{
             background:
               'repeating-linear-gradient(90deg, #5c341d 0px, #5c341d 96px, #472512 96px, #472512 100px)',
-            boxShadow: 'inset 0 8px 18px rgba(0,0,0,0.45)',
+            boxShadow: 'inset 0 8px 18px rgba(0,0,0,0.48)',
           }}
-        />
+        >
+          {/* Warm Amber Theatrical Footlight Bulbs */}
+          <div className="pointer-events-none absolute inset-x-16 -top-2 flex items-center justify-around">
+            {Array.from({ length: 9 }).map((_, idx) => (
+              <span
+                key={idx}
+                className="pm-marquee-bulb w-3 h-2 rounded-t-full bg-amber-300 border border-stone-950 shadow-[0_-4px_12px_rgba(253,224,71,0.75)]"
+              />
+            ))}
+          </div>
+        </div>
+
+        {/* Macabre TTYD Paper-Cutout Audience Pit (Pointer-Safe, Below Overlays) */}
+        <MacabreAudienceRow mood={audienceMood} />
 
         {/* === CENTER INTERACTIVE OVERLAYS (Action Command / Guard / Spirit Flash / Victory) === */}
         {actionCmd && (
@@ -1171,10 +1302,10 @@ export const MidwayBattleStage: React.FC<MidwayBattleStageProps> = ({
               className="paper-card-panel rounded-xl px-6 py-3 text-center"
               style={{ backgroundColor: spiritFlash.card.accentColor }}
             >
-              <div className="font-display font-extrabold text-2xl text-stone-950">
+              <div className="font-marquee text-lg sm:text-xl text-stone-950">
                 {spiritFlash.card.starPower.name}
               </div>
-              <div className="text-sm font-bold text-stone-950/90">{spiritFlash.summary}</div>
+              <div className="text-sm font-bold text-stone-950/90 mt-1">{spiritFlash.summary}</div>
             </div>
           </div>
         )}
@@ -1183,7 +1314,7 @@ export const MidwayBattleStage: React.FC<MidwayBattleStageProps> = ({
           <div className="absolute inset-0 z-40 flex items-center justify-center bg-black/60 p-4">
             <div className="paper-card-panel rounded-xl bg-[#181028] p-6 max-w-md w-full text-center space-y-4">
               <h2
-                className={`font-display font-extrabold text-3xl ${
+                className={`font-marquee text-xl sm:text-2xl ${
                   phase === 'victory' ? 'text-amber-300' : 'text-rose-400'
                 }`}
               >
@@ -1191,7 +1322,7 @@ export const MidwayBattleStage: React.FC<MidwayBattleStageProps> = ({
               </h2>
               <p className="text-sm text-stone-300">
                 {phase === 'victory'
-                  ? 'Every foe on the Midway Stage has been defeated. Spawn a single opponent or launch a full Trio Wave!'
+                  ? 'Every foe on the Midway Stage has been defeated. Spawn a Trio Wave or test the Dark Carnival Wave!'
                   : 'Your party ran out of HP. Refill the sandbox to restore HP, FP, and 700 Carnival Power.'}
               </p>
               <div className="flex flex-wrap items-center justify-center gap-2.5 pt-1">
@@ -1209,16 +1340,16 @@ export const MidwayBattleStage: React.FC<MidwayBattleStageProps> = ({
                   type="button"
                   onClick={() => {
                     refillSandbox();
-                    spawnSingleEnemy('chicken');
+                    spawnDarkCarnivalWave();
                   }}
-                  className="paper-btn px-4 py-2 rounded-lg bg-stone-800 hover:bg-stone-700 text-stone-100 font-display font-bold text-sm cursor-pointer"
+                  className="paper-btn px-4 py-2 rounded-lg bg-purple-700 hover:bg-purple-600 text-amber-200 font-display font-bold text-sm cursor-pointer"
                 >
-                  Practice vs Chicken
+                  Dark Carnival Wave
                 </button>
                 <button
                   type="button"
                   onClick={onBackToGallery}
-                  className="paper-btn px-4 py-2 rounded-lg bg-purple-700 hover:bg-purple-600 text-stone-50 font-display font-bold text-sm cursor-pointer"
+                  className="paper-btn px-4 py-2 rounded-lg bg-stone-800 hover:bg-stone-700 text-stone-100 font-display font-bold text-sm cursor-pointer"
                 >
                   Return to Gallery
                 </button>
