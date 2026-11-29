@@ -4,7 +4,7 @@
 
 **Goal:** Revamp `Paper-Juggalo` using the curated assets in `assets_staged/` to upgrade Violent J and the Protagonist to Paper Mario TTYD cel-shaded craft, apply authentic Paper-Mario cardstock/puppet-physics treatment to all 8 Joker's Cards **without altering their canonical vector designs**, and transform both rooms (`DarkCarnivalGallery.tsx` and `MidwayBattleStage.tsx`) into a macabre, theatrical Dark Carnival diorama.
 
-**Architecture:** Five decoupled layers: (1) publish Vite-servable runtime assets from `assets_staged/runtime_assets/` into `public/assets/carnival/` behind a typed `CARNIVAL_ASSETS` catalog; (2) upgrade `src/assets/rigs/partyRigs.ts` with TTYD airbrushed cel gradients (`hero-*` / `vj-*` IDs) and sculpted proportions while keeping all 10 part IDs and customization hooks intact; (3) enhance `src/components/PaperDollRig.tsx` + `src/styles/paperAnimations.css` with non-destructive die-cut cardstock SVG filters, subtle paper grain/sheen masked to `SourceAlpha`, and 2.5D paper tilt/secondary bobbing around untouched `spiritRigs.ts` vectors; (4) build `CarnivalStageBackdrop.tsx`, `MacabreAudienceRow.tsx`, and `CutoutSpriteActor.tsx` using the staged backdrops, glitch/dither overlays, smoke puffs, cards, and UI frames to revamp both scenes + `App.tsx` title screen; (5) layer CC0 Kenney OGG SFX into `src/utils/soundEngine.ts` with automatic Web Audio synth fallback.
+**Architecture:** Five decoupled layers: (1) publish Vite-servable runtime assets from `assets_staged/runtime_assets/` into `public/assets/carnival/` behind a typed `CARNIVAL_ASSETS` catalog; (2) upgrade `src/assets/rigs/partyRigs.ts` with refined TTYD airbrushed cel gradients (`rig-protag-*` / `rig-vj-*` IDs) and sculpted proportions while keeping all 10 part IDs and customization hooks intact; (3) enhance `src/components/PaperDollRig.tsx` + `src/styles/paperAnimations.css` with non-destructive die-cut cardstock SVG filters, subtle paper grain/sheen masked to `SourceAlpha`, and 2.5D paper tilt/secondary bobbing around untouched `spiritRigs.ts`, `faithfulVectorRestyler.ts`, and `jeckelBrothersVector.ts` vectors; (4) build `CarnivalStageBackdrop.tsx`, `MacabreAudienceRow.tsx`, and `CutoutSpriteActor.tsx` using the staged backdrops, glitch/dither overlays, smoke puffs, cards, and UI frames to revamp both scenes + `App.tsx` title screen; (5) layer CC0 Kenney OGG SFX into `src/utils/soundEngine.ts` with automatic Web Audio synth fallback.
 
 **Architecture Diagram:**
 
@@ -23,24 +23,40 @@ graph TD
 
 **Tech Stack:** React 19, TypeScript 5, Vite 8, Tailwind CSS v4, Motion, Node `tsx --test`, Web Audio API + CC0 OGG SFX.
 
+## Bundled Skill Routing (`agents/AGENTS.md`)
+
+Read `agents/AGENTS.md` first, then load **only** the 1–3 `agents/skills/<skill-id>/SKILL.md` files listed in each task's **Required Skills** block before writing code. Respect `AGENTS.md` negative boundaries: do **not** load `pxl-pixel-art`, `phaser-core`, `threejs-scene-setup`, `pixijs-rendering`, `godot-gdscript`, or `unity-csharp-scripting` for this React/SVG/Vite revamp.
+
+| Task | Required Skills (`agents/skills/...`) | Purpose |
+| :--- | :--- | :--- |
+| Task 1 | `create-game-assets/SKILL.md`, `sprite-gen/SKILL.md` | Asset provenance, alpha fringe QA, `style_refs` exclusion |
+| Task 2 | `svg-character-animator/SKILL.md` (+ `references/`), `svg-craft/SKILL.md` | Articulated SVG pivots, cel-shaded props, `viewBox` discipline |
+| Task 3 | `svg-character-animator/SKILL.md`, `svg-craft/SKILL.md`, `game-feel/SKILL.md` | Cardstock `<filter>`, `SourceAlpha` grain/sheen, 2.5D tilt juice |
+| Task 4 | `game-ui-ux/SKILL.md`, `game-feel/SKILL.md`, `level-design/SKILL.md`, `create-game-assets/SKILL.md` | Safe HUD layering, stage juice, corridor clearances, `MP1` cutout QA |
+| Task 5 | `game-engine/SKILL.md` (`references/web-apis.md`), `game-feel/SKILL.md` | Web Audio unlock, lazy OGG decode + synth fallback, pitch jitter |
+
 ## Global Constraints
 
-- **NEVER alter canonical Joker's Card artwork or colors** in `src/assets/rigs/carnivalOfCarnageVector.ts`, `ringmasterVector.ts`, `riddleBoxVector.ts`, `greatMilenkoVector.ts`, or `spiritRigs.ts` — make them Paper-Marioesque strictly via cardstock filters, lighting sheen, die-cut rim, and 2.5D paper puppet motion in `PaperDollRig.tsx` + `paperAnimations.css`.
+- **NEVER alter canonical Joker's Card artwork or colors** in `src/assets/rigs/carnivalOfCarnageVector.ts`, `ringmasterVector.ts`, `riddleBoxVector.ts`, `greatMilenkoVector.ts`, `jeckelBrothersVector.ts`, `faithfulVectorRestyler.ts`, `spiritRigs.ts`, or `src/components/JeckelBrothersTandem.tsx` — make them Paper-Marioesque strictly via cardstock filters, lighting sheen, die-cut rim, and 2.5D paper puppet motion in `PaperDollRig.tsx` + `paperAnimations.css`.
 - Keep `assets_staged/style_refs/` out of `public/` (prompting/visual reference only; never bundle ICP/Nintendo rips into runtime `public/`).
-- Preserve all 13 rig IDs, all existing `CustomizationDrawer` presets, keyboard shortcuts (`WASD/Arrows`, `Space`, `E`, `T`, `I`, `C`, `Esc/P`), and all 6 existing test suites in `src/tests/*.test.ts`.
-- All SVG `<defs>` gradient/filter IDs must be uniquely namespaced per rig/instance (`hero-*`, `vj-*`, `useId()`) to prevent DOM ID collisions when multiple rigs render simultaneously.
+- Preserve all 13 rig IDs, `data-twinkle="true"` accents, `hidePartIds` support in `PaperDollRig.tsx`, all existing `CustomizationDrawer` presets, keyboard shortcuts (`WASD/Arrows`, `Space`, `E`, `T`, `I`, `C`, `Esc/P`), and all 7 existing test suites in `src/tests/*.test.ts` (including `jeckelJuggleMath.test.ts` and `rigs.test.ts`).
+- All SVG `<defs>` gradient/filter IDs must obey `src/tests/rigs.test.ts` scoped prefixes (`rig-protag-*`, `rig-vj-*`, and `useId()` in `PaperDollRig.tsx`) to prevent DOM ID collisions when multiple rigs render simultaneously.
 - Maintain 60 FPS decoupled simulation in `DarkCarnivalGallery.tsx` (no React state updates inside `requestAnimationFrame` physics ticks; use GPU-composited `transform`/`opacity` for smoke, flicker, and parallax).
 
 ## Review Focus
 
 - Multiple `PaperDollRig` instances on screen sharing duplicate `<defs>` IDs (breaks gradients/filters when one unmounts — pin with unique prefix test in `rigs.test.ts`).
 - Vite runtime 404s if scenes reference `/assets_staged/...` instead of `/assets/carnival/...` inside `public/` (pin with disk-existence test in `carnivalAssets.test.ts`).
-- Cardstock filter (`feMorphology` / `feTurbulence` / sheen) accidentally clipping wide Joker's Card vectors or breaking transparent backgrounds (use generous filter bounds `x="-26%" y="-26%" width="152%" height="152%"` and mask texture/sheen strictly to `SourceAlpha`).
+- Cardstock filter (`feMorphology` / `feTurbulence` / sheen) accidentally clipping wide Joker's Card vectors or breaking transparent backgrounds (keep generous filter bounds `x="-28%" y="-28%" width="156%" height="156%"` and mask texture/sheen strictly to `SourceAlpha`).
 - `SoundEngine` throwing in Node `tsx --test` or when browser blocks autoplay / `.ogg` decode fails (guard `typeof window !== 'undefined'` and fall back silently to procedural Web Audio synth).
 - Heavy visual overlays (`dither`, `smoke`, `audience`, `spotlight`) stealing pointer events or hiding Action Command / Guard / Dialogue overlays (all decorative layers must use `pointer-events-none` and stay below HUD `z-30` / modals `z-40`).
 
 ---
 ### Task 1: Publish Vite Runtime Assets & Typed Asset Manifest
+
+**Required Skills (read before Step 1):**
+- `agents/skills/create-game-assets/SKILL.md` (asset provenance, alpha fringe-halo QA, keeping `style_refs` out of runtime)
+- `agents/skills/sprite-gen/SKILL.md` (manifest discipline & verifying clean alpha on staged PNGs)
 
 **Files:**
 - Create: `scripts/sync_staged_to_public.mjs`
@@ -94,36 +110,39 @@ Expected: PASS. Commit: `git add scripts/sync_staged_to_public.mjs public/assets
 
 ### Task 2: Upgrade Protagonist & Violent J to TTYD Paper-Doll Craft
 
+**Required Skills (read before Step 1):**
+- `agents/skills/svg-character-animator/SKILL.md` + `references/path-normalization.md`, `references/idle-animation-recipes.md`, `references/state-machine-patterns.md` (articulated React SVG pivots, rigid vs. morph paths, breathing/blinking)
+- `agents/skills/svg-craft/SKILL.md` (`viewBox` discipline, cel-shaded inline SVG props like Faygo bottle & stage microphone)
+
 **Files:**
 - Modify: `src/assets/rigs/partyRigs.ts`
 - Test: `src/tests/rigs.test.ts`
 
 **Interfaces:**
-- Preserves: `buildProtagonistRig(custom: ProtagonistCustomization): PaperRigSpec` and `VIOLENT_J_MILENKO_RIG: PaperRigSpec` with all 10 part IDs (`backProp`, `leftLeg`, `rightLeg`, `torso`, `leftArm`, `rightArm`, `head`, `faceNeutral`, `faceTalk`, `frontProp`).
+- Preserves: `buildProtagonistRig(custom: ProtagonistCustomization): PaperRigSpec` and `VIOLENT_J_MILENKO_RIG: PaperRigSpec` with all 10 part IDs (`backProp`, `leftLeg`, `rightLeg`, `torso`, `leftArm`, `rightArm`, `head`, `faceNeutral`, `faceTalk`, `frontProp`) and strict `rig-protag-*` / `rig-vj-*` `<defs>` prefixes enforced by `src/tests/rigs.test.ts`.
 
-- [ ] **Step 1: Add failing TTYD gradient & uniqueness assertions to `src/tests/rigs.test.ts`**
+- [ ] **Step 1: Add failing TTYD silhouette/detail assertions to `src/tests/rigs.test.ts`**
 
 ```ts
-test('Protagonist and Violent J rigs define unique TTYD cel-shading gradients without ID collisions', () => {
+test('Protagonist and Violent J rigs include sculpted TTYD hand mittens, boots, and layered backProp silhouettes', () => {
   const hero = buildProtagonistRig(cfg.protagonist);
-  const heroSvg = hero.parts.map((p) => p.svgPaths).join('\n');
-  const vjSvg = VIOLENT_J_MILENKO_RIG.parts.map((p) => p.svgPaths).join('\n');
-  const heroIds = [...heroSvg.matchAll(/id="(hero-[^"]+)"/g)].map((m) => m[1]);
-  const vjIds = [...vjSvg.matchAll(/id="(vj-[^"]+)"/g)].map((m) => m[1]);
-  assert.ok(heroIds.length >= 4);
-  assert.ok(vjIds.length >= 4);
-  for (const id of heroIds) assert.ok(!vjIds.includes(id));
+  const heroParts = Object.fromEntries(hero.parts.map((p) => [p.id, p.svgPaths]));
+  const vjParts = Object.fromEntries(VIOLENT_J_MILENKO_RIG.parts.map((p) => [p.id, p.svgPaths]));
+  assert.ok(!/<circle[^>]*r="6(\.5)?"/i.test(heroParts.leftArm), 'Protagonist leftArm should use sculpted TTYD mitten paths, not plain circle hands');
+  assert.ok(!/<circle[^>]*r="6(\.5)?"/i.test(vjParts.leftArm), 'Violent J leftArm should use sculpted TTYD mitten paths, not plain circle hands');
+  assert.ok(heroParts.backProp.includes('rig-protag-'), 'Protagonist backProp should use scoped rig-protag-* shading');
+  assert.ok(vjParts.backProp.includes('rig-vj-'), 'Violent J backProp should use scoped rig-vj-* velvet coat-tail shading');
 });
 ```
 
 - [ ] **Step 2: Run test to verify it fails**
 
 Run: `npx tsx --test src/tests/rigs.test.ts`
-Expected: FAIL (`heroIds.length >= 4`).
+Expected: FAIL.
 
-- [ ] **Step 3: Upgrade `partyRigs.ts` using `assets_staged/style_refs/pmttyd/mario_rig_sheet.png` as visual guide**
+- [ ] **Step 3: Upgrade `partyRigs.ts` on top of commit `6724da0` using `assets_staged/style_refs/pmttyd/mario_rig_sheet.png` as visual guide**
 
-Add `hero-*` and `vj-*` `<defs>` linear/radial cel gradients, sculpted TTYD mitten/thumb hands, rounded-toe laced boots, draped hoodie/high notched 1997 Milenko velvet coat-tails (`backProp`), beveled gold `J` emblem, sharper arched facepaint shading, and detailed stage mic while preserving all 4 facepaint presets and 3 hand props.
+Keep `rig-protag-*` and `rig-vj-*` prefixes 100% intact; replace plain `<circle>` hands with expressive curved TTYD mitten/thumb hands; upgrade boots with sculpted rounded toes, thick soles, and laces; refine Protagonist draped hood/drawstrings (`backProp`/`torso`) and spiked hair specular crest; upgrade Violent J with dramatic 1997 Milenko high notched velvet collar + fluttering coat-tails (`backProp`), quilted purple-black lapels, beveled gold `J` emblem, sharper arched facepaint shading, and detailed chrome/purple mic while preserving all 4 facepaint presets and 3 hand props.
 
 - [ ] **Step 4: Run tests & commit**
 
@@ -133,12 +152,17 @@ Expected: PASS. Commit: `git add src/assets/rigs/partyRigs.ts src/tests/rigs.tes
 ---
 ### Task 3: Non-Destructive Paper-Mario Cardstock & Puppet Physics for Joker's Cards
 
+**Required Skills (read before Step 1):**
+- `agents/skills/svg-character-animator/SKILL.md` (staggered secondary puppet motion around untouched canonical vectors)
+- `agents/skills/svg-craft/SKILL.md` (SVG `<filter>` die-cut cardstock rim & `feTurbulence` grain masked strictly to `SourceAlpha`)
+- `agents/skills/game-feel/SKILL.md` (eased paper-flip, spring pop, and bob curves)
+
 **Files:**
 - Modify: `src/types/game.ts`, `src/components/PaperDollRig.tsx`, `src/styles/paperAnimations.css`
 - Test: `src/tests/paperTreatment.test.ts`
 
 **Interfaces:**
-- Consumes untouched `SPIRIT_RIGS` (`src/assets/rigs/spiritRigs.ts`); adds optional `paperFinish?: 'auto' | 'standard' | 'cardstock'` to `PaperDollRigProps` (defaults `'auto'`, applying `'cardstock'` whenever `rig.category === 'spirit'`).
+- Consumes untouched `SPIRIT_RIGS` (`src/assets/rigs/spiritRigs.ts`), `faithfulVectorRestyler.ts`, `jeckelBrothersVector.ts`, and `JeckelBrothersTandem.tsx`; extends `PaperDollRig.tsx` (preserving `hidePartIds`, `data-category`, and filter bounds `x="-28%" y="-28%" width="156%" height="156%"`) with optional `paperFinish?: 'auto' | 'standard' | 'cardstock'` (defaults `'auto'`, applying `'cardstock'` whenever `rig.category === 'spirit'`).
 
 - [ ] **Step 1: Write the failing test (`src/tests/paperTreatment.test.ts`)**
 
@@ -164,7 +188,7 @@ Expected: FAIL.
 
 - [ ] **Step 3: Implement non-destructive cardstock filter & 2.5D puppet physics**
 
-In `PaperDollRig.tsx`: keep all canonical vector `<g>` paths untouched; expand `<filter>` bounds to `x="-26%" y="-26%" width="152%" height="152%"`; add double-rim die-cut sticker contour (`#faf6ee` cardstock + `#18121f` hairline), subtle `feTurbulence` paper fiber texture (`0.85` baseFrequency) + top-left stage spotlight sheen masked strictly to `SourceAlpha`. In `paperAnimations.css`: add `.paper-cardstock-spirit` (`perspective(680px)`, `pm-cardstock-tilt`, staggered `.rig-part-*` bounce phases).
+In `PaperDollRig.tsx`: keep all canonical vector `<g>` paths and `hidePartIds` support untouched; keep existing generous `<filter>` bounds (`x="-28%" y="-28%" width="156%" height="156%"`); add double-rim die-cut sticker contour (`#faf6ee` cardstock + `#18121f` hairline), subtle `feTurbulence` paper fiber texture (`0.85` baseFrequency) + top-left stage spotlight sheen masked strictly to `SourceAlpha`. In `paperAnimations.css`: add `.paper-cardstock-spirit` (`perspective(680px)`, `pm-cardstock-tilt`, staggered `.rig-part-*` bounce phases).
 
 - [ ] **Step 4: Run tests, lint & commit**
 
@@ -174,6 +198,12 @@ Expected: PASS. Commit: `git add src/types/game.ts src/components/PaperDollRig.t
 ---
 
 ### Task 4: Macabre Dark Carnival Revamp (Room 1, Room 2 & Title Screen)
+
+**Required Skills (read before Step 1):**
+- `agents/skills/game-ui-ux/SKILL.md` (responsive HUD/safe areas, event-driven status plaques, keyboard/pointer focus & z-index layering)
+- `agents/skills/game-feel/SKILL.md` + `references/feedback-recipes.md` (hitstop, trauma screen shake, glitch flash, audience cheer/gasp juice)
+- `agents/skills/level-design/SKILL.md` (preserving gallery corridor/jump clearances, pedestal interact radii, and sightlines)
+- `agents/skills/create-game-assets/SKILL.md` (alpha fringe-halo QA when rendering staged `MP1` PNGs in `CutoutSpriteActor`)
 
 **Files:**
 - Create: `src/components/CarnivalStageBackdrop.tsx`, `src/components/MacabreAudienceRow.tsx`, `src/components/CutoutSpriteActor.tsx`
@@ -205,6 +235,10 @@ Expected: PASS. Commit: `git add src/components src/scenes src/App.tsx src/style
 
 ---
 ### Task 5: Hybrid CC0 Kenney OGG + Web Audio SFX Engine
+
+**Required Skills (read before Step 1):**
+- `agents/skills/game-engine/SKILL.md` + `references/web-apis.md` (Web Audio API user-gesture unlock, lazy decode + procedural fallback, zero broken external media)
+- `agents/skills/game-feel/SKILL.md` (impact SFX pitch jitter & hitstop sync)
 
 **Files:**
 - Modify: `src/utils/soundEngine.ts`
