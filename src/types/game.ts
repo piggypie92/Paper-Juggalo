@@ -28,14 +28,19 @@ export type PaperFinishMode = 'auto' | 'standard' | 'cardstock';
 
 export type RigPartId =
   | 'backProp'
+  | 'backHair'
   | 'leftLeg'
   | 'rightLeg'
   | 'torso'
   | 'leftArm'
   | 'rightArm'
+  | 'rightHandFront'
   | 'head'
   | 'faceNeutral'
   | 'faceTalk'
+  | 'faceAttack'
+  | 'faceHurt'
+  | 'frontHair'
   | 'frontProp';
 
 export interface RigPart {
@@ -44,6 +49,7 @@ export interface RigPart {
   pivotX: number;
   pivotY: number;
   svgPaths: string;
+  parentId?: RigPartId;
 }
 
 export interface PaperRigSpec {
@@ -86,6 +92,8 @@ export interface CustomizationConfig {
   paperMarioPreset: PaperMarioPresetId;
   sfxEnabled: boolean;
   sfxVolume: number;
+  shakeStrength?: number;
+  reduceFlashing?: boolean;
   showDebugHitboxes: boolean;
   protagonist: ProtagonistCustomization;
   rigVisualOverrides: RigVisualOverrides;

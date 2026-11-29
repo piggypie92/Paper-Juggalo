@@ -1,7 +1,8 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
 import { Download, RotateCcw, Sliders, Sparkles, MessageSquareText, Layers, X } from 'lucide-react';
 import type { RigRegistryMap } from '../assets/rigs/rigRegistry';
 import mechanicsData from '../data/paperMarioMechanics.json';
+import { useFocusTrap } from '../hooks/useFocusTrap';
 import type {
   CustomizationConfig,
   DialogueEntry,
@@ -89,6 +90,9 @@ export const CustomizationDrawer: React.FC<CustomizationDrawerProps> = ({
     dialogueEntries[0]?.id ?? 'intro-gallery'
   );
   const [inspectAnim, setInspectAnim] = useState<RigAnimationState>('idle');
+  const drawerRef = useRef<HTMLDivElement | null>(null);
+
+  useFocusTrap(drawerRef, open);
 
   const selectedEntry = useMemo(
     () => dialogueEntries.find((e) => e.id === selectedDialogueId) ?? dialogueEntries[0],
@@ -130,6 +134,8 @@ export const CustomizationDrawer: React.FC<CustomizationDrawerProps> = ({
 
   return (
     <div
+      ref={drawerRef}
+      tabIndex={-1}
       className="fixed inset-0 z-50 flex justify-end bg-black/60 pointer-events-auto"
       role="dialog"
       aria-modal="true"
@@ -419,7 +425,7 @@ export const CustomizationDrawer: React.FC<CustomizationDrawerProps> = ({
                   </div>
                   <input
                     type="range"
-                    min={1}
+                    min={0}
                     max={5}
                     step={0.2}
                     value={config.rigVisualOverrides.stickerBorderWidth}
@@ -481,6 +487,43 @@ export const CustomizationDrawer: React.FC<CustomizationDrawerProps> = ({
                       })
                     }
                     className="w-full accent-amber-400"
+                  />
+                </label>
+
+                <label className="block">
+                  <div className="flex justify-between text-xs font-semibold text-stone-300 mb-1">
+                    <span>Screen Shake Strength</span>
+                    <span className="font-mono-num">
+                      {Math.round((config.shakeStrength ?? 1) * 100)}%
+                    </span>
+                  </div>
+                  <input
+                    type="range"
+                    min={0}
+                    max={1}
+                    step={0.1}
+                    value={config.shakeStrength ?? 1}
+                    onChange={(e) =>
+                      onUpdateConfig({
+                        ...config,
+                        shakeStrength: parseFloat(e.target.value),
+                      })
+                    }
+                    className="w-full accent-amber-400"
+                  />
+                </label>
+
+                <label className="flex items-center justify-between p-3 rounded-lg bg-stone-900 border border-stone-800 cursor-pointer">
+                  <span className="text-xs font-semibold text-stone-300">
+                    Reduce Flashing (WCAG Safe Tint)
+                  </span>
+                  <input
+                    type="checkbox"
+                    checked={Boolean(config.reduceFlashing)}
+                    onChange={(e) =>
+                      onUpdateConfig({ ...config, reduceFlashing: e.target.checked })
+                    }
+                    className="w-4 h-4 accent-amber-400"
                   />
                 </label>
 

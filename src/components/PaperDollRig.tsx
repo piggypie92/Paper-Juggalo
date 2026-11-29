@@ -1,5 +1,10 @@
 import React, { useId, useMemo } from 'react';
-import type { PaperFinishMode, PaperRigSpec, RigAnimationState, RigPartId } from '../types/game';
+import type { PaperFinishMode, PaperRigSpec, RigAnimationState, RigPart, RigPartId } from '../types/game';
+import {
+  resolveEffectiveStickerBorder,
+  resolveFilterRenderMode,
+  scopeRigPartsSvgIds,
+} from '../utils/rigRenderUtils';
 
 interface PaperDollRigProps {
   rig: PaperRigSpec;
@@ -15,6 +20,65 @@ interface PaperDollRigProps {
   hidePartIds?: RigPartId[];
   paperFinish?: PaperFinishMode;
   className?: string;
+}
+
+export interface RigPartNode {
+  part: RigPart;
+  children: RigPart[];
+}
+
+const FACE_PART_IDS = new Set<RigPartId>(['faceNeutral', 'faceTalk', 'faceAttack', 'faceHurt']);
+
+/**
+ * Resolves which single facial expression layer should render for the active animation/talking state.
+ * Falls back gracefully for legacy rigs that only define faceNeutral + faceTalk.
+ */
+export function getVisibleFacePartId(
+  animation: RigAnimationState,
+  talking: boolean,
+  availableIds: Set<string>
+): RigPartId {
+  if (animation === 'attack') {
+    if (availableIds.has('faceAttack')) return 'faceAttack';
+    if (availableIds.has('faceTalk')) return 'faceTalk';
+    return 'faceNeutral';
+  }
+  if (animation === 'hurt') {
+    if (availableIds.has('faceHurt')) return 'faceHurt';
+    return 'faceNeutral';
+  }
+  if (talking || animation === 'talk') {
+    if (availableIds.has('faceTalk')) return 'faceTalk';
+    return 'faceNeutral';
+  }
+  return 'faceNeutral';
+}
+
+/**
+ * Groups optional 1-level child parts under their parent bone in zIndex order.
+ * Flat rigs without parentId pass through unchanged as sorted roots.
+ */
+export function buildRigPartTree(parts: RigPart[]): RigPartNode[] {
+  const sorted = [...parts].sort((a, b) => a.zIndex - b.zIndex);
+  const nodeMap = new Map<RigPartId, RigPartNode>();
+
+  for (const part of sorted) {
+    nodeMap.set(part.id, { part, children: [] });
+  }
+
+  const roots: RigPartNode[] = [];
+  for (const part of sorted) {
+    const parentNode =
+      part.parentId && part.parentId !== part.id
+        ? nodeMap.get(part.parentId)
+        : undefined;
+    if (parentNode) {
+      parentNode.children.push(part);
+    } else {
+      roots.push(nodeMap.get(part.id)!);
+    }
+  }
+  return roots;
 }
 
 export const PaperDollRig: React.FC<PaperDollRigProps> = ({
@@ -33,30 +97,48 @@ export const PaperDollRig: React.FC<PaperDollRigProps> = ({
   className = '',
 }) => {
   const rawId = useId();
-  const filterId = `paper-sticker-${rawId.replace(/:/g, '')}`;
+  const instancePrefix = rawId.replace(/[^a-zA-Z0-9_-]/g, '') || 'rig';
+  const filterId = `paper-sticker-${instancePrefix}`;
 
   const strokeWidth = strokeWidthOverride ?? rig.strokeWidth;
-  const stickerBorder = stickerBorderOverride ?? rig.stickerBorderWidth;
+  const stickerBorder = resolveEffectiveStickerBorder(
+    rig.stickerBorderWidth,
+    stickerBorderOverride
+  );
   const resolvedFinish: 'standard' | 'cardstock' =
     paperFinish === 'auto'
       ? rig.category === 'spirit'
         ? 'cardstock'
         : 'standard'
       : paperFinish;
+  const filterMode = resolveFilterRenderMode(resolvedFinish, stickerBorder);
+
+  const scopedParts = useMemo(
+    () => scopeRigPartsSvgIds(rig.parts, instancePrefix),
+    [rig.parts, instancePrefix]
+  );
 
   const sortedParts = useMemo(() => {
     const hiddenSet = hidePartIds && hidePartIds.length > 0 ? new Set(hidePartIds) : null;
-    return [...rig.parts]
+    const availableIds = new Set<string>(scopedParts.map((p) => p.id));
+    const activeFaceId = getVisibleFacePartId(animation, talking, availableIds);
+
+    return [...scopedParts]
       .filter((part) => {
         if (hiddenSet && hiddenSet.has(part.id)) return false;
-        if (part.id === 'faceTalk') return talking;
-        if (part.id === 'faceNeutral') return !talking;
+        if (FACE_PART_IDS.has(part.id)) return part.id === activeFaceId;
         return true;
       })
       .sort((a, b) => a.zIndex - b.zIndex);
-  }, [rig.parts, talking, hidePartIds]);
+  }, [scopedParts, animation, talking, hidePartIds]);
+
+  const partTree = useMemo(() => buildRigPartTree(sortedParts), [sortedParts]);
 
   const flipScaleX = facing === 'left' ? -1 : 1;
+  const useSvgFilter = filterMode !== 'zero-outline' && stickerBorder > 0;
+  const crispDropShadow = rig.auraColor
+    ? `drop-shadow(0 2px 1.5px rgba(9,9,11,0.68)) drop-shadow(0 0 3px ${rig.auraColor}66)`
+    : 'drop-shadow(0 3px 2px rgba(9,9,11,0.52))';
 
   return (
     <div
@@ -70,6 +152,7 @@ export const PaperDollRig: React.FC<PaperDollRigProps> = ({
       data-rig-id={rig.id}
       data-category={rig.category}
       data-paper-finish={resolvedFinish}
+      data-filter-mode={filterMode}
       data-animation={animation}
       data-facing={facing}
     >
@@ -85,12 +168,26 @@ export const PaperDollRig: React.FC<PaperDollRigProps> = ({
           width="100%"
           height="100%"
           overflow="visible"
+          shapeRendering="geometricPrecision"
+          style={useSvgFilter ? undefined : { filter: crispDropShadow }}
           role="img"
           aria-label={rig.label}
         >
           <defs>
             <filter id={filterId} x="-28%" y="-28%" width="156%" height="156%">
-              {resolvedFinish === 'cardstock' ? (
+              {filterMode === 'zero-outline' || stickerBorder <= 0 ? (
+                <>
+                  {/* Authentic TTYD character/spirit cutout (stickerBorder <= 0): bold dark ink outlines, zero white/cream sticker halo */}
+                  <feDropShadow
+                    in="SourceGraphic"
+                    dx="0"
+                    dy={rig.auraColor ? '0' : '3'}
+                    stdDeviation={rig.auraColor ? '4.5' : '1.4'}
+                    floodColor={rig.auraColor ?? '#09090b'}
+                    floodOpacity={rig.auraColor ? '0.58' : '0.52'}
+                  />
+                </>
+              ) : filterMode === 'cardstock' ? (
                 <>
                   {/* Double-rim die-cut cardstock sticker halo (#faf6ee + #18121f hairline) */}
                   <feMorphology
@@ -235,19 +332,27 @@ export const PaperDollRig: React.FC<PaperDollRigProps> = ({
           </defs>
 
           <g
-            filter={`url(#${filterId})`}
+            filter={useSvgFilter ? `url(#${filterId})` : undefined}
             strokeWidth={strokeWidth}
             strokeLinecap="round"
             strokeLinejoin="round"
           >
-            {sortedParts.map((part) => (
+            {partTree.map((node) => (
               <g
-                key={part.id}
-                className={`paper-rig-part rig-part-${part.id}`}
-                style={{ transformOrigin: `${part.pivotX}px ${part.pivotY}px` }}
-                // Static trusted SVG paths defined in local rig modules
-                dangerouslySetInnerHTML={{ __html: part.svgPaths }}
-              />
+                key={node.part.id}
+                className={`paper-rig-part rig-part-${node.part.id}`}
+                style={{ transformOrigin: `${node.part.pivotX}px ${node.part.pivotY}px` }}
+              >
+                <g dangerouslySetInnerHTML={{ __html: node.part.svgPaths }} />
+                {node.children.map((child) => (
+                  <g
+                    key={child.id}
+                    className={`paper-rig-part rig-part-${child.id}`}
+                    style={{ transformOrigin: `${child.pivotX}px ${child.pivotY}px` }}
+                    dangerouslySetInnerHTML={{ __html: child.svgPaths }}
+                  />
+                ))}
+              </g>
             ))}
           </g>
         </svg>

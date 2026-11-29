@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { getRigRegistry } from './assets/rigs/rigRegistry';
 import { CustomizationDrawer } from './components/CustomizationDrawer';
 import { DialogueBox } from './components/DialogueBox';
@@ -8,6 +8,12 @@ import { CARNIVAL_ASSETS } from './data/carnivalAssetManifest';
 import defaultCustomization from './data/customizationConfig.json';
 import defaultDialogue from './data/dialogue.json';
 import jokerCardsData from './data/jokerCards.json';
+import {
+  cyclePartyLead,
+  getProtagonistSpec,
+  type ProtagonistId,
+} from './utils/partySystem';
+import { useFocusTrap } from './hooks/useFocusTrap';
 import { DarkCarnivalGallery } from './scenes/DarkCarnivalGallery';
 import { MidwayBattleStage } from './scenes/MidwayBattleStage';
 import type {
@@ -38,10 +44,15 @@ export default function App() {
   const [config, setConfig] = useState<CustomizationConfig>(INITIAL_CONFIG);
   const [dialogueEntries, setDialogueEntries] = useState<DialogueEntry[]>(INITIAL_DIALOGUE);
   const [activeDialogueId, setActiveDialogueId] = useState<string | null>(null);
+  const [adHocDialogue, setAdHocDialogue] = useState<DialogueEntry | null>(null);
+  const [activeLeadId, setActiveLeadId] = useState<ProtagonistId>('partner-violent-j');
   const [discoveredCards, setDiscoveredCards] = useState<Set<JokerCardId>>(() => new Set());
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [spriteViewerOpen, setSpriteViewerOpen] = useState(false);
   const [customRigOverrides, setCustomRigOverrides] = useState<Record<string, PaperRigSpec>>({});
+  const pauseModalRef = useRef<HTMLDivElement | null>(null);
+
+  useFocusTrap(pauseModalRef, screenState === 'paused');
 
   // Sync document.body.dataset.state for deterministic game state tracking
   useEffect(() => {
@@ -68,9 +79,24 @@ export default function App() {
   const editedRigIds = useMemo(() => new Set(Object.keys(customRigOverrides)), [customRigOverrides]);
 
   const activeDialogue = useMemo(
-    () => dialogueEntries.find((e) => e.id === activeDialogueId) ?? null,
-    [dialogueEntries, activeDialogueId]
+    () => adHocDialogue ?? dialogueEntries.find((e) => e.id === activeDialogueId) ?? null,
+    [adHocDialogue, dialogueEntries, activeDialogueId]
   );
+
+  const activeLead = useMemo(() => getProtagonistSpec(activeLeadId), [activeLeadId]);
+
+  const handleSwitchLead = useCallback(() => {
+    setActiveLeadId((prev) => cyclePartyLead(prev));
+    soundEngine.playPartnerSwap();
+  }, []);
+
+  const handleSelectLead = useCallback((id: ProtagonistId) => {
+    setActiveLeadId((prev) => {
+      if (prev === id) return prev;
+      soundEngine.playPartnerSwap();
+      return id;
+    });
+  }, []);
 
   const handleStartGame = useCallback((targetRoom: RoomId = 'gallery') => {
     if (document.activeElement instanceof HTMLElement) {
@@ -83,8 +109,14 @@ export default function App() {
   }, []);
 
   const handleOpenDialogue = useCallback(
-    (dialogueId: string, discoveredCardId?: JokerCardId) => {
-      setActiveDialogueId(dialogueId);
+    (dialogueId: string, discoveredCardId?: JokerCardId, customEntry?: DialogueEntry) => {
+      if (customEntry) {
+        setAdHocDialogue(customEntry);
+        setActiveDialogueId(null);
+      } else {
+        setAdHocDialogue(null);
+        setActiveDialogueId(dialogueId);
+      }
       if (discoveredCardId) {
         setDiscoveredCards((prev) => {
           if (prev.has(discoveredCardId)) return prev;
@@ -162,10 +194,14 @@ export default function App() {
           cards={JOKER_CARDS}
           rigs={rigs}
           config={config}
+          activeLeadId={activeLeadId}
           discoveredCards={discoveredCards}
           inputBlocked={inputBlocked}
+          isPaused={screenState !== 'playing'}
           hideHud={screenState === 'title'}
           onOpenDialogue={handleOpenDialogue}
+          onSwitchLead={handleSwitchLead}
+          onSelectLead={handleSelectLead}
           onEnterMidwayStage={() => setActiveRoom('sandbox')}
           onOpenCustomization={() => setDrawerOpen(true)}
           onToggleMute={handleToggleMute}
@@ -176,9 +212,12 @@ export default function App() {
           cards={JOKER_CARDS}
           rigs={rigs}
           config={config}
+          activeLeadId={activeLeadId}
           inputBlocked={inputBlocked}
+          isPaused={screenState !== 'playing' || drawerOpen || spriteViewerOpen || Boolean(activeDialogue)}
+          onSwitchLead={handleSwitchLead}
           onBackToGallery={() => setActiveRoom('gallery')}
-          onOpenDialogue={(id) => handleOpenDialogue(id)}
+          onOpenDialogue={(id, customEntry) => handleOpenDialogue(id, undefined, customEntry)}
           onOpenCustomization={() => setDrawerOpen(true)}
           onToggleMute={handleToggleMute}
           onOpenPause={() => setScreenState('paused')}
@@ -191,7 +230,10 @@ export default function App() {
           entry={activeDialogue}
           rigs={rigs}
           visualOverrides={config.rigVisualOverrides}
-          onClose={() => setActiveDialogueId(null)}
+          onClose={() => {
+            setActiveDialogueId(null);
+            setAdHocDialogue(null);
+          }}
         />
       )}
 
@@ -371,7 +413,7 @@ export default function App() {
 
           {/* Flat Borderless Bottom Control Hint */}
           <p className="relative z-20 text-xs md:text-sm font-medium text-stone-300/85 tracking-wide text-center">
-            WASD / Arrows Move · Space Jump · E Talk · T Violent J Tattle · I Inspect Card · C Customize Studio
+            WASD / Arrows Move · Space Jump · F Hatchet / Faygo Punt · Q/Tab Switch Lead · E Talk · T Tattle · I Inspect
           </p>
         </div>
       )}
@@ -379,6 +421,8 @@ export default function App() {
       {/* === PAUSE MODAL === */}
       {screenState === 'paused' && (
         <div
+          ref={pauseModalRef}
+          tabIndex={-1}
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 pointer-events-auto"
           role="dialog"
           aria-modal="true"
@@ -388,7 +432,7 @@ export default function App() {
             <div>
               <h2 className="font-display font-extrabold text-2xl text-amber-300">Paused</h2>
               <p className="text-xs text-stone-400 mt-1">
-                {activeRoom === 'gallery' ? 'Room 1 · Dark Carnival Gallery' : 'Room 2 · Midway Battle Stage'}
+                {activeRoom === 'gallery' ? 'Room 1 · Dark Carnival Gallery' : 'Room 2 · Midway Battle Stage'} · Lead: {activeLead.name} ({activeLead.fieldAbility.name})
               </p>
             </div>
 

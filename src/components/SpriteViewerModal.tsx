@@ -1,5 +1,6 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
+  Box,
   Check,
   Copy,
   Crosshair,
@@ -16,8 +17,12 @@ import {
   Sparkles,
   X,
 } from 'lucide-react';
+import { PMTTYD_MODEL_MANIFEST } from '../data/pmttydModelReferences';
+import { getRigReferencePairing } from '../data/rigReferenceMap';
 import type { StylizedCardOption } from '../assets/rigs/carnivalStyleOptions';
 import type { RigRegistryMap } from '../assets/rigs/rigRegistry';
+import { getRigTurnarounds } from '../assets/rigs/turnaroundRegistry';
+import { useFocusTrap } from '../hooks/useFocusTrap';
 import type {
   JokerCardSpirit,
   PaperRigSpec,
@@ -28,6 +33,7 @@ import type {
 import { CarnivalStylePicker } from './CarnivalStylePicker';
 import { JeckelBrothersTandem } from './JeckelBrothersTandem';
 import { PaperDollRig } from './PaperDollRig';
+import { TtydModelReferenceBrowser } from './TtydModelReferenceBrowser';
 
 interface SpriteViewerModalProps {
   open: boolean;
@@ -44,19 +50,20 @@ interface SpriteViewerModalProps {
 }
 
 const RIG_SOURCE_FILES: Record<string, string> = {
-  'spirit-carnival-of-carnage': 'src/assets/rigs/carnivalOfCarnageVector.ts + spiritRigs.ts',
-  'spirit-ringmaster': 'src/assets/rigs/ringmasterVector.ts + spiritRigs.ts',
-  'spirit-riddle-box': 'src/assets/rigs/riddleBoxVector.ts + spiritRigs.ts',
-  'spirit-great-milenko': 'src/assets/rigs/greatMilenkoVector.ts + spiritRigs.ts',
-  'spirit-jeckel-jake': 'src/assets/rigs/jeckelBrothersVector.ts + spiritRigs.ts',
-  'spirit-jeckel-jack': 'src/assets/rigs/jeckelBrothersVector.ts + spiritRigs.ts',
-  'spirit-wraith-shangri-la': 'src/assets/rigs/spiritRigs.ts',
-  'spirit-wraith-hells-pit': 'src/assets/rigs/spiritRigs.ts',
-  'protagonist-juggalo': 'src/assets/rigs/partyRigs.ts',
-  'partner-violent-j': 'src/assets/rigs/partyRigs.ts',
-  'enemy-chicken': 'src/assets/rigs/enemyRigs.ts',
-  'enemy-richie': 'src/assets/rigs/enemyRigs.ts',
-  'enemy-piggie': 'src/assets/rigs/enemyRigs.ts',
+  'spirit-carnival-of-carnage': 'src/assets/rigs/faithfulVectorRestyler.ts + spiritRigs.ts + spiritTurnarounds.ts',
+  'spirit-ringmaster': 'src/assets/rigs/faithfulVectorRestyler.ts + spiritRigs.ts + spiritTurnarounds.ts',
+  'spirit-riddle-box': 'src/assets/rigs/faithfulVectorRestyler.ts + spiritRigs.ts + spiritTurnarounds.ts',
+  'spirit-great-milenko': 'src/assets/rigs/faithfulVectorRestyler.ts + spiritRigs.ts + spiritTurnarounds.ts',
+  'spirit-jeckel-jake': 'src/assets/rigs/faithfulVectorRestyler.ts + spiritRigs.ts + spiritTurnarounds.ts',
+  'spirit-jeckel-jack': 'src/assets/rigs/faithfulVectorRestyler.ts + spiritRigs.ts + spiritTurnarounds.ts',
+  'spirit-wraith-shangri-la': 'src/assets/rigs/spiritRigs.ts + spiritTurnarounds.ts',
+  'spirit-wraith-hells-pit': 'src/assets/rigs/spiritRigs.ts + spiritTurnarounds.ts',
+  'protagonist-juggalo': 'src/assets/rigs/partyRigs.ts + partyEnemyTurnarounds.ts',
+  'partner-violent-j': 'src/assets/rigs/partyRigs.ts + violentJTurnaround.ts',
+  'partner-shaggy-2-dope': 'src/assets/rigs/shaggyRig.ts + shaggyTurnaround.ts',
+  'enemy-chicken': 'src/assets/rigs/enemyRigs.ts + partyEnemyTurnarounds.ts',
+  'enemy-richie': 'src/assets/rigs/enemyRigs.ts + partyEnemyTurnarounds.ts',
+  'enemy-piggie': 'src/assets/rigs/enemyRigs.ts + partyEnemyTurnarounds.ts',
 };
 
 const ANIMATION_STATES: RigAnimationState[] = [
@@ -92,22 +99,36 @@ export const SpriteViewerModal: React.FC<SpriteViewerModalProps> = ({
     return [...list].sort((a, b) => rank[a.category] - rank[b.category]);
   }, [rigs]);
 
-  const [viewerTab, setViewerTab] = useState<'coc-styles' | 'editor'>('coc-styles');
-  const [selectedRigId, setSelectedRigId] = useState<string>('spirit-carnival-of-carnage');
+  const [viewerTab, setViewerTab] = useState<'coc-styles' | 'editor' | 'ttyd-refs'>('coc-styles');
+  const [selectedRigId, setSelectedRigId] = useState<string>('partner-violent-j');
+  const [focusedRefModelId, setFocusedRefModelId] = useState<string | null>(null);
   const [selectedPartId, setSelectedPartId] = useState<RigPartId>('head');
   const [hiddenParts, setHiddenParts] = useState<Record<string, boolean>>({});
-  const [animation, setAnimation] = useState<RigAnimationState>('float');
+  const [animation, setAnimation] = useState<RigAnimationState>('idle');
   const [facing, setFacing] = useState<'left' | 'right'>('right');
   const [talking, setTalking] = useState(false);
   const [showPivots, setShowPivots] = useState(false);
   const [backdrop, setBackdrop] = useState<BackdropMode>('dark');
   const [zoom, setZoom] = useState<number>(1.4);
   const [stageMode, setStageMode] = useState<'rig' | 'tandem' | 'artwork'>('rig');
+  const [turnaroundView, setTurnaroundView] = useState<'front' | 'side' | 'back'>('front');
   const [artLayerIdx, setArtLayerIdx] = useState(0);
   const [copiedState, setCopiedState] = useState<'prompt' | 'json' | null>(null);
+  const modalRef = useRef<HTMLDivElement | null>(null);
+
+  useFocusTrap(modalRef, open);
 
   const activeRig = rigs[selectedRigId] ?? orderedRigs[0];
   const baseRig = baseRigs[activeRig?.id ?? ''] ?? activeRig;
+  const activeTurnarounds = activeRig ? getRigTurnarounds(activeRig.id) : null;
+  const activeReferencePairing = activeRig ? getRigReferencePairing(activeRig.id) : null;
+  const activeReferenceModels = useMemo(() => {
+    if (!activeReferencePairing) return [];
+    const byId = new Map(PMTTYD_MODEL_MANIFEST.models.map((m) => [m.id, m]));
+    return activeReferencePairing.referenceModelIds
+      .map((id) => byId.get(id))
+      .filter((m): m is NonNullable<typeof m> => Boolean(m));
+  }, [activeReferencePairing]);
 
   const matchedCard = useMemo(
     () => cards.find((c) => c.spiritRigIds.includes(activeRig?.id ?? '')) ?? null,
@@ -120,6 +141,7 @@ export const SpriteViewerModal: React.FC<SpriteViewerModalProps> = ({
     setAnimation(activeRig.category === 'spirit' ? 'float' : 'idle');
     setHiddenParts({});
     setStageMode('rig');
+    setTurnaroundView('front');
     setArtLayerIdx(0);
     setTalking(false);
     const preferred =
@@ -260,6 +282,8 @@ export const SpriteViewerModal: React.FC<SpriteViewerModalProps> = ({
 
   return (
     <div
+      ref={modalRef}
+      tabIndex={-1}
       className="fixed inset-0 z-50 flex flex-col bg-[#0c0816]/96 text-stone-100 pointer-events-auto"
       role="dialog"
       aria-modal="true"
@@ -309,6 +333,20 @@ export const SpriteViewerModal: React.FC<SpriteViewerModalProps> = ({
                   <Layers className="w-3.5 h-3.5" />
                   <span>All Sprites ({orderedRigs.length})</span>
                 </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={viewerTab === 'ttyd-refs'}
+                  onClick={() => setViewerTab('ttyd-refs')}
+                  className={`px-2.5 py-1 rounded-md font-bold flex items-center gap-1.5 cursor-pointer transition-colors ${
+                    viewerTab === 'ttyd-refs'
+                      ? 'bg-amber-400 text-stone-950'
+                      : 'text-stone-300 hover:text-stone-100'
+                  }`}
+                >
+                  <Box className="w-3.5 h-3.5" />
+                  <span>TTYD Refs ({PMTTYD_MODEL_MANIFEST.totalModels})</span>
+                </button>
               </div>
             </div>
             <p className="text-[11px] text-stone-400 truncate mt-0.5">
@@ -317,6 +355,13 @@ export const SpriteViewerModal: React.FC<SpriteViewerModalProps> = ({
                   TTYD-stylized Carnival of Carnage concepts · Source:{' '}
                   <span className="font-mono-num text-stone-300">
                     src/assets/rigs/carnivalStyleOptions.ts
+                  </span>
+                </span>
+              ) : viewerTab === 'ttyd-refs' ? (
+                <span>
+                  Paper Mario: TTYD (GameCube) Reference Library · Manifest:{' '}
+                  <span className="font-mono-num text-stone-300">
+                    public/assets/references/pmttyd-models/manifest.json
                   </span>
                 </span>
               ) : (
@@ -405,9 +450,11 @@ export const SpriteViewerModal: React.FC<SpriteViewerModalProps> = ({
           }}
           onResetToOriginal={() => onResetRig('spirit-carnival-of-carnage')}
         />
+      ) : viewerTab === 'ttyd-refs' ? (
+        <TtydModelReferenceBrowser initialSelectedModelId={focusedRefModelId} />
       ) : (
       <div className="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-[248px_1fr_360px]">
-        {/* Left: All 13 Sprites Roster */}
+        {/* Left: All 14 Sprites Roster */}
         <aside className="bg-[#120c1f] border-r-2 border-stone-900 overflow-y-auto p-3 space-y-4">
           {groupedCategories.map((cat) => {
             const items = orderedRigs.filter((r) => r.category === cat.key);
@@ -530,6 +577,30 @@ export const SpriteViewerModal: React.FC<SpriteViewerModalProps> = ({
 
               {stageMode === 'rig' && (
                 <>
+                  {activeTurnarounds && (
+                    <div
+                      className="inline-flex rounded-md bg-[#0e0918] border border-stone-700 p-0.5 text-[11px]"
+                      role="tablist"
+                      aria-label="Turnaround angle"
+                    >
+                      {(['front', 'side', 'back'] as const).map((angle) => (
+                        <button
+                          key={angle}
+                          type="button"
+                          role="tab"
+                          aria-selected={turnaroundView === angle}
+                          onClick={() => setTurnaroundView(angle)}
+                          className={`px-2 py-0.5 rounded font-bold capitalize cursor-pointer ${
+                            turnaroundView === angle
+                              ? 'bg-cyan-400 text-stone-950'
+                              : 'text-stone-300 hover:text-stone-100'
+                          }`}
+                        >
+                          {angle}
+                        </button>
+                      ))}
+                    </div>
+                  )}
                   <button
                     type="button"
                     onClick={() => setFacing((f) => (f === 'right' ? 'left' : 'right'))}
@@ -538,30 +609,34 @@ export const SpriteViewerModal: React.FC<SpriteViewerModalProps> = ({
                     <FlipHorizontal2 className="w-3.5 h-3.5" />
                     <span>Facing: {facing.toUpperCase()}</span>
                   </button>
-                  <button
-                    type="button"
-                    onClick={() => setTalking((t) => !t)}
-                    className={`px-2.5 py-1 rounded-md border text-[11px] font-bold flex items-center gap-1 cursor-pointer ${
-                      talking
-                        ? 'bg-amber-400 text-stone-950 border-amber-300'
-                        : 'bg-stone-900 hover:bg-stone-800 border-stone-700 text-stone-200'
-                    }`}
-                  >
-                    <MessageSquare className="w-3.5 h-3.5" />
-                    <span>Talk Face</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setShowPivots((p) => !p)}
-                    className={`px-2.5 py-1 rounded-md border text-[11px] font-bold flex items-center gap-1 cursor-pointer ${
-                      showPivots
-                        ? 'bg-cyan-400 text-stone-950 border-cyan-300'
-                        : 'bg-stone-900 hover:bg-stone-800 border-stone-700 text-stone-200'
-                    }`}
-                  >
-                    <Crosshair className="w-3.5 h-3.5" />
-                    <span>Pivots</span>
-                  </button>
+                  {turnaroundView === 'front' && (
+                    <>
+                      <button
+                        type="button"
+                        onClick={() => setTalking((t) => !t)}
+                        className={`px-2.5 py-1 rounded-md border text-[11px] font-bold flex items-center gap-1 cursor-pointer ${
+                          talking
+                            ? 'bg-amber-400 text-stone-950 border-amber-300'
+                            : 'bg-stone-900 hover:bg-stone-800 border-stone-700 text-stone-200'
+                        }`}
+                      >
+                        <MessageSquare className="w-3.5 h-3.5" />
+                        <span>Talk Face</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setShowPivots((p) => !p)}
+                        className={`px-2.5 py-1 rounded-md border text-[11px] font-bold flex items-center gap-1 cursor-pointer ${
+                          showPivots
+                            ? 'bg-cyan-400 text-stone-950 border-cyan-300'
+                            : 'bg-stone-900 hover:bg-stone-800 border-stone-700 text-stone-200'
+                        }`}
+                      >
+                        <Crosshair className="w-3.5 h-3.5" />
+                        <span>Pivots</span>
+                      </button>
+                    </>
+                  )}
                 </>
               )}
             </div>
@@ -656,6 +731,27 @@ export const SpriteViewerModal: React.FC<SpriteViewerModalProps> = ({
                   Jake &amp; Jack — Live Cross-Brother Fireball Passing Juggle
                 </span>
               </div>
+            ) : activeTurnarounds && turnaroundView !== 'front' ? (
+              <div className="relative flex flex-col items-center justify-center gap-3">
+                <div
+                  data-testid={`turnaround-preview-${turnaroundView}`}
+                  style={{
+                    width: previewWidth,
+                    height: previewHeight,
+                    transform: facing === 'left' ? 'scaleX(-1)' : undefined,
+                    transition: `transform ${visualOverrides.flipDurationMs}ms ease-out`,
+                  }}
+                  dangerouslySetInnerHTML={{
+                    __html:
+                      turnaroundView === 'side'
+                        ? activeTurnarounds.sideSvg
+                        : activeTurnarounds.backSvg,
+                  }}
+                />
+                <span className="text-xs font-bold text-cyan-300/90 tracking-wide capitalize">
+                  {activeRig.label} — {turnaroundView} Turnaround View
+                </span>
+              </div>
             ) : (
               <div className="relative flex items-center justify-center">
                 <PaperDollRig
@@ -723,7 +819,7 @@ export const SpriteViewerModal: React.FC<SpriteViewerModalProps> = ({
           </div>
 
           {/* Animation Selector Strip */}
-          {(stageMode === 'rig' || stageMode === 'tandem') && (
+          {((stageMode === 'rig' && turnaroundView === 'front') || stageMode === 'tandem') && (
             <div className="px-4 py-2.5 bg-[#150e24] border-t border-stone-800 flex flex-wrap items-center justify-center gap-1.5">
               <span className="text-[11px] font-bold text-stone-400 mr-1">Animation:</span>
               {ANIMATION_STATES.map((anim) => (
@@ -749,6 +845,73 @@ export const SpriteViewerModal: React.FC<SpriteViewerModalProps> = ({
 
         {/* Right: Direct Rig & Part Editor */}
         <aside className="bg-[#130d21] border-l-2 border-stone-900 overflow-y-auto p-4 space-y-4">
+          {/* PMTTYD Reference Anchor Card */}
+          {activeReferencePairing && (
+            <div
+              className="p-3 rounded-lg bg-[#1a112b] border border-cyan-500/35 space-y-2.5"
+              data-testid="pmttyd-reference-anchor"
+            >
+              <div className="flex items-center justify-between gap-2">
+                <h3 className="text-xs font-extrabold uppercase tracking-wider text-cyan-300 flex items-center gap-1.5">
+                  <Box className="w-3.5 h-3.5" />
+                  <span>PMTTYD Reference Anchor</span>
+                </h3>
+                <span className="px-1.5 py-0.5 rounded bg-cyan-500/15 border border-cyan-400/40 text-[9px] font-extrabold uppercase tracking-wide text-cyan-200">
+                  Flat-Cel
+                </span>
+              </div>
+              <div className="text-xs font-bold text-amber-200 leading-snug">
+                {activeReferencePairing.archetype}
+              </div>
+              <p className="text-[11px] text-stone-300 leading-relaxed">
+                {activeReferencePairing.proportionNotes}
+              </p>
+              {activeReferenceModels.length > 0 && (
+                <div className="space-y-1.5 pt-0.5">
+                  <div className="text-[10px] font-bold uppercase tracking-wider text-stone-400">
+                    Inspect Source Models
+                  </div>
+                  <div className="grid grid-cols-1 gap-1.5">
+                    {activeReferenceModels.map((refModel) => (
+                      <button
+                        key={refModel.id}
+                        type="button"
+                        onClick={() => {
+                          setFocusedRefModelId(refModel.id);
+                          setViewerTab('ttyd-refs');
+                        }}
+                        className="w-full px-2 py-1.5 rounded-md bg-[#120c1f] hover:bg-cyan-500/15 border border-stone-700 hover:border-cyan-400/70 text-left flex items-center gap-2 transition-colors cursor-pointer"
+                      >
+                        {refModel.localThumbnailPath ? (
+                          <img
+                            src={refModel.localThumbnailPath}
+                            alt={refModel.name}
+                            className="w-9 h-7 rounded bg-[#0c0716] border border-stone-800 object-contain shrink-0"
+                          />
+                        ) : (
+                          <div className="w-9 h-7 rounded bg-[#0c0716] border border-stone-800 flex items-center justify-center shrink-0">
+                            <Box className="w-3.5 h-3.5 text-cyan-300" />
+                          </div>
+                        )}
+                        <div className="min-w-0 flex-1">
+                          <div className="text-[11px] font-bold text-stone-100 truncate">
+                            {refModel.name}
+                          </div>
+                          <div className="text-[10px] font-mono-num text-stone-400 truncate">
+                            {refModel.categoryName} · #{refModel.id}
+                          </div>
+                        </div>
+                        <span className="text-[10px] font-bold text-cyan-300 shrink-0">
+                          View →
+                        </span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
+
           {/* Rig-Level Properties */}
           <div className="p-3 rounded-lg bg-[#1a112b] border border-stone-800 space-y-3">
             <div className="flex items-center justify-between">
@@ -794,7 +957,7 @@ export const SpriteViewerModal: React.FC<SpriteViewerModalProps> = ({
                 </div>
                 <input
                   type="range"
-                  min="0.5"
+                  min="0"
                   max="6"
                   step="0.5"
                   value={activeRig.stickerBorderWidth}

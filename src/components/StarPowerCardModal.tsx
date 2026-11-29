@@ -1,6 +1,7 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { X, Sparkles, Layers, Image as ImageIcon } from 'lucide-react';
 import type { RigRegistryMap } from '../assets/rigs/rigRegistry';
+import { useFocusTrap } from '../hooks/useFocusTrap';
 import type { JokerCardSpirit, RigVisualOverrides } from '../types/game';
 import { JeckelBrothersTandem } from './JeckelBrothersTandem';
 import { PaperDollRig } from './PaperDollRig';
@@ -20,6 +21,9 @@ export const StarPowerCardModal: React.FC<StarPowerCardModalProps> = ({
 }) => {
   const [showcaseMode, setShowcaseMode] = useState<'rig' | 'artwork'>('rig');
   const [selectedLayerIndex, setSelectedLayerIndex] = useState(0);
+  const modalRef = useRef<HTMLDivElement | null>(null);
+
+  useFocusTrap(modalRef, true);
 
   useEffect(() => {
     setShowcaseMode('rig');
@@ -51,6 +55,8 @@ export const StarPowerCardModal: React.FC<StarPowerCardModalProps> = ({
 
   return (
     <div
+      ref={modalRef}
+      tabIndex={-1}
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 pointer-events-auto"
       role="dialog"
       aria-modal="true"

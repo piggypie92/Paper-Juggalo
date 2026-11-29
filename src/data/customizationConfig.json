@@ -2,6 +2,8 @@
   "paperMarioPreset": "ttyd",
   "sfxEnabled": true,
   "sfxVolume": 0.35,
+  "shakeStrength": 1.0,
+  "reduceFlashing": false,
   "showDebugHitboxes": false,
   "protagonist": {
     "displayName": "Juggalo Soul",

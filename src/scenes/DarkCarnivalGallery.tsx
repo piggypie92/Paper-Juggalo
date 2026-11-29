@@ -1,20 +1,55 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Volume2, VolumeX, Sliders, ArrowRight, Eye, MessageCircle, BookOpen, Pause } from 'lucide-react';
+import { Volume2, VolumeX, Sliders, ArrowRight, Eye, MessageCircle, BookOpen, Pause, Repeat, ChevronLeft, ChevronRight, ArrowUp, Axe, Sparkles } from 'lucide-react';
 import type { RigRegistryMap } from '../assets/rigs/rigRegistry';
 import mechanicsData from '../data/paperMarioMechanics.json';
+import {
+  PROTAGONIST_ROSTER,
+  createFaygoProjectile,
+  createInitialGalleryFieldObjects,
+  getFollowingProtagonistId,
+  getProtagonistSpec,
+  resolveHatchetSwing,
+  stepFaygoProjectile,
+  type FaygoProjectileState,
+  type GalleryFieldObject,
+  type ProtagonistId,
+} from '../utils/partySystem';
 import type {
   CustomizationConfig,
+  DialogueEntry,
   JokerCardId,
   JokerCardSpirit,
   PaperMarioMechanicsConfig,
   RigAnimationState,
 } from '../types/game';
+import {
+  createInitialGalleryPhysicsState,
+  resetGalleryAccumulator,
+  stepGallerySimulation,
+} from '../utils/galleryPhysics';
 import { findNearestGalleryTarget } from '../utils/galleryProximity';
+import {
+  createTouchInputState,
+  getTouchMovementVector,
+  pressTouchControl,
+  releaseAllTouchControls,
+  releaseTouchControl,
+  type TouchDirection,
+} from '../utils/touchControls';
 import { soundEngine } from '../utils/soundEngine';
 import { PaperDollRig } from '../components/PaperDollRig';
 import { JeckelBrothersTandem } from '../components/JeckelBrothersTandem';
 import { StarPowerCardModal } from '../components/StarPowerCardModal';
 import { CarnivalStageBackdrop } from '../components/CarnivalStageBackdrop';
+import {
+  BootPuntBurstVfx,
+  CrateSplinterVfx,
+  FaygoProjectileSprite,
+  GalleryFieldProp,
+  HatchetArcVfx,
+  SodaSplashBurstVfx,
+  type SprayDropVisual,
+} from '../components/GalleryFieldProps';
 import { CARNIVAL_ASSETS } from '../data/carnivalAssetManifest';
 
 const mechanics = mechanicsData as PaperMarioMechanicsConfig;
@@ -23,30 +58,36 @@ interface DarkCarnivalGalleryProps {
   cards: JokerCardSpirit[];
   rigs: RigRegistryMap;
   config: CustomizationConfig;
+  activeLeadId: ProtagonistId;
   discoveredCards: Set<JokerCardId>;
   inputBlocked: boolean;
+  isPaused?: boolean;
   hideHud?: boolean;
-  onOpenDialogue: (dialogueId: string, discoveredCardId?: JokerCardId) => void;
+  onOpenDialogue: (
+    dialogueId: string,
+    discoveredCardId?: JokerCardId,
+    customEntry?: DialogueEntry
+  ) => void;
+  onSwitchLead: () => void;
+  onSelectLead: (id: ProtagonistId) => void;
   onEnterMidwayStage: () => void;
   onOpenCustomization: () => void;
   onToggleMute: () => void;
   onOpenPause: () => void;
 }
 
-interface BreadcrumbSample {
-  x: number;
-  z: number;
-  facing: 'left' | 'right';
-}
-
 export const DarkCarnivalGallery: React.FC<DarkCarnivalGalleryProps> = ({
   cards,
   rigs,
   config,
+  activeLeadId,
   discoveredCards,
   inputBlocked,
+  isPaused = false,
   hideHud = false,
   onOpenDialogue,
+  onSwitchLead,
+  onSelectLead,
   onEnterMidwayStage,
   onOpenCustomization,
   onToggleMute,
@@ -59,21 +100,11 @@ export const DarkCarnivalGallery: React.FC<DarkCarnivalGalleryProps> = ({
   const playerShadowRef = useRef<HTMLDivElement | null>(null);
   const partnerContainerRef = useRef<HTMLDivElement | null>(null);
 
-  // Physics state kept in refs to avoid 60Hz React re-renders
-  const physRef = useRef({
-    x: 210,
-    z: 18,
-    y: 0,
-    vy: 0,
-    facing: 'right' as 'left' | 'right',
-    partnerX: 126,
-    partnerZ: 12,
-    partnerFacing: 'right' as 'left' | 'right',
-    cameraX: 0,
-    breadcrumbs: [] as BreadcrumbSample[],
-  });
+  // Fixed-timestep physics state kept in refs to avoid 60Hz React re-renders
+  const physRef = useRef(createInitialGalleryPhysicsState());
 
   const keysRef = useRef<Set<string>>(new Set());
+  const touchRef = useRef(createTouchInputState());
   const jumpQueuedRef = useRef(false);
 
   // Discrete React state updated only on meaningful transitions
@@ -84,6 +115,49 @@ export const DarkCarnivalGallery: React.FC<DarkCarnivalGalleryProps> = ({
   const [nearestCardId, setNearestCardId] = useState<JokerCardId | null>(cards[0]?.id ?? null);
   const [nearArchway, setNearArchway] = useState(false);
   const [inspectCard, setInspectCard] = useState<JokerCardSpirit | null>(null);
+
+  // Bug Fables Overworld Field Obstacles, Projectiles & Action VFX
+  const [fieldObjects, setFieldObjects] = useState<GalleryFieldObject[]>(() =>
+    createInitialGalleryFieldObjects()
+  );
+  const fieldObjectsRef = useRef(fieldObjects);
+  fieldObjectsRef.current = fieldObjects;
+
+  const [nearbyFieldObjectId, setNearbyFieldObjectId] = useState<string | null>(null);
+  const nearbyFieldObjectIdRef = useRef<string | null>(null);
+
+  const [hatchetArc, setHatchetArc] = useState<{
+    x: number;
+    z: number;
+    facing: 'left' | 'right';
+  } | null>(null);
+  const [bootPuntBurst, setBootPuntBurst] = useState<{
+    id: number;
+    x: number;
+    z: number;
+    dir: 1 | -1;
+  } | null>(null);
+  const [sodaSplash, setSodaSplash] = useState<{ id: number; x: number; z: number } | null>(null);
+  const [crateSplinter, setCrateSplinter] = useState<{ id: number; x: number; z: number } | null>(null);
+  const [renderedProjectiles, setRenderedProjectiles] = useState<
+    Array<{
+      id: number;
+      x: number;
+      y: number;
+      z: number;
+      dir: 1 | -1;
+      rotationDeg: number;
+      sprayDrops: SprayDropVisual[];
+    }>
+  >([]);
+  const projectilesRef = useRef<FaygoProjectileState[]>([]);
+  const nextProjIdRef = useRef(1);
+  const galleryKickRef = useRef<{ offsetX: number; offsetY: number }>({ offsetX: 0, offsetY: 0 });
+
+  const [fieldBanner, setFieldBanner] = useState<{ text: string; color: string } | null>(null);
+  const fieldBannerTimerRef = useRef<number | null>(null);
+  const actionAnimUntilRef = useRef<number>(0);
+  const lastFieldActionAtRef = useRef<number>(0);
 
   const playerAnimRef = useRef<RigAnimationState>('idle');
   const partnerAnimRef = useRef<RigAnimationState>('idle');
@@ -97,10 +171,127 @@ export const DarkCarnivalGallery: React.FC<DarkCarnivalGalleryProps> = ({
   const inputBlockedRef = useRef(inputBlocked || Boolean(inspectCard));
   inputBlockedRef.current = inputBlocked || Boolean(inspectCard);
 
+  const isPausedRef = useRef(isPaused || Boolean(inspectCard));
+  isPausedRef.current = isPaused || Boolean(inspectCard);
+
+  const activeLead = useMemo(() => getProtagonistSpec(activeLeadId), [activeLeadId]);
+  const followerId = useMemo(() => getFollowingProtagonistId(activeLeadId), [activeLeadId]);
+  const activeLeadRef = useRef(activeLead);
+  activeLeadRef.current = activeLead;
+
+  const solvedFieldCount = useMemo(
+    () => fieldObjects.filter((o) => o.activated).length,
+    [fieldObjects]
+  );
+
   const nearestCard = useMemo(
     () => cards.find((c) => c.id === nearestCardId) ?? null,
     [cards, nearestCardId]
   );
+
+  const showFieldBanner = useCallback((text: string, color: string) => {
+    setFieldBanner({ text, color });
+    if (fieldBannerTimerRef.current !== null) {
+      window.clearTimeout(fieldBannerTimerRef.current);
+    }
+    fieldBannerTimerRef.current = window.setTimeout(() => {
+      setFieldBanner(null);
+      fieldBannerTimerRef.current = null;
+    }, 2400);
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      if (fieldBannerTimerRef.current !== null) {
+        window.clearTimeout(fieldBannerTimerRef.current);
+      }
+    };
+  }, []);
+
+  const triggerFieldAbility = useCallback(() => {
+    const now = performance.now();
+    const lead = activeLeadRef.current;
+    if (now - lastFieldActionAtRef.current < lead.fieldAbility.cooldownMs) return;
+    lastFieldActionAtRef.current = now;
+    actionAnimUntilRef.current = now + (lead.fieldAbility.kind === 'hatchet-swing' ? 400 : 580);
+
+    playerAnimRef.current = 'attack';
+    setPlayerAnim('attack');
+
+    const p = physRef.current;
+
+    if (lead.fieldAbility.kind === 'hatchet-swing') {
+      // Violent J: Heavy Hammer-like Rusty Hatchet Swing
+      setHatchetArc({ x: p.x, z: p.z, facing: p.facing });
+      window.setTimeout(() => setHatchetArc(null), 320);
+
+      const res = resolveHatchetSwing(
+        p.x,
+        p.facing,
+        fieldObjectsRef.current,
+        lead.fieldAbility.rangePx
+      );
+
+      if (res.outcome === 'smashed' && res.hitObjectId) {
+        soundEngine.playHatchetSwing(true);
+        const hitObj = fieldObjectsRef.current.find((o) => o.id === res.hitObjectId);
+        if (hitObj) {
+          const burstId = nextProjIdRef.current++;
+          setCrateSplinter({ id: burstId, x: hitObj.x, z: hitObj.z });
+          window.setTimeout(() => setCrateSplinter((cur) => (cur?.id === burstId ? null : cur)), 460);
+        }
+        galleryKickRef.current = { offsetX: (p.facing === 'right' ? 1 : -1) * 7, offsetY: 5 };
+        setFieldObjects((prev) =>
+          prev.map((obj) => (obj.id === res.hitObjectId ? { ...obj, activated: true } : obj))
+        );
+        showFieldBanner(res.feedbackText, '#fbbf24');
+      } else if (res.outcome === 'wrong-ability') {
+        soundEngine.playHatchetSwing(false);
+        showFieldBanner(res.feedbackText, '#a3e635');
+      } else {
+        soundEngine.playHatchetSwing(false);
+      }
+      return;
+    }
+
+    // Shaggy 2 Dope: True Open-Bottle Boot Punt (drop open bottle -> boot contact at 155ms -> parabolic spray launch!)
+    const launchFacing = p.facing;
+    const dir: 1 | -1 = launchFacing === 'right' ? 1 : -1;
+    const rangePx = lead.fieldAbility.rangePx;
+
+    window.setTimeout(() => {
+      const curP = physRef.current;
+      soundEngine.playFaygoPunt(false);
+
+      const bootBurstId = nextProjIdRef.current++;
+      setBootPuntBurst({ id: bootBurstId, x: curP.x + dir * 38, z: curP.z + 52, dir });
+      window.setTimeout(
+        () => setBootPuntBurst((cur) => (cur?.id === bootBurstId ? null : cur)),
+        330
+      );
+      galleryKickRef.current = { offsetX: -dir * 5, offsetY: -3 };
+
+      const proj = createFaygoProjectile(
+        nextProjIdRef.current++,
+        curP.x,
+        curP.z,
+        launchFacing,
+        rangePx
+      );
+      projectilesRef.current.push(proj);
+      setRenderedProjectiles(
+        projectilesRef.current.map((item) => ({
+          id: item.id,
+          x: item.x,
+          y: item.y,
+          z: item.z,
+          dir: item.dir,
+          rotationDeg: item.rotationDeg,
+          sprayDrops: item.sprayDrops.map((d) => ({ ...d })),
+        }))
+      );
+    }, 155);
+  }, [showFieldBanner]);
 
   const triggerTalk = useCallback(() => {
     if (nearArchwayRef.current) {
@@ -116,10 +307,32 @@ export const DarkCarnivalGallery: React.FC<DarkCarnivalGalleryProps> = ({
 
   const triggerTattle = useCallback(() => {
     const card = cards.find((c) => c.id === nearestCardIdRef.current);
-    if (card) {
-      onOpenDialogue(`tattle-${card.id}`, card.id);
+    if (!card) return;
+    if (activeLeadId === 'partner-shaggy-2-dope') {
+      onOpenDialogue(`shaggy-tattle-${card.id}`, card.id, {
+        id: `shaggy-tattle-${card.id}`,
+        label: `Shaggy Tattle: ${card.title}`,
+        lines: [
+          {
+            speaker: 'Shaggy 2 Dope',
+            speakerRole: 'partner',
+            portraitRigId: 'partner-shaggy-2-dope',
+            accentColor: '#a3e635',
+            text: `Yo, that's Card #${card.order} — [color=${card.accentColor}]${card.title}[/color] (${card.releaseYear})! ${card.loreSummary}`,
+          },
+          {
+            speaker: 'Shaggy 2 Dope',
+            speakerRole: 'partner',
+            portraitRigId: 'partner-shaggy-2-dope',
+            accentColor: '#a3e635',
+            text: `Drop [wave]${card.starPower.name}[/wave] (${card.starPower.cpCost} CP) on the Midway Stage: ${card.starPower.description}`,
+          },
+        ],
+      });
+      return;
     }
-  }, [cards, onOpenDialogue]);
+    onOpenDialogue(`tattle-${card.id}`, card.id);
+  }, [activeLeadId, cards, onOpenDialogue]);
 
   const triggerInspect = useCallback(() => {
     const card = cards.find((c) => c.id === nearestCardIdRef.current);
@@ -127,6 +340,20 @@ export const DarkCarnivalGallery: React.FC<DarkCarnivalGalleryProps> = ({
       setInspectCard(card);
     }
   }, [cards]);
+
+  const handleTouchPress = useCallback((dir: TouchDirection) => {
+    if (inputBlockedRef.current) return;
+    touchRef.current = pressTouchControl(touchRef.current, dir);
+  }, []);
+
+  const handleTouchRelease = useCallback((dir: TouchDirection) => {
+    touchRef.current = releaseTouchControl(touchRef.current, dir);
+  }, []);
+
+  const handleTouchJump = useCallback(() => {
+    if (inputBlockedRef.current) return;
+    jumpQueuedRef.current = true;
+  }, []);
 
   // Unified keyboard listeners with focus-loss release
   useEffect(() => {
@@ -149,6 +376,9 @@ export const DarkCarnivalGallery: React.FC<DarkCarnivalGalleryProps> = ({
         if (!e.repeat) {
           jumpQueuedRef.current = true;
         }
+      } else if (key === 'f' && !e.repeat) {
+        e.preventDefault();
+        triggerFieldAbility();
       } else if (key === 'e' && !e.repeat) {
         e.preventDefault();
         triggerTalk();
@@ -158,6 +388,9 @@ export const DarkCarnivalGallery: React.FC<DarkCarnivalGalleryProps> = ({
       } else if (key === 'i' && !e.repeat) {
         e.preventDefault();
         triggerInspect();
+      } else if ((key === 'q' || e.key === 'Tab') && !e.repeat) {
+        e.preventDefault();
+        onSwitchLead();
       }
     };
 
@@ -165,31 +398,35 @@ export const DarkCarnivalGallery: React.FC<DarkCarnivalGalleryProps> = ({
       keysRef.current.delete(e.key.toLowerCase());
     };
 
-    const clearKeys = () => {
+    const clearInputs = () => {
       keysRef.current.clear();
+      touchRef.current = releaseAllTouchControls();
       jumpQueuedRef.current = false;
+      resetGalleryAccumulator(physRef.current);
     };
 
     window.addEventListener('keydown', onKeyDown);
     window.addEventListener('keyup', onKeyUp);
-    window.addEventListener('blur', clearKeys);
-    document.addEventListener('visibilitychange', clearKeys);
+    window.addEventListener('blur', clearInputs);
+    document.addEventListener('visibilitychange', clearInputs);
 
     return () => {
       window.removeEventListener('keydown', onKeyDown);
       window.removeEventListener('keyup', onKeyUp);
-      window.removeEventListener('blur', clearKeys);
-      document.removeEventListener('visibilitychange', clearKeys);
+      window.removeEventListener('blur', clearInputs);
+      document.removeEventListener('visibilitychange', clearInputs);
     };
-  }, [triggerTalk, triggerTattle, triggerInspect]);
+  }, [triggerFieldAbility, triggerTalk, triggerTattle, triggerInspect, onSwitchLead]);
 
-  // Clear held keys immediately whenever an overlay opens
+  // Clear held keys & zero accumulator immediately whenever an overlay/pause opens
   useEffect(() => {
-    if (inputBlocked || inspectCard) {
+    if (inputBlocked || inspectCard || isPaused) {
       keysRef.current.clear();
+      touchRef.current = releaseAllTouchControls();
       jumpQueuedRef.current = false;
+      resetGalleryAccumulator(physRef.current);
     }
-  }, [inputBlocked, inspectCard]);
+  }, [inputBlocked, inspectCard, isPaused]);
 
   // 60 FPS decoupled simulation loop
   useEffect(() => {
@@ -203,8 +440,13 @@ export const DarkCarnivalGallery: React.FC<DarkCarnivalGalleryProps> = ({
       const targetCam = Math.max(0, Math.min(maxCam, p.x - viewportW * 0.42));
       p.cameraX += (targetCam - p.cameraX) * 0.14;
 
+      galleryKickRef.current.offsetX *= 0.78;
+      galleryKickRef.current.offsetY *= 0.78;
+      if (Math.abs(galleryKickRef.current.offsetX) < 0.25) galleryKickRef.current.offsetX = 0;
+      if (Math.abs(galleryKickRef.current.offsetY) < 0.25) galleryKickRef.current.offsetY = 0;
+
       if (worldRef.current) {
-        worldRef.current.style.transform = `translate3d(${-Math.round(p.cameraX)}px, 0, 0)`;
+        worldRef.current.style.transform = `translate3d(${Math.round(-p.cameraX + galleryKickRef.current.offsetX)}px, ${Math.round(galleryKickRef.current.offsetY)}px, 0)`;
       }
 
       if (playerContainerRef.current) {
@@ -234,109 +476,127 @@ export const DarkCarnivalGallery: React.FC<DarkCarnivalGalleryProps> = ({
     applyDomTransforms();
 
     const step = (now: number) => {
-      const dt = Math.min((now - lastTime) / 1000, 0.05);
+      const rawDtSec = Math.max(0, (now - lastTime) / 1000);
       lastTime = now;
+
+      if (isPausedRef.current || document.hidden) {
+        resetGalleryAccumulator(physRef.current);
+        rafId = window.requestAnimationFrame(step);
+        return;
+      }
 
       const p = physRef.current;
       const keys = keysRef.current;
+      const touchVec = getTouchMovementVector(touchRef.current);
 
-      let moveX = 0;
-      let moveZ = 0;
+      let moveX = touchVec.moveX;
+      let moveZ = touchVec.moveZ;
 
       if (!inputBlockedRef.current) {
         if (keys.has('a') || keys.has('arrowleft')) moveX -= 1;
         if (keys.has('d') || keys.has('arrowright')) moveX += 1;
         if (keys.has('w') || keys.has('arrowup')) moveZ -= 1;
         if (keys.has('s') || keys.has('arrowdown')) moveZ += 1;
-      }
-
-      const speed = mechanics.movement.walkSpeedPxPerSec * speedMultRef.current;
-      if (moveX !== 0 || moveZ !== 0) {
-        const mag = Math.hypot(moveX, moveZ) || 1;
-        p.x += (moveX / mag) * speed * dt;
-        p.z += (moveZ / mag) * (speed * 0.56) * dt;
-      }
-
-      // Clamp hallway bounds
-      p.x = Math.max(84, Math.min(mechanics.movement.galleryWidthPx - 90, p.x));
-      p.z = Math.max(mechanics.movement.depthMinZ, Math.min(mechanics.movement.depthMaxZ, p.z));
-
-      // Facing flip
-      if (moveX < 0 && p.facing !== 'left') {
-        p.facing = 'left';
-        setPlayerFacing('left');
-        soundEngine.playPaperFlip();
-      } else if (moveX > 0 && p.facing !== 'right') {
-        p.facing = 'right';
-        setPlayerFacing('right');
-        soundEngine.playPaperFlip();
-      }
-
-      // Jump physics
-      if (jumpQueuedRef.current && p.y <= 0.1) {
-        p.vy = mechanics.movement.jumpVelocity;
-        jumpQueuedRef.current = false;
-        soundEngine.playJump();
       } else {
+        moveX = 0;
+        moveZ = 0;
+      }
+      moveX = Math.max(-1, Math.min(1, moveX));
+      moveZ = Math.max(-1, Math.min(1, moveZ));
+
+      const jumpPressed = jumpQueuedRef.current;
+      const events = stepGallerySimulation(
+        p,
+        rawDtSec,
+        {
+          moveX,
+          moveZ,
+          jumpPressed,
+          speedMultiplier: speedMultRef.current,
+        },
+        mechanics.movement
+      );
+      if (events.substepsExecuted > 0) {
         jumpQueuedRef.current = false;
       }
 
-      if (p.y > 0 || p.vy > 0) {
-        p.y += p.vy * dt;
-        p.vy -= mechanics.movement.gravity * dt;
-        if (p.y <= 0) {
-          p.y = 0;
-          p.vy = 0;
+      if (events.flippedFacing) {
+        setPlayerFacing(p.facing);
+        soundEngine.playPaperFlip();
+      }
+      if (events.jumped) {
+        soundEngine.playJump();
+      }
+      if (events.partnerFlippedFacing) {
+        setPartnerFacing(p.partnerFacing);
+      }
+
+      // Step any active Shaggy Faygo Punt projectiles
+      if (projectilesRef.current.length > 0) {
+        const clampedStepDt = Math.min(rawDtSec, 0.05);
+        for (const proj of projectilesRef.current) {
+          const hitRes = stepFaygoProjectile(proj, clampedStepDt, fieldObjectsRef.current);
+          if (hitRes.outcome === 'activated-switch' && hitRes.hitObjectId) {
+            soundEngine.playFaygoPunt(true);
+            const splashId = nextProjIdRef.current++;
+            setSodaSplash({ id: splashId, x: proj.x, z: proj.z + proj.y });
+            window.setTimeout(
+              () => setSodaSplash((cur) => (cur?.id === splashId ? null : cur)),
+              480
+            );
+            galleryKickRef.current = { offsetX: proj.dir * 5, offsetY: -4 };
+            setFieldObjects((prev) =>
+              prev.map((obj) =>
+                obj.id === hitRes.hitObjectId ? { ...obj, activated: true } : obj
+              )
+            );
+            if (hitRes.feedbackText) showFieldBanner(hitRes.feedbackText, '#4ade80');
+          } else if (hitRes.outcome === 'wrong-ability' && hitRes.feedbackText) {
+            soundEngine.playGuardBlock();
+            const splashId = nextProjIdRef.current++;
+            setSodaSplash({ id: splashId, x: proj.x, z: proj.z + proj.y + 12 });
+            window.setTimeout(
+              () => setSodaSplash((cur) => (cur?.id === splashId ? null : cur)),
+              480
+            );
+            showFieldBanner(hitRes.feedbackText, '#f87171');
+          }
         }
+        projectilesRef.current = projectilesRef.current.filter((item) => item.active);
+        setRenderedProjectiles(
+          projectilesRef.current.map((item) => ({
+            id: item.id,
+            x: item.x,
+            y: item.y,
+            z: item.z,
+            dir: item.dir,
+            rotationDeg: item.rotationDeg,
+            sprayDrops: item.sprayDrops.map((d) => ({ ...d })),
+          }))
+        );
       }
 
-      // Partner breadcrumb trail
-      const isMoving = Math.abs(moveX) > 0.01 || Math.abs(moveZ) > 0.01;
-      if (isMoving) {
-        p.breadcrumbs.push({ x: p.x, z: p.z, facing: p.facing });
-        const maxTrail = mechanics.movement.partnerFollowDelayFrames + 8;
-        if (p.breadcrumbs.length > maxTrail) {
-          p.breadcrumbs.shift();
-        }
-      }
-
-      const desiredPartnerX =
-        p.breadcrumbs.length >= mechanics.movement.partnerFollowDelayFrames
-          ? p.breadcrumbs[0].x + (p.facing === 'right' ? -72 : 72)
-          : p.x + (p.facing === 'right' ? -84 : 84);
-      const desiredPartnerZ =
-        p.breadcrumbs.length >= mechanics.movement.partnerFollowDelayFrames
-          ? p.breadcrumbs[0].z - 6
-          : p.z - 6;
-
-      const dxPartner = desiredPartnerX - p.partnerX;
-      const dzPartner = desiredPartnerZ - p.partnerZ;
-      p.partnerX += dxPartner * Math.min(1, dt * 6.5);
-      p.partnerZ += dzPartner * Math.min(1, dt * 6.5);
-
-      const partnerWalking = Math.hypot(dxPartner, dzPartner) > 6;
-      const nextPartnerFacing =
-        Math.abs(dxPartner) > 4 ? (dxPartner >= 0 ? 'right' : 'left') : p.facing;
-      if (nextPartnerFacing !== p.partnerFacing) {
-        p.partnerFacing = nextPartnerFacing;
-        setPartnerFacing(nextPartnerFacing);
-      }
-
-      // Update discrete animation state only when changed
-      const nextPlayerAnim: RigAnimationState =
-        p.y > 2 ? 'jump' : isMoving ? 'walk' : 'idle';
+      // Update discrete animation state only when changed (preserve brief attack swing/punt)
+      const inFieldAttack = now < actionAnimUntilRef.current;
+      const nextPlayerAnim: RigAnimationState = inFieldAttack
+        ? 'attack'
+        : p.y > 2
+          ? 'jump'
+          : events.isMoving
+            ? 'walk'
+            : 'idle';
       if (nextPlayerAnim !== playerAnimRef.current) {
         playerAnimRef.current = nextPlayerAnim;
         setPlayerAnim(nextPlayerAnim);
       }
 
-      const nextPartnerAnim: RigAnimationState = partnerWalking ? 'walk' : 'idle';
+      const nextPartnerAnim: RigAnimationState = events.partnerWalking ? 'walk' : 'idle';
       if (nextPartnerAnim !== partnerAnimRef.current) {
         partnerAnimRef.current = nextPartnerAnim;
         setPartnerAnim(nextPartnerAnim);
       }
 
-      // Proximity checks for 7 Joker's Card shrines & Midway Stage archway
+      // Proximity checks for 7 Joker's Card shrines, Midway Stage archway & Field Obstacles
       const prox = findNearestGalleryTarget(
         p.x,
         cards,
@@ -353,16 +613,31 @@ export const DarkCarnivalGallery: React.FC<DarkCarnivalGalleryProps> = ({
         setNearArchway(prox.nearArchway);
       }
 
+      let closestFieldId: string | null = null;
+      let closestFieldDist = 230;
+      for (const obj of fieldObjectsRef.current) {
+        if (obj.activated) continue;
+        const dist = Math.abs(obj.x - p.x);
+        if (dist < closestFieldDist) {
+          closestFieldDist = dist;
+          closestFieldId = obj.id;
+        }
+      }
+      if (closestFieldId !== nearbyFieldObjectIdRef.current) {
+        nearbyFieldObjectIdRef.current = closestFieldId;
+        setNearbyFieldObjectId(closestFieldId);
+      }
+
       applyDomTransforms();
       rafId = window.requestAnimationFrame(step);
     };
 
     rafId = window.requestAnimationFrame(step);
     return () => window.cancelAnimationFrame(rafId);
-  }, [cards]);
+  }, [cards, showFieldBanner]);
 
-  const protagonistRig = rigs['protagonist-juggalo'];
-  const violentJRig = rigs['partner-violent-j'];
+  const leadRig = rigs[activeLeadId] ?? rigs['partner-violent-j'];
+  const followerRig = rigs[followerId] ?? rigs['partner-shaggy-2-dope'];
 
   return (
     <div
@@ -384,7 +659,7 @@ export const DarkCarnivalGallery: React.FC<DarkCarnivalGalleryProps> = ({
                 {discoveredCards.size} / {cards.length}
               </span>
               <span className="text-xs font-medium text-stone-400">
-                First Deck Spirits Discovered
+                Spirits · Secrets {solvedFieldCount}/{fieldObjects.length}
               </span>
             </div>
           </div>
@@ -413,8 +688,55 @@ export const DarkCarnivalGallery: React.FC<DarkCarnivalGalleryProps> = ({
           </div>
         </div>
 
-        {/* Top-Right: Utility & Quick-Warp Controls */}
+        {/* Top-Right: Bug Fables Party Lead Selector & Utility Controls */}
         <div className="pointer-events-auto flex items-center gap-2">
+          <div
+            className="paper-card-panel rounded-lg p-1 bg-[#191128]/95 flex items-center gap-1"
+            role="group"
+            aria-label="Active Lead Protagonist"
+            data-testid="party-lead-switcher"
+          >
+            {PROTAGONIST_ROSTER.map((hero) => {
+              const isLead = hero.id === activeLeadId;
+              return (
+                <button
+                  key={hero.id}
+                  type="button"
+                  onClick={(e) => {
+                    e.currentTarget.blur();
+                    onSelectLead(hero.id);
+                  }}
+                  aria-pressed={isLead}
+                  aria-label={`Lead as ${hero.name} (${hero.fieldAbility.name})`}
+                  className={`px-2.5 py-1 rounded-md font-display font-bold text-xs flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+                    isLead
+                      ? 'bg-amber-400 text-stone-950 border-2 border-stone-950'
+                      : 'text-stone-300 hover:text-stone-100 hover:bg-stone-800/70'
+                  }`}
+                >
+                  {hero.fieldAbility.kind === 'hatchet-swing' ? (
+                    <Axe className="w-3.5 h-3.5" />
+                  ) : (
+                    <Sparkles className="w-3.5 h-3.5" />
+                  )}
+                  <span>{hero.shortName}</span>
+                </button>
+              );
+            })}
+            <button
+              type="button"
+              onClick={(e) => {
+                e.currentTarget.blur();
+                onSwitchLead();
+              }}
+              aria-label={`Switch active lead (current: ${activeLead.name})`}
+              title="Switch Lead Protagonist [Q]"
+              className="px-1.5 py-1 rounded text-[11px] font-mono-num font-bold text-stone-400 hover:text-amber-300 cursor-pointer"
+            >
+              [Q]
+            </button>
+          </div>
+
           <button
             type="button"
             onClick={(e) => {
@@ -676,16 +998,52 @@ export const DarkCarnivalGallery: React.FC<DarkCarnivalGalleryProps> = ({
           </button>
         </div>
 
-        {/* === PARTNER: MILENKO-ERA VIOLENT J (Trailing Breadcrumb Actor) === */}
+        {/* === BUG FABLES OVERWORLD FIELD OBSTACLES (CRATES FOR J · GONGS FOR SHAGGY) === */}
+        {fieldObjects.map((obj) => (
+          <GalleryFieldProp
+            key={obj.id}
+            obj={obj}
+            isNearby={nearbyFieldObjectId === obj.id}
+          />
+        ))}
+
+        {/* === FIELD ABILITY VFX (HATCHET SWING ARC, BOOT PUNT, SPLASHES & OPEN FAYGO BOTTLES) === */}
+        {hatchetArc && (
+          <HatchetArcVfx x={hatchetArc.x} z={hatchetArc.z} facing={hatchetArc.facing} />
+        )}
+        {crateSplinter && <CrateSplinterVfx x={crateSplinter.x} z={crateSplinter.z} />}
+        {bootPuntBurst && (
+          <BootPuntBurstVfx
+            x={bootPuntBurst.x}
+            y={bootPuntBurst.z}
+            dir={bootPuntBurst.dir}
+            mode="gallery"
+          />
+        )}
+        {sodaSplash && <SodaSplashBurstVfx x={sodaSplash.x} y={sodaSplash.z} mode="gallery" />}
+        {renderedProjectiles.map((proj) => (
+          <FaygoProjectileSprite
+            key={proj.id}
+            x={proj.x}
+            y={proj.y}
+            z={proj.z}
+            dir={proj.dir}
+            rotationDeg={proj.rotationDeg}
+            sprayDrops={proj.sprayDrops}
+          />
+        ))}
+
+        {/* === FOLLOWING CO-PROTAGONIST (Time-Indexed Trail Actor) === */}
         <div
           ref={partnerContainerRef}
+          data-follower-hero={followerId}
           className="absolute top-[55%] left-0 pointer-events-none will-change-transform"
         >
           {/* Ground Shadow */}
           <div className="absolute bottom-1 left-1/2 -translate-x-1/2 w-16 h-4 rounded-full bg-black/60" />
-          {violentJRig && (
+          {followerRig && (
             <PaperDollRig
-              rig={violentJRig}
+              rig={followerRig}
               facing={partnerFacing}
               animation={partnerAnim}
               width={112}
@@ -697,9 +1055,10 @@ export const DarkCarnivalGallery: React.FC<DarkCarnivalGalleryProps> = ({
           )}
         </div>
 
-        {/* === PROTAGONIST: CUSTOMIZABLE JUGGALO SOUL === */}
+        {/* === ACTIVE LEAD PROTAGONIST (VIOLENT J OR SHAGGY 2 DOPE) === */}
         <div
           ref={playerContainerRef}
+          data-lead-hero={activeLeadId}
           className="absolute top-[55%] left-0 pointer-events-none will-change-transform"
         >
           {/* Dynamic Jump-Scaled Ground Shadow */}
@@ -708,76 +1067,187 @@ export const DarkCarnivalGallery: React.FC<DarkCarnivalGalleryProps> = ({
             className="absolute bottom-1 left-1/2 -translate-x-1/2 w-16 h-4 rounded-full bg-black/70"
           />
           <div ref={playerSpriteRef} className="will-change-transform">
-            {protagonistRig && (
+            {leadRig && (
               <PaperDollRig
-                rig={protagonistRig}
+                rig={leadRig}
                 facing={playerFacing}
                 animation={playerAnim}
-                width={112}
-                height={132}
+                width={114}
+                height={134}
                 strokeWidthOverride={config.rigVisualOverrides.strokeWidth}
                 stickerBorderOverride={config.rigVisualOverrides.stickerBorderWidth}
                 flipDurationMs={config.rigVisualOverrides.flipDurationMs}
+                hidePartIds={
+                  activeLeadId === 'partner-shaggy-2-dope' && renderedProjectiles.length > 0
+                    ? ['frontProp']
+                    : undefined
+                }
               />
             )}
           </div>
         </div>
       </div>
 
-      {/* === CONTEXTUAL INTERACTION PROMPT DOCK (Bottom Center) === */}
+      {/* === FIELD ABILITY FEEDBACK BANNER === */}
+      {fieldBanner && !hideHud && (
+        <div
+          role="status"
+          data-testid="field-ability-banner"
+          className="pointer-events-none fixed inset-x-0 top-20 z-40 flex justify-center px-4"
+        >
+          <div
+            className="paper-card-panel rounded-lg px-4 py-2 bg-[#160e24]/95 font-display font-extrabold text-sm tracking-wide shadow-lg"
+            style={{ color: fieldBanner.color }}
+          >
+            {fieldBanner.text}
+          </div>
+        </div>
+      )}
+
+      {/* === CONTEXTUAL INTERACTION & FIELD ABILITY DOCK (Bottom Center) === */}
       {!inputBlocked && !inspectCard && (
         <div className="fixed inset-x-0 bottom-4 z-40 flex flex-col items-center gap-2 px-4 pointer-events-none">
-          {nearArchway ? (
-            <div className="pointer-events-auto paper-card-panel rounded-xl px-4 py-2.5 bg-[#1b112b]/95 flex items-center gap-3">
-              <span className="font-display font-bold text-sm text-amber-300">
-                Midway Battle Stage Archway
+          <div className="pointer-events-auto flex flex-wrap items-center justify-center gap-2.5">
+            {/* Active Lead Signature Field Action ([F]) */}
+            <button
+              type="button"
+              onClick={(e) => {
+                e.currentTarget.blur();
+                triggerFieldAbility();
+              }}
+              data-testid="gallery-field-action-btn"
+              title={activeLead.fieldAbility.roleHint}
+              className="paper-btn px-3.5 py-2 rounded-xl font-display font-extrabold text-xs sm:text-sm flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
+              style={{
+                backgroundColor: activeLead.fieldAbility.accentColor,
+                color: activeLead.fieldAbility.kind === 'faygo-punt' ? '#09090b' : '#fafaf9',
+              }}
+            >
+              {activeLead.fieldAbility.kind === 'hatchet-swing' ? (
+                <Axe className="w-4 h-4" />
+              ) : (
+                <Sparkles className="w-4 h-4" />
+              )}
+              <span>
+                {activeLead.shortName}: {activeLead.fieldAbility.name} [F]
               </span>
+            </button>
+
+            {nearArchway ? (
+              <div className="paper-card-panel rounded-xl px-4 py-2 bg-[#1b112b]/95 flex items-center gap-3">
+                <span className="font-display font-bold text-sm text-amber-300">
+                  Midway Battle Stage Archway
+                </span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    soundEngine.playDoorTransition();
+                    onEnterMidwayStage();
+                  }}
+                  className="paper-btn px-3.5 py-1.5 rounded-md bg-red-600 hover:bg-red-500 text-stone-50 font-display font-bold text-xs whitespace-nowrap cursor-pointer"
+                >
+                  Enter Stage [E]
+                </button>
+              </div>
+            ) : nearestCard ? (
+              <div className="paper-card-panel rounded-xl px-4 py-2 bg-[#1b112b]/95 flex flex-wrap items-center justify-center gap-2">
+                <span className="font-display font-bold text-sm text-stone-100 pr-2 border-r border-stone-700">
+                  #{nearestCard.order} {nearestCard.title}
+                </span>
+                <button
+                  type="button"
+                  onClick={triggerTalk}
+                  className="paper-btn px-3 py-1.5 rounded-md bg-amber-400 hover:bg-amber-300 text-stone-950 font-display font-bold text-xs flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
+                >
+                  <MessageCircle className="w-3.5 h-3.5" />
+                  <span>Talk [E]</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={triggerTattle}
+                  className="paper-btn px-3 py-1.5 rounded-md bg-purple-600 hover:bg-purple-50 text-stone-50 hover:text-stone-950 font-display font-bold text-xs flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
+                >
+                  <BookOpen className="w-3.5 h-3.5" />
+                  <span>{activeLead.shortName} Tattle [T]</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={triggerInspect}
+                  className="paper-btn px-3 py-1.5 rounded-md bg-stone-800 hover:bg-stone-700 text-stone-100 font-display font-bold text-xs flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
+                >
+                  <Eye className="w-3.5 h-3.5" />
+                  <span>Inspect Card [I]</span>
+                </button>
+              </div>
+            ) : null}
+          </div>
+
+          {/* Responsive Touch / Pointer Movement & Action Controls (>= 44px targets, mobile/compact viewports) */}
+          <div
+            data-testid="gallery-touch-controls"
+            className="w-full flex md:hidden items-center justify-between gap-3 pt-1 pb-[env(safe-area-inset-bottom)] pointer-events-none"
+          >
+            <div className="pointer-events-auto flex items-center gap-2">
               <button
                 type="button"
-                onClick={() => {
-                  soundEngine.playDoorTransition();
-                  onEnterMidwayStage();
-                }}
-                className="paper-btn px-3.5 py-1.5 rounded-md bg-red-600 hover:bg-red-500 text-stone-50 font-display font-bold text-xs whitespace-nowrap cursor-pointer"
+                aria-label="Move Left"
+                onPointerDown={() => handleTouchPress('left')}
+                onPointerUp={() => handleTouchRelease('left')}
+                onPointerCancel={() => handleTouchRelease('left')}
+                onPointerLeave={() => handleTouchRelease('left')}
+                className="paper-btn min-w-[48px] min-h-[48px] rounded-xl bg-[#1b112b]/95 text-stone-100 flex items-center justify-center touch-none select-none cursor-pointer"
               >
-                Enter Stage [E]
+                <ChevronLeft className="w-6 h-6" />
+              </button>
+              <button
+                type="button"
+                aria-label="Move Right"
+                onPointerDown={() => handleTouchPress('right')}
+                onPointerUp={() => handleTouchRelease('right')}
+                onPointerCancel={() => handleTouchRelease('right')}
+                onPointerLeave={() => handleTouchRelease('right')}
+                className="paper-btn min-w-[48px] min-h-[48px] rounded-xl bg-[#1b112b]/95 text-stone-100 flex items-center justify-center touch-none select-none cursor-pointer"
+              >
+                <ChevronRight className="w-6 h-6" />
               </button>
             </div>
-          ) : nearestCard ? (
-            <div className="pointer-events-auto paper-card-panel rounded-xl px-4 py-2.5 bg-[#1b112b]/95 flex flex-wrap items-center justify-center gap-2.5">
-              <span className="font-display font-bold text-sm text-stone-100 pr-2 border-r border-stone-700">
-                #{nearestCard.order} {nearestCard.title}
-              </span>
+
+            <div className="pointer-events-auto flex items-center gap-2">
               <button
                 type="button"
-                onClick={triggerTalk}
-                className="paper-btn px-3 py-1.5 rounded-md bg-amber-400 hover:bg-amber-300 text-stone-950 font-display font-bold text-xs flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
+                aria-label="Switch Lead"
+                onClick={onSwitchLead}
+                className="paper-btn min-w-[48px] min-h-[48px] px-3 rounded-xl bg-purple-700 text-stone-50 font-display font-bold text-xs flex items-center justify-center touch-none cursor-pointer"
               >
-                <MessageCircle className="w-3.5 h-3.5" />
-                <span>Talk [E]</span>
+                <Repeat className="w-5 h-5" />
               </button>
               <button
                 type="button"
-                onClick={triggerTattle}
-                className="paper-btn px-3 py-1.5 rounded-md bg-purple-600 hover:bg-purple-500 text-stone-50 font-display font-bold text-xs flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
+                aria-label="Use Field Ability"
+                onClick={triggerFieldAbility}
+                className="paper-btn min-w-[48px] min-h-[48px] px-3 rounded-xl bg-red-600 text-stone-50 font-display font-bold text-xs flex items-center justify-center touch-none cursor-pointer"
               >
-                <BookOpen className="w-3.5 h-3.5" />
-                <span>Violent J Tattle [T]</span>
+                {activeLead.fieldAbility.kind === 'hatchet-swing' ? (
+                  <Axe className="w-5 h-5" />
+                ) : (
+                  <Sparkles className="w-5 h-5" />
+                )}
               </button>
               <button
                 type="button"
-                onClick={triggerInspect}
-                className="paper-btn px-3 py-1.5 rounded-md bg-stone-800 hover:bg-stone-700 text-stone-100 font-display font-bold text-xs flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
+                aria-label="Jump"
+                onPointerDown={handleTouchJump}
+                className="paper-btn min-w-[52px] min-h-[48px] px-3 rounded-xl bg-amber-400 text-stone-950 font-display font-extrabold text-xs flex items-center justify-center gap-1 touch-none cursor-pointer"
               >
-                <Eye className="w-3.5 h-3.5" />
-                <span>Inspect Card [I]</span>
+                <ArrowUp className="w-5 h-5" />
+                <span>Jump</span>
               </button>
             </div>
-          ) : null}
+          </div>
 
           {/* Quiet Flat Bottom Control Hint */}
-          <div className="text-xs font-medium text-stone-300/80 tracking-wide">
-            WASD / Arrows Move · Space Jump · E Talk · T Violent J Tattle · I Inspect · C Customize
+          <div className="hidden md:block text-xs font-medium text-stone-300/80 tracking-wide">
+            WASD / Arrows Move · Space Jump · F {activeLead.fieldAbility.name} · Q/Tab Switch Lead · E Talk · T {activeLead.shortName} Tattle · I Inspect
           </div>
         </div>
       )}

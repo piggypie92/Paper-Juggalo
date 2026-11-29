@@ -7,11 +7,12 @@ import type { CustomizationConfig } from '../types/game';
 
 const cfg = defaultConfig as CustomizationConfig;
 
-test('rig registry contains all 13 required modular paper-doll rigs', () => {
+test('rig registry contains all 14 required modular paper-doll rigs', () => {
   const registry = getRigRegistry(cfg.protagonist, cfg.rigVisualOverrides);
   const expectedIds = [
     'protagonist-juggalo',
     'partner-violent-j',
+    'partner-shaggy-2-dope',
     'spirit-carnival-of-carnage',
     'spirit-ringmaster',
     'spirit-riddle-box',
@@ -25,7 +26,7 @@ test('rig registry contains all 13 required modular paper-doll rigs', () => {
     'enemy-piggie',
   ];
 
-  assert.equal(Object.keys(registry).length, 13);
+  assert.equal(Object.keys(registry).length, 14);
   for (const id of expectedIds) {
     const rig = registry[id];
     assert.ok(rig, `Missing rig: ${id}`);
@@ -73,7 +74,7 @@ test('spirit-carnival-of-carnage uses TTYD airbrush faithful split magenta/cyan 
   assert.ok(torso.includes('id="rig-coc-cyn"') && torso.includes('#00a0c6'));
   assert.ok(head.includes('url(#rig-coc-mag)') && head.includes('url(#rig-coc-cyn)'));
   assert.ok(head.includes('paint-order="stroke fill"') && head.includes('data-twinkle="true"'));
-  assert.ok(faceNeutral.includes('#140a1d') && faceNeutral.includes('url(#rig-coc-cyn)'));
+  assert.ok(faceNeutral.includes('#140d14') && faceNeutral.includes('url(#rig-coc-cyn)'));
   assert.notEqual(faceNeutral, faceTalk);
 });
 
@@ -222,12 +223,13 @@ test('CARNIVAL_STYLE_OPTIONS provides 5 distinct TTYD-stylized Carnival of Carna
   }
 });
 
-test('all 13 rigs define unique scoped SVG gradient/clip IDs and clean sticker-halo geometry', async () => {
+test('all 14 rigs define unique scoped SVG gradient/clip IDs and clean sticker-halo geometry', async () => {
   const registry = getRigRegistry(cfg.protagonist, cfg.rigVisualOverrides);
   const { CARNIVAL_STYLE_OPTIONS } = await import('../assets/rigs/carnivalStyleOptions');
   const rigPrefixMap: Record<string, string> = {
     'protagonist-juggalo': 'rig-protag-',
     'partner-violent-j': 'rig-vj-',
+    'partner-shaggy-2-dope': 'rig-shaggy-',
     'enemy-chicken': 'rig-chicken-',
     'enemy-richie': 'rig-richie-',
     'enemy-piggie': 'rig-piggie-',
@@ -318,7 +320,7 @@ test('Protagonist and Violent J rigs include sculpted TTYD hand mittens, boots, 
   );
   assert.ok(heroParts.backProp.includes('rig-protag-'), 'Protagonist backProp should use scoped rig-protag-* shading');
   assert.ok(vjParts.backProp.includes('rig-vj-'), 'Violent J backProp should use scoped rig-vj-* velvet coat-tail shading');
-  assert.ok(vjParts.backProp.includes('coat-tail') || vjParts.backProp.includes('M25 96') || vjParts.backProp.includes('rig-vj-velvet'), 'Violent J backProp should include Milenko coat-tails');
+  assert.ok(vjParts.torso.includes('hatchetman-football-jersey') && vjParts.frontProp.includes('rusty-hatchet'), 'Violent J should wear Hatchetman football jersey and wield rusty hatchet');
 });
 
 

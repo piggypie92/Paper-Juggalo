@@ -143,6 +143,8 @@ export const JeckelBrothersTandem: React.FC<JeckelBrothersTandemProps> = ({
         width="100%"
         height="100%"
         overflow="visible"
+        shapeRendering="geometricPrecision"
+        style={{ filter: 'drop-shadow(0 0 5px rgba(249,115,22,0.65))' }}
         className="absolute inset-0 pointer-events-none z-20"
         aria-hidden="true"
       >
@@ -182,7 +184,7 @@ export const JeckelBrothersTandem: React.FC<JeckelBrothersTandemProps> = ({
           </filter>
         </defs>
 
-        <g filter={`url(#${uid}-halo)`}>
+        <g>
           {Array.from({ length: JECKEL_TANDEM_BALL_COUNT }).map((_, i) => {
             const init = initialPoses[i];
             const isJakeBall = init.variant === 'jake';

@@ -3,12 +3,10 @@
 .paper-rig-wrapper {
   display: inline-block;
   transform-origin: center bottom;
-  will-change: transform;
 }
 
 .paper-rig-part {
   transform-box: view-box;
-  will-change: transform;
 }
 
 /* === IDLE === */
@@ -482,16 +480,14 @@
   62% { transform: translate(3px, -11px) rotate(14deg) scale(1.06); }
 }
 
-/* === PAPER-MARIO 2.5D CARDSTOCK PUPPET PHYSICS (JOKER'S CARDS) === */
+/* === PAPER-MARIO CARDSTOCK PUPPET PHYSICS (JOKER'S CARDS — CRISP NATIVE 2D VECTORS) === */
 .paper-cardstock-spirit {
-  perspective: 680px;
+  display: inline-block;
 }
 
 .paper-cardstock-spirit svg {
   transform-origin: 50% 55%;
-  transform-style: preserve-3d;
   animation: pm-cardstock-tilt 4.6s ease-in-out infinite;
-  will-change: transform;
 }
 
 .paper-cardstock-spirit .rig-anim-float .rig-part-head,
@@ -511,16 +507,16 @@
 
 @keyframes pm-cardstock-tilt {
   0%, 100% {
-    transform: perspective(680px) rotateY(-6deg) rotateX(1.8deg) scale(1);
+    transform: translateY(0px) rotate(-1.6deg);
   }
   25% {
-    transform: perspective(680px) rotateY(0deg) rotateX(-1.2deg) scale(1.015);
+    transform: translateY(-2.5px) rotate(0deg);
   }
   50% {
-    transform: perspective(680px) rotateY(6deg) rotateX(1.8deg) scale(1);
+    transform: translateY(-0.5px) rotate(1.6deg);
   }
   75% {
-    transform: perspective(680px) rotateY(0deg) rotateX(-1.4deg) scale(1.012);
+    transform: translateY(-2.8px) rotate(0deg);
   }
 }
 
@@ -686,5 +682,620 @@
   .jeckel-solo-ball {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
+  }
+}
+
+/* === VIOLENT J DREADLOCKS & FULL 8-STATE TTYD PUPPET MOVEMENT === */
+/* Note: .rig-part-rightArm is a parent bone containing sleeve + gripped rusty hatchet (frontProp) + curled fingers (rightHandFront). */
+
+@keyframes pm-vj-breathe-y {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(1.026); }
+}
+
+@keyframes pm-vj-eye-blink {
+  0%, 91%, 97%, 100% { transform: scaleY(1); }
+  94% { transform: scaleY(0.08); }
+}
+
+@keyframes pm-vj-dread-lag {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(1.8px) rotate(2.4deg); }
+}
+
+@keyframes pm-vj-idle-hatchet-heft {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(4.5deg); }
+}
+
+@keyframes pm-vj-idle-arm-l {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-3.5deg); }
+}
+
+@keyframes pm-vj-walk-body {
+  0%, 100% { transform: translateY(0px) rotate(3.5deg); }
+  25%, 75% { transform: translateY(-4px) rotate(5deg); }
+  50% { transform: translateY(0px) rotate(3.5deg); }
+}
+
+@keyframes pm-vj-walk-leg-l {
+  0%, 100% { transform: translateY(0px) rotate(-26deg); }
+  25% { transform: translateY(-4px) rotate(0deg); }
+  50% { transform: translateY(0px) rotate(26deg); }
+  75% { transform: translateY(-1px) rotate(0deg); }
+}
+
+@keyframes pm-vj-walk-leg-r {
+  0%, 100% { transform: translateY(0px) rotate(26deg); }
+  25% { transform: translateY(-1px) rotate(0deg); }
+  50% { transform: translateY(0px) rotate(-26deg); }
+  75% { transform: translateY(-4px) rotate(0deg); }
+}
+
+@keyframes pm-vj-walk-arm-l {
+  0%, 100% { transform: rotate(24deg); }
+  50% { transform: rotate(-22deg); }
+}
+
+@keyframes pm-vj-walk-arm-r {
+  0%, 100% { transform: rotate(-18deg); }
+  50% { transform: rotate(20deg); }
+}
+
+@keyframes pm-vj-walk-dreads {
+  0%, 100% { transform: translateY(0px) rotate(3deg); }
+  25%, 75% { transform: translateY(-3px) rotate(8deg); }
+  50% { transform: translateY(1px) rotate(2deg); }
+}
+
+@keyframes pm-vj-talk-head {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  35% { transform: translateY(-1.5px) rotate(-4deg); }
+  70% { transform: translateY(1px) rotate(2.5deg); }
+}
+
+@keyframes pm-vj-talk-arm-l {
+  0%, 100% { transform: rotate(0deg); }
+  40% { transform: rotate(18deg) translateY(-2px); }
+  75% { transform: rotate(6deg); }
+}
+
+@keyframes pm-vj-talk-arm-r {
+  0%, 100% { transform: rotate(0deg); }
+  40% { transform: rotate(-10deg); }
+  75% { transform: rotate(5deg); }
+}
+
+@keyframes pm-vj-attack-body {
+  0% { transform: translateX(0px) translateY(0px) rotate(0deg) scaleX(1) scaleY(1); }
+  26% { transform: translateX(-9px) translateY(3px) rotate(-13deg) scaleX(1.09) scaleY(0.91); }
+  36% { transform: translateX(-10px) translateY(2px) rotate(-15deg) scaleX(1.07) scaleY(0.93); }
+  50% { transform: translateX(22px) translateY(-4px) rotate(14deg) scaleX(0.95) scaleY(1.07); }
+  62% { transform: translateX(18px) translateY(2px) rotate(11deg) scaleX(1.04) scaleY(0.96); }
+  100% { transform: translateX(0px) translateY(0px) rotate(0deg) scaleX(1) scaleY(1); }
+}
+
+@keyframes pm-vj-hatchet-swing {
+  0% { transform: rotate(0deg); }
+  26% { transform: rotate(-108deg); }
+  36% { transform: rotate(-116deg); }
+  50% { transform: rotate(74deg); }
+  64% { transform: rotate(62deg); }
+  82% { transform: rotate(16deg); }
+  100% { transform: rotate(0deg); }
+}
+
+@keyframes pm-vj-attack-arm-l {
+  0%, 100% { transform: rotate(0deg); }
+  28% { transform: rotate(42deg); }
+  50% { transform: rotate(-48deg); }
+  78% { transform: rotate(-14deg); }
+}
+
+@keyframes pm-vj-attack-dreads {
+  0%, 100% { transform: rotate(0deg); }
+  28% { transform: rotate(-18deg); }
+  52% { transform: rotate(26deg); }
+  78% { transform: rotate(6deg); }
+}
+
+@keyframes pm-vj-hurt-recoil {
+  0% { transform: translateX(0px) rotate(0deg); opacity: 1; }
+  20% { transform: translateX(-11px) translateY(-3px) rotate(-13deg); opacity: 0.72; }
+  38% { transform: translateX(-9px) translateY(-1px) rotate(-11deg); opacity: 1; }
+  58% { transform: translateX(-7px) rotate(-8deg); opacity: 0.8; }
+  100% { transform: translateX(0px) rotate(0deg); opacity: 1; }
+}
+
+@keyframes pm-vj-celebrate-hop {
+  0%, 100% { transform: translateY(0px) scaleX(1.05) scaleY(0.95); }
+  45% { transform: translateY(-16px) scaleX(0.95) scaleY(1.06); }
+  75% { transform: translateY(-3px) scaleX(1) scaleY(1); }
+}
+
+@keyframes pm-vj-celebrate-arm-l {
+  0%, 100% { transform: rotate(28deg); }
+  45% { transform: rotate(58deg) translateY(-2px); }
+}
+
+@keyframes pm-vj-celebrate-arm-r {
+  0%, 100% { transform: rotate(-52deg); }
+  45% { transform: rotate(-72deg) translateY(-2px); }
+}
+
+/* Eye blink pivots strictly on eye fill-box; limbs keep view-box pivotX/pivotY from PaperDollRig */
+[data-rig-id='partner-violent-j'] [data-part='vj-option5-eyes'] {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+}
+
+/* 1. IDLE */
+[data-rig-id='partner-violent-j'] .rig-anim-idle {
+  transform-origin: 50% 100%;
+  animation: pm-vj-breathe-y 2.4s ease-in-out infinite;
+}
+
+[data-rig-id='partner-violent-j'] .rig-anim-idle .rig-part-backHair {
+  animation: pm-vj-dread-lag 2.4s ease-in-out -0.22s infinite;
+}
+
+[data-rig-id='partner-violent-j'] .rig-anim-idle .rig-part-rightArm {
+  animation: pm-vj-idle-hatchet-heft 2.4s ease-in-out infinite;
+}
+
+[data-rig-id='partner-violent-j'] .rig-anim-idle .rig-part-leftArm {
+  animation: pm-vj-idle-arm-l 2.4s ease-in-out -0.15s infinite;
+}
+
+[data-rig-id='partner-violent-j'] .rig-anim-idle .rig-part-frontProp {
+  animation: none;
+}
+
+[data-rig-id='partner-violent-j'] .rig-anim-idle [data-part='vj-option5-eyes'] {
+  animation: pm-vj-eye-blink 4.2s ease-in-out infinite;
+}
+
+/* 2. WALK */
+[data-rig-id='partner-violent-j'] .rig-anim-walk {
+  transform-origin: 50% 100%;
+  animation: pm-vj-walk-body 0.34s ease-in-out infinite;
+}
+
+[data-rig-id='partner-violent-j'] .rig-anim-walk .rig-part-leftLeg {
+  animation: pm-vj-walk-leg-l 0.34s linear infinite;
+}
+
+[data-rig-id='partner-violent-j'] .rig-anim-walk .rig-part-rightLeg {
+  animation: pm-vj-walk-leg-r 0.34s linear infinite;
+}
+
+[data-rig-id='partner-violent-j'] .rig-anim-walk .rig-part-leftArm {
+  animation: pm-vj-walk-arm-l 0.34s ease-in-out infinite;
+}
+
+[data-rig-id='partner-violent-j'] .rig-anim-walk .rig-part-rightArm {
+  animation: pm-vj-walk-arm-r 0.34s ease-in-out infinite;
+}
+
+[data-rig-id='partner-violent-j'] .rig-anim-walk .rig-part-frontProp {
+  animation: none;
+}
+
+[data-rig-id='partner-violent-j'] .rig-anim-walk .rig-part-backHair {
+  animation: pm-vj-walk-dreads 0.34s ease-in-out -0.08s infinite;
+}
+
+/* 3. JUMP */
+[data-rig-id='partner-violent-j'] .rig-anim-jump {
+  transform-origin: 50% 100%;
+  transform: translateY(-10px) scaleX(0.95) scaleY(1.06);
+}
+
+[data-rig-id='partner-violent-j'] .rig-anim-jump .rig-part-leftLeg {
+  transform: translateY(-4px) rotate(26deg);
+}
+
+[data-rig-id='partner-violent-j'] .rig-anim-jump .rig-part-rightLeg {
+  transform: translateY(2px) rotate(-22deg);
+}
+
+[data-rig-id='partner-violent-j'] .rig-anim-jump .rig-part-leftArm {
+  transform: rotate(-42deg);
+}
+
+[data-rig-id='partner-violent-j'] .rig-anim-jump .rig-part-rightArm {
+  transform: rotate(-48deg);
+}
+
+[data-rig-id='partner-violent-j'] .rig-anim-jump .rig-part-frontProp {
+  transform: none;
+}
+
+[data-rig-id='partner-violent-j'] .rig-anim-jump .rig-part-backHair {
+  transform: rotate(12deg);
+}
+
+/* 4. TALK */
+[data-rig-id='partner-violent-j'] .rig-anim-talk {
+  transform-origin: 50% 100%;
+  animation: pm-vj-breathe-y 1.8s ease-in-out infinite;
+}
+
+[data-rig-id='partner-violent-j'] .rig-anim-talk .rig-part-head,
+[data-rig-id='partner-violent-j'] .rig-anim-talk .rig-part-faceTalk,
+[data-rig-id='partner-violent-j'] .rig-anim-talk .rig-part-frontHair {
+  animation: pm-vj-talk-head 0.44s ease-in-out infinite;
+}
+
+[data-rig-id='partner-violent-j'] .rig-anim-talk [data-part='vj-option5-eyes'] {
+  animation: pm-vj-eye-blink 4.2s ease-in-out infinite;
+}
+
+[data-rig-id='partner-violent-j'] .rig-anim-talk .rig-part-leftArm {
+  animation: pm-vj-talk-arm-l 0.6s ease-in-out infinite;
+}
+
+[data-rig-id='partner-violent-j'] .rig-anim-talk .rig-part-rightArm {
+  animation: pm-vj-talk-arm-r 0.6s ease-in-out infinite;
+}
+
+[data-rig-id='partner-violent-j'] .rig-anim-talk .rig-part-frontProp {
+  animation: none;
+}
+
+[data-rig-id='partner-violent-j'] .rig-anim-talk .rig-part-backHair {
+  animation: pm-vj-dread-lag 0.44s ease-in-out -0.1s infinite;
+}
+
+/* 5. ATTACK (2-phase TTYD Hammer/Hatchet Windup & Strike) */
+[data-rig-id='partner-violent-j'] .rig-anim-attack {
+  transform-origin: 50% 100%;
+  animation: pm-vj-attack-body 0.68s cubic-bezier(0.22, 0.8, 0.25, 1) infinite;
+}
+
+[data-rig-id='partner-violent-j'] .rig-anim-attack .rig-part-rightArm {
+  animation: pm-vj-hatchet-swing 0.68s cubic-bezier(0.22, 0.8, 0.25, 1) infinite;
+}
+
+[data-rig-id='partner-violent-j'] .rig-anim-attack .rig-part-frontProp {
+  animation: none;
+}
+
+[data-rig-id='partner-violent-j'] .rig-anim-attack .rig-part-leftArm {
+  animation: pm-vj-attack-arm-l 0.68s cubic-bezier(0.22, 0.8, 0.25, 1) infinite;
+}
+
+[data-rig-id='partner-violent-j'] .rig-anim-attack .rig-part-backHair {
+  animation: pm-vj-attack-dreads 0.68s ease-in-out -0.06s infinite;
+}
+
+/* 6. GUARD (TTYD Low Crouch & Defensive Hatchet Block) */
+[data-rig-id='partner-violent-j'] .rig-anim-guard {
+  transform-origin: 50% 100%;
+  transform: scaleX(1.08) scaleY(0.88) translateY(5px);
+}
+
+[data-rig-id='partner-violent-j'] .rig-anim-guard .rig-part-head,
+[data-rig-id='partner-violent-j'] .rig-anim-guard .rig-part-faceNeutral,
+[data-rig-id='partner-violent-j'] .rig-anim-guard .rig-part-frontHair {
+  transform: translateY(4px) rotate(5deg);
+}
+
+[data-rig-id='partner-violent-j'] .rig-anim-guard .rig-part-leftArm {
+  transform: rotate(28deg) translateX(4px);
+}
+
+[data-rig-id='partner-violent-j'] .rig-anim-guard .rig-part-rightArm {
+  transform: rotate(-42deg) translateX(-6px);
+}
+
+[data-rig-id='partner-violent-j'] .rig-anim-guard .rig-part-frontProp {
+  transform: none;
+}
+
+[data-rig-id='partner-violent-j'] .rig-anim-guard .rig-part-backHair {
+  transform: translateY(2px) rotate(-6deg);
+}
+
+/* 7. HURT */
+[data-rig-id='partner-violent-j'] .rig-anim-hurt {
+  transform-origin: 50% 100%;
+  animation: pm-vj-hurt-recoil 0.48s ease-out infinite;
+}
+
+[data-rig-id='partner-violent-j'] .rig-anim-hurt .rig-part-leftArm {
+  transform: rotate(42deg) translateY(-2px);
+}
+
+[data-rig-id='partner-violent-j'] .rig-anim-hurt .rig-part-rightArm {
+  transform: rotate(-42deg) translateY(-2px);
+}
+
+[data-rig-id='partner-violent-j'] .rig-anim-hurt .rig-part-frontProp {
+  transform: none;
+}
+
+[data-rig-id='partner-violent-j'] .rig-anim-hurt .rig-part-backHair {
+  transform: rotate(-15deg);
+}
+
+/* 8. CELEBRATE */
+[data-rig-id='partner-violent-j'] .rig-anim-celebrate {
+  transform-origin: 50% 100%;
+  animation: pm-vj-celebrate-hop 0.56s ease-in-out infinite;
+}
+
+[data-rig-id='partner-violent-j'] .rig-anim-celebrate .rig-part-leftArm {
+  animation: pm-vj-celebrate-arm-l 0.56s ease-in-out infinite;
+}
+
+[data-rig-id='partner-violent-j'] .rig-anim-celebrate .rig-part-rightArm {
+  animation: pm-vj-celebrate-arm-r 0.56s ease-in-out infinite;
+}
+
+[data-rig-id='partner-violent-j'] .rig-anim-celebrate .rig-part-frontProp {
+  animation: none;
+}
+
+[data-rig-id='partner-violent-j'] .rig-anim-celebrate .rig-part-backHair {
+  animation: pm-vj-dread-lag 0.56s ease-in-out -0.14s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-rig-id='partner-violent-j'],
+  [data-rig-id='partner-violent-j'] *,
+  [data-rig-id='partner-violent-j'] .rig-anim-idle,
+  [data-rig-id='partner-violent-j'] .rig-anim-walk,
+  [data-rig-id='partner-violent-j'] .rig-anim-jump,
+  [data-rig-id='partner-violent-j'] .rig-anim-talk,
+  [data-rig-id='partner-violent-j'] .rig-anim-attack,
+  [data-rig-id='partner-violent-j'] .rig-anim-guard,
+  [data-rig-id='partner-violent-j'] .rig-anim-hurt,
+  [data-rig-id='partner-violent-j'] .rig-anim-celebrate {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* === PARTNER: SHAGGY 2 DOPE — FULL 8-STATE TTYD PUPPET MOVEMENT === */
+[data-rig-id='partner-shaggy-2-dope'] [data-part='shaggy-wicked-eyes'] {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+}
+
+[data-rig-id='partner-shaggy-2-dope'] .rig-anim-idle {
+  transform-origin: 50% 100%;
+  animation: pm-vj-breathe-y 2.4s ease-in-out infinite;
+}
+[data-rig-id='partner-shaggy-2-dope'] .rig-anim-idle .rig-part-backHair { animation: pm-vj-dread-lag 2.4s ease-in-out -0.22s infinite; }
+[data-rig-id='partner-shaggy-2-dope'] .rig-anim-idle .rig-part-rightArm { animation: pm-vj-idle-hatchet-heft 2.4s ease-in-out infinite; }
+[data-rig-id='partner-shaggy-2-dope'] .rig-anim-idle .rig-part-leftArm { animation: pm-vj-idle-arm-l 2.4s ease-in-out -0.15s infinite; }
+[data-rig-id='partner-shaggy-2-dope'] .rig-anim-idle .rig-part-frontProp { animation: none; }
+[data-rig-id='partner-shaggy-2-dope'] .rig-anim-idle [data-part='shaggy-wicked-eyes'] { animation: pm-vj-eye-blink 4.2s ease-in-out infinite; }
+
+[data-rig-id='partner-shaggy-2-dope'] .rig-anim-walk { transform-origin: 50% 100%; animation: pm-vj-walk-body 0.34s ease-in-out infinite; }
+[data-rig-id='partner-shaggy-2-dope'] .rig-anim-walk .rig-part-leftLeg { animation: pm-vj-walk-leg-l 0.34s linear infinite; }
+[data-rig-id='partner-shaggy-2-dope'] .rig-anim-walk .rig-part-rightLeg { animation: pm-vj-walk-leg-r 0.34s linear infinite; }
+[data-rig-id='partner-shaggy-2-dope'] .rig-anim-walk .rig-part-leftArm { animation: pm-vj-walk-arm-l 0.34s ease-in-out infinite; }
+[data-rig-id='partner-shaggy-2-dope'] .rig-anim-walk .rig-part-rightArm { animation: pm-vj-walk-arm-r 0.34s ease-in-out infinite; }
+[data-rig-id='partner-shaggy-2-dope'] .rig-anim-walk .rig-part-frontProp { animation: none; }
+[data-rig-id='partner-shaggy-2-dope'] .rig-anim-walk .rig-part-backHair { animation: pm-vj-walk-dreads 0.34s ease-in-out -0.08s infinite; }
+
+[data-rig-id='partner-shaggy-2-dope'] .rig-anim-jump { transform-origin: 50% 100%; transform: translateY(-10px) scaleX(0.95) scaleY(1.06); }
+[data-rig-id='partner-shaggy-2-dope'] .rig-anim-jump .rig-part-leftLeg { transform: translateY(-4px) rotate(26deg); }
+[data-rig-id='partner-shaggy-2-dope'] .rig-anim-jump .rig-part-rightLeg { transform: translateY(2px) rotate(-22deg); }
+[data-rig-id='partner-shaggy-2-dope'] .rig-anim-jump .rig-part-leftArm { transform: rotate(-42deg); }
+[data-rig-id='partner-shaggy-2-dope'] .rig-anim-jump .rig-part-rightArm { transform: rotate(-48deg); }
+[data-rig-id='partner-shaggy-2-dope'] .rig-anim-jump .rig-part-frontProp { transform: none; }
+[data-rig-id='partner-shaggy-2-dope'] .rig-anim-jump .rig-part-backHair { transform: rotate(12deg); }
+
+[data-rig-id='partner-shaggy-2-dope'] .rig-anim-talk { transform-origin: 50% 100%; animation: pm-vj-breathe-y 1.8s ease-in-out infinite; }
+[data-rig-id='partner-shaggy-2-dope'] .rig-anim-talk .rig-part-head,
+[data-rig-id='partner-shaggy-2-dope'] .rig-anim-talk .rig-part-faceTalk,
+[data-rig-id='partner-shaggy-2-dope'] .rig-anim-talk .rig-part-frontHair { animation: pm-vj-talk-head 0.44s ease-in-out infinite; }
+[data-rig-id='partner-shaggy-2-dope'] .rig-anim-talk [data-part='shaggy-wicked-eyes'] { animation: pm-vj-eye-blink 4.2s ease-in-out infinite; }
+[data-rig-id='partner-shaggy-2-dope'] .rig-anim-talk .rig-part-leftArm { animation: pm-vj-talk-arm-l 0.6s ease-in-out infinite; }
+[data-rig-id='partner-shaggy-2-dope'] .rig-anim-talk .rig-part-rightArm { animation: pm-vj-talk-arm-r 0.6s ease-in-out infinite; }
+[data-rig-id='partner-shaggy-2-dope'] .rig-anim-talk .rig-part-frontProp { animation: none; }
+[data-rig-id='partner-shaggy-2-dope'] .rig-anim-talk .rig-part-backHair { animation: pm-vj-dread-lag 0.44s ease-in-out -0.1s infinite; }
+
+/* Hide soda spray outside attack throw */
+[data-rig-id='partner-shaggy-2-dope'] [data-part='faygo-soda-spray'] {
+  transform-box: fill-box;
+  transform-origin: 20% 100%;
+  opacity: 0;
+  transform: scale(0.15);
+}
+
+@keyframes pm-shaggy-throw-body {
+  0% { transform: translateX(0px) translateY(0px) rotate(0deg) scaleX(1) scaleY(1); }
+  20% { transform: translateX(6px) translateY(3px) rotate(9deg) scaleX(1.06) scaleY(0.94); }
+  30% { transform: translateX(11px) translateY(-5px) rotate(-14deg) scaleX(0.95) scaleY(1.07); }
+  62% { transform: translateX(8px) translateY(-4px) rotate(-11deg) scaleX(0.97) scaleY(1.04); }
+  82% { transform: translateX(3px) translateY(1px) rotate(-3deg) scaleX(1.02) scaleY(0.98); }
+  100% { transform: translateX(0px) translateY(0px) rotate(0deg) scaleX(1) scaleY(1); }
+}
+
+@keyframes pm-shaggy-punt-leg-r {
+  0% { transform: rotate(0deg) translate(0px, 0px); }
+  20% { transform: rotate(48deg) translate(-4px, -2px); }
+  30% { transform: rotate(-78deg) translate(6px, -7px); }
+  62% { transform: rotate(-64deg) translate(4px, -5px); }
+  82% { transform: rotate(-14deg) translate(0px, -1px); }
+  100% { transform: rotate(0deg) translate(0px, 0px); }
+}
+
+@keyframes pm-shaggy-punt-leg-l {
+  0%, 100% { transform: rotate(0deg) translateY(0px); }
+  20% { transform: rotate(-6deg) translateY(2px); }
+  32% { transform: rotate(10deg) translateY(2px); }
+  64% { transform: rotate(6deg) translateY(1px); }
+}
+
+@keyframes pm-shaggy-throw-arm-r {
+  0% { transform: rotate(0deg); }
+  20% { transform: rotate(34deg) translate(4px, 6px); }
+  30% { transform: rotate(-56deg) translate(-2px, -4px); }
+  62% { transform: rotate(-40deg); }
+  100% { transform: rotate(0deg); }
+}
+
+@keyframes pm-shaggy-punt-arm-l {
+  0%, 100% { transform: rotate(0deg); }
+  20% { transform: rotate(-28deg); }
+  32% { transform: rotate(58deg) translate(-3px, -4px); }
+  64% { transform: rotate(36deg); }
+}
+
+@keyframes pm-shaggy-faygo-throw {
+  0% {
+    transform: translate(0px, 0px) rotate(0deg) scale(1);
+    opacity: 1;
+  }
+  20% {
+    transform: translate(10px, 28px) rotate(22deg) scale(1);
+    opacity: 1;
+  }
+  28% {
+    transform: translate(16px, 34px) rotate(36deg) scale(1.04);
+    opacity: 1;
+  }
+  48% {
+    transform: translate(64px, -28px) rotate(240deg) scale(1.06);
+    opacity: 1;
+  }
+  68% {
+    transform: translate(116px, -42px) rotate(480deg) scale(0.98);
+    opacity: 0.9;
+  }
+  78% {
+    transform: translate(136px, -24px) rotate(580deg) scale(0.45);
+    opacity: 0;
+  }
+  88% {
+    transform: translate(0px, 0px) rotate(0deg) scale(0.2);
+    opacity: 0;
+  }
+  100% {
+    transform: translate(0px, 0px) rotate(0deg) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes pm-shaggy-soda-spray {
+  0%, 20% {
+    opacity: 0.32;
+    transform: scale(0.45);
+  }
+  28% {
+    opacity: 1;
+    transform: scale(1.26);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.56) translate(6px, -8px);
+  }
+  70% {
+    opacity: 0.92;
+    transform: scale(1.68) translate(12px, -12px);
+  }
+  80%, 100% {
+    opacity: 0;
+    transform: scale(0.25);
+  }
+}
+
+[data-rig-id='partner-shaggy-2-dope'] .rig-anim-attack { transform-origin: 50% 100%; animation: pm-shaggy-throw-body 0.58s cubic-bezier(0.22, 0.85, 0.25, 1) infinite; }
+[data-rig-id='partner-shaggy-2-dope'] .rig-anim-attack .rig-part-rightLeg { animation: pm-shaggy-punt-leg-r 0.58s cubic-bezier(0.22, 0.85, 0.25, 1) infinite; }
+[data-rig-id='partner-shaggy-2-dope'] .rig-anim-attack .rig-part-leftLeg { animation: pm-shaggy-punt-leg-l 0.58s ease-in-out infinite; }
+[data-rig-id='partner-shaggy-2-dope'] .rig-anim-attack .rig-part-rightArm { animation: pm-shaggy-throw-arm-r 0.58s cubic-bezier(0.22, 0.85, 0.25, 1) infinite; }
+[data-rig-id='partner-shaggy-2-dope'] .rig-anim-attack .rig-part-frontProp { animation: pm-shaggy-faygo-throw 0.58s linear infinite; }
+[data-rig-id='partner-shaggy-2-dope'] .rig-anim-attack [data-part='faygo-soda-spray'] { animation: pm-shaggy-soda-spray 0.58s ease-out infinite; }
+[data-rig-id='partner-shaggy-2-dope'] .rig-anim-attack .rig-part-leftArm { animation: pm-shaggy-punt-arm-l 0.58s cubic-bezier(0.22, 0.85, 0.25, 1) infinite; }
+[data-rig-id='partner-shaggy-2-dope'] .rig-anim-attack .rig-part-backHair { animation: pm-vj-attack-dreads 0.58s ease-in-out -0.06s infinite; }
+
+[data-rig-id='partner-shaggy-2-dope'] .rig-anim-guard { transform-origin: 50% 100%; transform: scaleX(1.08) scaleY(0.88) translateY(5px); }
+[data-rig-id='partner-shaggy-2-dope'] .rig-anim-guard .rig-part-head,
+[data-rig-id='partner-shaggy-2-dope'] .rig-anim-guard .rig-part-faceNeutral,
+[data-rig-id='partner-shaggy-2-dope'] .rig-anim-guard .rig-part-frontHair { transform: translateY(4px) rotate(5deg); }
+[data-rig-id='partner-shaggy-2-dope'] .rig-anim-guard .rig-part-leftArm { transform: rotate(28deg) translateX(4px); }
+[data-rig-id='partner-shaggy-2-dope'] .rig-anim-guard .rig-part-rightArm { transform: rotate(-42deg) translateX(-6px); }
+[data-rig-id='partner-shaggy-2-dope'] .rig-anim-guard .rig-part-frontProp { transform: none; }
+[data-rig-id='partner-shaggy-2-dope'] .rig-anim-guard .rig-part-backHair { transform: translateY(2px) rotate(-6deg); }
+
+[data-rig-id='partner-shaggy-2-dope'] .rig-anim-hurt { transform-origin: 50% 100%; animation: pm-vj-hurt-recoil 0.48s ease-out infinite; }
+[data-rig-id='partner-shaggy-2-dope'] .rig-anim-hurt .rig-part-leftArm { transform: rotate(42deg) translateY(-2px); }
+[data-rig-id='partner-shaggy-2-dope'] .rig-anim-hurt .rig-part-rightArm { transform: rotate(-42deg) translateY(-2px); }
+[data-rig-id='partner-shaggy-2-dope'] .rig-anim-hurt .rig-part-frontProp { transform: none; }
+[data-rig-id='partner-shaggy-2-dope'] .rig-anim-hurt .rig-part-backHair { transform: rotate(-15deg); }
+
+[data-rig-id='partner-shaggy-2-dope'] .rig-anim-celebrate { transform-origin: 50% 100%; animation: pm-vj-celebrate-hop 0.56s ease-in-out infinite; }
+[data-rig-id='partner-shaggy-2-dope'] .rig-anim-celebrate .rig-part-leftArm { animation: pm-vj-celebrate-arm-l 0.56s ease-in-out infinite; }
+[data-rig-id='partner-shaggy-2-dope'] .rig-anim-celebrate .rig-part-rightArm { animation: pm-vj-celebrate-arm-r 0.56s ease-in-out infinite; }
+[data-rig-id='partner-shaggy-2-dope'] .rig-anim-celebrate .rig-part-frontProp { animation: none; }
+[data-rig-id='partner-shaggy-2-dope'] .rig-anim-celebrate .rig-part-backHair { animation: pm-vj-dread-lag 0.56s ease-in-out -0.14s infinite; }
+
+
+/* === JOKER'S CARD #1: CARNIVAL OF CARNAGE — FLOATING CARDSTOCK STAR SPIRIT === */
+[data-rig-id='spirit-carnival-of-carnage'] .rig-anim-float,
+[data-rig-id='spirit-carnival-of-carnage'] .rig-anim-idle,
+[data-rig-id='spirit-carnival-of-carnage'] .rig-anim-talk {
+  transform-origin: 50% 50%;
+}
+
+@keyframes pm-hatchet-cleave-pop {
+  0% { transform: scale(0.42) rotate(-32deg); opacity: 0; }
+  28% { transform: scale(1.16) rotate(4deg); opacity: 1; }
+  65% { transform: scale(1.24) rotate(12deg); opacity: 0.9; }
+  100% { transform: scale(1.36) rotate(18deg); opacity: 0; }
+}
+
+@keyframes pm-boot-punt-burst-pop {
+  0% { transform: scale(0.35) rotate(-14deg); opacity: 0; }
+  25% { transform: scale(1.18) rotate(6deg); opacity: 1; }
+  70% { transform: scale(1.32) rotate(14deg); opacity: 0.75; }
+  100% { transform: scale(1.48) rotate(22deg); opacity: 0; }
+}
+
+@keyframes pm-soda-splash-pop {
+  0% { transform: scale(0.3); opacity: 0; }
+  24% { transform: scale(1.14); opacity: 1; }
+  75% { transform: scale(1.36) translateY(-6px); opacity: 0.82; }
+  100% { transform: scale(1.55) translateY(8px); opacity: 0; }
+}
+
+@keyframes pm-splinter-pop {
+  0% { transform: scale(0.4) translateY(4px); opacity: 0; }
+  22% { transform: scale(1.12) translateY(-8px); opacity: 1; }
+  75% { transform: scale(1.28) translateY(4px); opacity: 0.85; }
+  100% { transform: scale(1.42) translateY(18px); opacity: 0; }
+}
+
+.pm-hatchet-cleave-vfx {
+  animation: pm-hatchet-cleave-pop 0.34s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.pm-boot-punt-burst {
+  animation: pm-boot-punt-burst-pop 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.pm-soda-splash-burst {
+  animation: pm-soda-splash-pop 0.48s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.pm-splinter-burst {
+  animation: pm-splinter-pop 0.46s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-rig-id='partner-violent-j'],
+  [data-rig-id='partner-violent-j'] *,
+  [data-rig-id='partner-shaggy-2-dope'],
+  [data-rig-id='partner-shaggy-2-dope'] *,
+  [data-rig-id='spirit-carnival-of-carnage'],
+  [data-rig-id='spirit-carnival-of-carnage'] * {
+    animation: none !important;
+    transition: none !important;
   }
 }
