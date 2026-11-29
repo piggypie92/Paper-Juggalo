@@ -161,12 +161,19 @@
     "accentColor": "#f97316",
     "secondaryColor": "#ef4444",
     "pedestalX": 1600,
-    "loreSummary": "The Fifth Joker's Card — twin candle-headed jugglers Jake (just) and Jack (sinister) balancing nine burning balls of moral weight.",
+    "loreSummary": "The Fifth Joker's Card — twin flame-born skull-candle jugglers Jake (just) and Jack (sinister) passing burning fireballs of moral weight between each other.",
     "visualMotifs": [
-      "Dual floating candle-headed brothers hovering side-by-side",
-      "Jake: warm orange-gold wax flame and bright grin",
-      "Jack: deep crimson flame, furrowed brow, and 3 juggled fireballs each"
+      "Dual flame spirits rising from melting skull-candles side-by-side",
+      "Jake: crimson flame crown, bright golden face & wide laughing fanged grin",
+      "Jack: blazing yellow flame crown, scarlet face & snarling grimace — actively passing 5 fireballs back and forth"
     ],
+    "artworkAssets": {
+      "fullArtworkUrl": "/assets/aistudio/600DPI_9068dcdb.png",
+      "layers": [
+        { "label": "Jake (600DPI)", "url": "/assets/aistudio/600DPI_9068dcdb.png" },
+        { "label": "Jack (600DPI)", "url": "/assets/aistudio/600DPI_256f9dc4.png" }
+      ]
+    },
     "starPower": {
       "name": "Twin Fireball Juggle",
       "cpCost": 200,

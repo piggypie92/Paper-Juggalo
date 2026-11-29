@@ -1,5 +1,5 @@
 import React, { useId, useMemo } from 'react';
-import type { PaperRigSpec, RigAnimationState } from '../types/game';
+import type { PaperRigSpec, RigAnimationState, RigPartId } from '../types/game';
 
 interface PaperDollRigProps {
   rig: PaperRigSpec;
@@ -12,6 +12,7 @@ interface PaperDollRigProps {
   stickerBorderOverride?: number;
   flipDurationMs?: number;
   animationDelayMs?: number;
+  hidePartIds?: RigPartId[];
   className?: string;
 }
 
@@ -26,6 +27,7 @@ export const PaperDollRig: React.FC<PaperDollRigProps> = ({
   stickerBorderOverride,
   flipDurationMs = 180,
   animationDelayMs = 0,
+  hidePartIds,
   className = '',
 }) => {
   const rawId = useId();
@@ -35,14 +37,16 @@ export const PaperDollRig: React.FC<PaperDollRigProps> = ({
   const stickerBorder = stickerBorderOverride ?? rig.stickerBorderWidth;
 
   const sortedParts = useMemo(() => {
+    const hiddenSet = hidePartIds && hidePartIds.length > 0 ? new Set(hidePartIds) : null;
     return [...rig.parts]
       .filter((part) => {
+        if (hiddenSet && hiddenSet.has(part.id)) return false;
         if (part.id === 'faceTalk') return talking;
         if (part.id === 'faceNeutral') return !talking;
         return true;
       })
       .sort((a, b) => a.zIndex - b.zIndex);
-  }, [rig.parts, talking]);
+  }, [rig.parts, talking, hidePartIds]);
 
   const flipScaleX = facing === 'left' ? -1 : 1;
 
@@ -56,12 +60,16 @@ export const PaperDollRig: React.FC<PaperDollRigProps> = ({
         transition: `transform ${flipDurationMs}ms cubic-bezier(0.22, 1, 0.36, 1)`,
       }}
       data-rig-id={rig.id}
+      data-category={rig.category}
       data-animation={animation}
       data-facing={facing}
     >
       <div
         className={`w-full h-full rig-anim-${animation}`}
-        style={animationDelayMs ? { animationDelay: `${animationDelayMs}ms` } : undefined}
+        style={{
+          transformOrigin: rig.category === 'spirit' ? '50% 50%' : '50% 100%',
+          ...(animationDelayMs ? { animationDelay: `${animationDelayMs}ms` } : {}),
+        }}
       >
         <svg
           viewBox={rig.viewBox}
@@ -72,7 +80,7 @@ export const PaperDollRig: React.FC<PaperDollRigProps> = ({
           aria-label={rig.label}
         >
           <defs>
-            <filter id={filterId} x="-22%" y="-22%" width="144%" height="144%">
+            <filter id={filterId} x="-28%" y="-28%" width="156%" height="156%">
               <feMorphology
                 in="SourceAlpha"
                 result="DILATED"

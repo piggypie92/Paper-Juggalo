@@ -5,6 +5,7 @@ import {
   Crosshair,
   Eye,
   EyeOff,
+  Flame,
   FlipHorizontal2,
   Image as ImageIcon,
   Layers,
@@ -25,6 +26,7 @@ import type {
   RigVisualOverrides,
 } from '../types/game';
 import { CarnivalStylePicker } from './CarnivalStylePicker';
+import { JeckelBrothersTandem } from './JeckelBrothersTandem';
 import { PaperDollRig } from './PaperDollRig';
 
 interface SpriteViewerModalProps {
@@ -46,8 +48,8 @@ const RIG_SOURCE_FILES: Record<string, string> = {
   'spirit-ringmaster': 'src/assets/rigs/ringmasterVector.ts + spiritRigs.ts',
   'spirit-riddle-box': 'src/assets/rigs/riddleBoxVector.ts + spiritRigs.ts',
   'spirit-great-milenko': 'src/assets/rigs/greatMilenkoVector.ts + spiritRigs.ts',
-  'spirit-jeckel-jake': 'src/assets/rigs/spiritRigs.ts',
-  'spirit-jeckel-jack': 'src/assets/rigs/spiritRigs.ts',
+  'spirit-jeckel-jake': 'src/assets/rigs/jeckelBrothersVector.ts + spiritRigs.ts',
+  'spirit-jeckel-jack': 'src/assets/rigs/jeckelBrothersVector.ts + spiritRigs.ts',
   'spirit-wraith-shangri-la': 'src/assets/rigs/spiritRigs.ts',
   'spirit-wraith-hells-pit': 'src/assets/rigs/spiritRigs.ts',
   'protagonist-juggalo': 'src/assets/rigs/partyRigs.ts',
@@ -100,7 +102,7 @@ export const SpriteViewerModal: React.FC<SpriteViewerModalProps> = ({
   const [showPivots, setShowPivots] = useState(false);
   const [backdrop, setBackdrop] = useState<BackdropMode>('dark');
   const [zoom, setZoom] = useState<number>(1.4);
-  const [stageMode, setStageMode] = useState<'rig' | 'artwork'>('rig');
+  const [stageMode, setStageMode] = useState<'rig' | 'tandem' | 'artwork'>('rig');
   const [artLayerIdx, setArtLayerIdx] = useState(0);
   const [copiedState, setCopiedState] = useState<'prompt' | 'json' | null>(null);
 
@@ -244,6 +246,8 @@ export const SpriteViewerModal: React.FC<SpriteViewerModalProps> = ({
 
   const previewWidth = Math.round(156 * zoom);
   const previewHeight = Math.round(182 * zoom);
+  const isJeckelBrother =
+    activeRig.id === 'spirit-jeckel-jake' || activeRig.id === 'spirit-jeckel-jack';
   const artworkLayers = matchedCard?.artworkAssets?.layers ?? [];
   const activeArtworkUrl =
     artworkLayers[artLayerIdx]?.url ?? matchedCard?.artworkAssets?.fullArtworkUrl ?? null;
@@ -479,8 +483,8 @@ export const SpriteViewerModal: React.FC<SpriteViewerModalProps> = ({
           {/* Stage Toolbar */}
           <div className="px-4 py-2.5 bg-[#150e24] border-b border-stone-800 flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-1.5 flex-wrap">
-              {matchedCard?.artworkAssets && (
-                <div className="inline-grid grid-cols-2 p-0.5 rounded-md bg-[#0e0918] border border-stone-800 mr-1">
+              {(matchedCard?.artworkAssets || isJeckelBrother) && (
+                <div className="inline-flex p-0.5 rounded-md bg-[#0e0918] border border-stone-800 mr-1">
                   <button
                     type="button"
                     onClick={() => setStageMode('rig')}
@@ -493,18 +497,34 @@ export const SpriteViewerModal: React.FC<SpriteViewerModalProps> = ({
                     <Layers className="w-3 h-3" />
                     <span>Live Rig</span>
                   </button>
-                  <button
-                    type="button"
-                    onClick={() => setStageMode('artwork')}
-                    className={`px-2 py-1 rounded text-[11px] font-bold flex items-center gap-1 cursor-pointer ${
-                      stageMode === 'artwork'
-                        ? 'bg-amber-400 text-stone-950'
-                        : 'text-stone-300 hover:text-stone-100'
-                    }`}
-                  >
-                    <ImageIcon className="w-3 h-3" />
-                    <span>600DPI Art</span>
-                  </button>
+                  {isJeckelBrother && (
+                    <button
+                      type="button"
+                      onClick={() => setStageMode('tandem')}
+                      className={`px-2 py-1 rounded text-[11px] font-bold flex items-center gap-1 cursor-pointer ${
+                        stageMode === 'tandem'
+                          ? 'bg-orange-400 text-stone-950'
+                          : 'text-stone-300 hover:text-stone-100'
+                      }`}
+                    >
+                      <Flame className="w-3 h-3" />
+                      <span>Tandem Juggle</span>
+                    </button>
+                  )}
+                  {matchedCard?.artworkAssets && (
+                    <button
+                      type="button"
+                      onClick={() => setStageMode('artwork')}
+                      className={`px-2 py-1 rounded text-[11px] font-bold flex items-center gap-1 cursor-pointer ${
+                        stageMode === 'artwork'
+                          ? 'bg-amber-400 text-stone-950'
+                          : 'text-stone-300 hover:text-stone-100'
+                      }`}
+                    >
+                      <ImageIcon className="w-3 h-3" />
+                      <span>600DPI Art</span>
+                    </button>
+                  )}
                 </div>
               )}
 
@@ -563,7 +583,7 @@ export const SpriteViewerModal: React.FC<SpriteViewerModalProps> = ({
                   </button>
                 ))}
               </div>
-              {stageMode === 'rig' && (
+              {(stageMode === 'rig' || stageMode === 'tandem') && (
                 <div className="inline-flex rounded-md bg-[#0e0918] border border-stone-800 p-0.5 text-[11px] font-mono-num">
                   {[1, 1.4, 1.8].map((z) => (
                     <button
@@ -617,6 +637,24 @@ export const SpriteViewerModal: React.FC<SpriteViewerModalProps> = ({
                     ))}
                   </div>
                 )}
+              </div>
+            ) : stageMode === 'tandem' &&
+              rigs['spirit-jeckel-jake'] &&
+              rigs['spirit-jeckel-jack'] ? (
+              <div className="relative flex flex-col items-center justify-center gap-3">
+                <JeckelBrothersTandem
+                  jakeRig={rigs['spirit-jeckel-jake']}
+                  jackRig={rigs['spirit-jeckel-jack']}
+                  animation={animation}
+                  width={Math.round(236 * zoom)}
+                  height={Math.round(154 * zoom)}
+                  strokeWidthOverride={activeRig.strokeWidth}
+                  stickerBorderOverride={activeRig.stickerBorderWidth}
+                  flipDurationMs={visualOverrides.flipDurationMs}
+                />
+                <span className="text-xs font-bold text-amber-300/90 tracking-wide">
+                  Jake &amp; Jack — Live Cross-Brother Fireball Passing Juggle
+                </span>
               </div>
             ) : (
               <div className="relative flex items-center justify-center">
@@ -685,7 +723,7 @@ export const SpriteViewerModal: React.FC<SpriteViewerModalProps> = ({
           </div>
 
           {/* Animation Selector Strip */}
-          {stageMode === 'rig' && (
+          {(stageMode === 'rig' || stageMode === 'tandem') && (
             <div className="px-4 py-2.5 bg-[#150e24] border-t border-stone-800 flex flex-wrap items-center justify-center gap-1.5">
               <span className="text-[11px] font-bold text-stone-400 mr-1">Animation:</span>
               {ANIMATION_STATES.map((anim) => (

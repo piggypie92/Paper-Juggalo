@@ -58,7 +58,7 @@ test('buildProtagonistRig updates facepaint and hoodie colors dynamically', () =
   assert.notEqual(torsoA, torsoB);
 });
 
-test('spirit-carnival-of-carnage uses authentic split magenta/cyan raw vector layers', () => {
+test('spirit-carnival-of-carnage uses TTYD airbrush faithful split magenta/cyan raw vector layers', () => {
   const registry = getRigRegistry(cfg.protagonist, cfg.rigVisualOverrides);
   const coc = registry['spirit-carnival-of-carnage'];
   assert.ok(coc);
@@ -69,13 +69,15 @@ test('spirit-carnival-of-carnage uses authentic split magenta/cyan raw vector la
   const faceNeutral = coc.parts.find((p) => p.id === 'faceNeutral')?.svgPaths ?? '';
   const faceTalk = coc.parts.find((p) => p.id === 'faceTalk')?.svgPaths ?? '';
 
-  assert.ok(torso.includes('#00a0c6') && torso.includes('#f0027f'));
-  assert.ok(head.includes('#f0027f') && head.includes('#00a0c6'));
-  assert.ok(faceNeutral.includes('#000000') && faceNeutral.includes('#00a0c6'));
+  assert.ok(torso.includes('id="rig-coc-mag"') && torso.includes('#f0027f'));
+  assert.ok(torso.includes('id="rig-coc-cyn"') && torso.includes('#00a0c6'));
+  assert.ok(head.includes('url(#rig-coc-mag)') && head.includes('url(#rig-coc-cyn)'));
+  assert.ok(head.includes('paint-order="stroke fill"') && head.includes('data-twinkle="true"'));
+  assert.ok(faceNeutral.includes('#140a1d') && faceNeutral.includes('url(#rig-coc-cyn)'));
   assert.notEqual(faceNeutral, faceTalk);
 });
 
-test('spirit-ringmaster uses authentic antique-gold and black silhouette vector layers', () => {
+test('spirit-ringmaster uses TTYD airbrush faithful antique-gold and ink silhouette vector layers', () => {
   const registry = getRigRegistry(cfg.protagonist, cfg.rigVisualOverrides);
   const rm = registry['spirit-ringmaster'];
   assert.ok(rm);
@@ -88,15 +90,15 @@ test('spirit-ringmaster uses authentic antique-gold and black silhouette vector 
   const faceNeutral = rm.parts.find((p) => p.id === 'faceNeutral')?.svgPaths ?? '';
   const faceTalk = rm.parts.find((p) => p.id === 'faceTalk')?.svgPaths ?? '';
 
-  assert.ok(torso.includes('#000000'));
-  assert.ok(leftArm.includes('#a4874d') && leftArm.includes('#000000'));
-  assert.ok(rightArm.includes('#a4874d') && rightArm.includes('#000000'));
-  assert.ok(head.includes('#a4874d') && head.includes('#000000'));
-  assert.ok(faceNeutral.includes('#a4874d') && faceNeutral.includes('#000000'));
+  assert.ok(torso.includes('id="rig-rm-gold"') && torso.includes('#a4874d') && torso.includes('id="rig-rm-ink"'));
+  assert.ok(leftArm.includes('url(#rig-rm-gold-arm)') && leftArm.includes('url(#rig-rm-ink)'));
+  assert.ok(rightArm.includes('url(#rig-rm-gold-arm)') && rightArm.includes('url(#rig-rm-ink)'));
+  assert.ok(head.includes('url(#rig-rm-gold)') && head.includes('paint-order="stroke fill"') && head.includes('data-twinkle="true"'));
+  assert.ok(faceNeutral.includes('url(#rig-rm-gold)') && faceNeutral.includes('url(#rig-rm-ink)'));
   assert.notEqual(faceNeutral, faceTalk);
 });
 
-test('spirit-riddle-box uses authentic neon-green and magenta-purple raw vector layers', () => {
+test('spirit-riddle-box uses TTYD airbrush faithful neon-green and magenta-purple raw vector layers', () => {
   const registry = getRigRegistry(cfg.protagonist, cfg.rigVisualOverrides);
   const rb = registry['spirit-riddle-box'];
   assert.ok(rb);
@@ -107,28 +109,59 @@ test('spirit-riddle-box uses authentic neon-green and magenta-purple raw vector 
   const faceNeutral = rb.parts.find((p) => p.id === 'faceNeutral')?.svgPaths ?? '';
   const faceTalk = rb.parts.find((p) => p.id === 'faceTalk')?.svgPaths ?? '';
 
-  assert.ok(torso.includes('#a31f95') && torso.includes('#8cd024') && torso.includes('#000000'));
-  assert.ok(head.includes('#8cd024') && head.includes('#a31f95') && head.includes('#000000'));
-  assert.ok(faceNeutral.includes('#a31f95') && faceNeutral.includes('#8cd024'));
+  assert.ok(torso.includes('id="rig-rb-green"') && torso.includes('#8cd024'));
+  assert.ok(torso.includes('id="rig-rb-purple"') && torso.includes('#a31f95'));
+  assert.ok(torso.includes('id="rig-rb-torso-clip"') && torso.includes('url(#rig-rb-torso-clip)'));
+  assert.ok(head.includes('url(#rig-rb-green)') && head.includes('url(#rig-rb-purple)') && head.includes('paint-order="stroke fill"'));
+  assert.ok(faceNeutral.includes('url(#rig-rb-purple)') && faceNeutral.includes('url(#rig-rb-green)'));
   assert.notEqual(faceNeutral, faceTalk);
 });
 
-test('spirit-great-milenko uses holographic color-shifting classes and detached floating hands', () => {
+test('spirit-great-milenko uses TTYD airbrush faithful finish with holographic color-shifting classes and detached floating hands', () => {
   const registry = getRigRegistry(cfg.protagonist, cfg.rigVisualOverrides);
   const milenko = registry['spirit-great-milenko'];
   assert.ok(milenko);
 
+  const torso = milenko.parts.find((p) => p.id === 'torso')?.svgPaths ?? '';
   const leftArm = milenko.parts.find((p) => p.id === 'leftArm')?.svgPaths ?? '';
   const rightArm = milenko.parts.find((p) => p.id === 'rightArm')?.svgPaths ?? '';
   const head = milenko.parts.find((p) => p.id === 'head')?.svgPaths ?? '';
   const faceNeutral = milenko.parts.find((p) => p.id === 'faceNeutral')?.svgPaths ?? '';
   const faceTalk = milenko.parts.find((p) => p.id === 'faceTalk')?.svgPaths ?? '';
 
-  assert.ok(leftArm.includes('milenko-holo-accent') && leftArm.includes('milenko-holo-silver'));
-  assert.ok(rightArm.includes('milenko-holo-accent') && rightArm.includes('milenko-holo-silver'));
-  assert.ok(head.includes('milenko-holo-accent') && head.includes('milenko-holo-silver'));
+  assert.ok(torso.includes('id="rig-milenko-ink"') && torso.includes('data-milenko-anchor="true"'));
+  assert.ok(leftArm.includes('milenko-holo-accent') && leftArm.includes('milenko-holo-silver') && leftArm.includes('paint-order="stroke fill"'));
+  assert.ok(rightArm.includes('milenko-holo-accent') && rightArm.includes('milenko-holo-silver') && rightArm.includes('data-twinkle="true"'));
+  assert.ok(head.includes('milenko-holo-accent') && head.includes('milenko-holo-silver') && head.includes('paint-order="stroke fill"'));
   assert.ok(faceNeutral.includes('milenko-holo-accent'));
   assert.notEqual(faceNeutral, faceTalk);
+});
+
+test('spirit-jeckel-jake and spirit-jeckel-jack use TTYD airbrush faithful raw vector layers with animated solo fireballs', () => {
+  const registry = getRigRegistry(cfg.protagonist, cfg.rigVisualOverrides);
+  const jake = registry['spirit-jeckel-jake'];
+  const jack = registry['spirit-jeckel-jack'];
+  assert.ok(jake && jack);
+
+  for (const [rig, prefix] of [
+    [jake, 'rig-jake'],
+    [jack, 'rig-jack'],
+  ] as const) {
+    const torso = rig.parts.find((p) => p.id === 'torso')?.svgPaths ?? '';
+    const backProp = rig.parts.find((p) => p.id === 'backProp')?.svgPaths ?? '';
+    const leftArm = rig.parts.find((p) => p.id === 'leftArm')?.svgPaths ?? '';
+    const rightArm = rig.parts.find((p) => p.id === 'rightArm')?.svgPaths ?? '';
+    const head = rig.parts.find((p) => p.id === 'head')?.svgPaths ?? '';
+    const faceNeutral = rig.parts.find((p) => p.id === 'faceNeutral')?.svgPaths ?? '';
+    const faceTalk = rig.parts.find((p) => p.id === 'faceTalk')?.svgPaths ?? '';
+
+    assert.ok(torso.includes(`id="${prefix}-red"`) && torso.includes(`id="${prefix}-yellow"`));
+    assert.ok(backProp.includes('jeckel-solo-ball-1') && backProp.includes('jeckel-solo-ball-2') && backProp.includes('jeckel-solo-ball-3'));
+    assert.ok(leftArm.includes(`url(#${prefix}-red)`) && rightArm.includes(`url(#${prefix}-red)`));
+    assert.ok(head.includes(`url(#${prefix}-red)`) && head.includes(`url(#${prefix}-yellow)`) && head.includes('paint-order="stroke fill"'));
+    assert.ok(faceNeutral.includes(`url(#${prefix}-ink)`));
+    assert.notEqual(faceNeutral, faceTalk);
+  }
 });
 
 test('getRigRegistry merges live Sprite Viewer customRigOverrides cleanly', () => {
@@ -188,4 +221,79 @@ test('CARNIVAL_STYLE_OPTIONS provides 5 distinct TTYD-stylized Carnival of Carna
     }
   }
 });
+
+test('all 13 rigs define unique scoped SVG gradient/clip IDs and clean sticker-halo geometry', async () => {
+  const registry = getRigRegistry(cfg.protagonist, cfg.rigVisualOverrides);
+  const { CARNIVAL_STYLE_OPTIONS } = await import('../assets/rigs/carnivalStyleOptions');
+  const rigPrefixMap: Record<string, string> = {
+    'protagonist-juggalo': 'rig-protag-',
+    'partner-violent-j': 'rig-vj-',
+    'enemy-chicken': 'rig-chicken-',
+    'enemy-richie': 'rig-richie-',
+    'enemy-piggie': 'rig-piggie-',
+    'spirit-carnival-of-carnage': 'rig-coc-',
+    'spirit-ringmaster': 'rig-rm-',
+    'spirit-riddle-box': 'rig-rb-',
+    'spirit-great-milenko': 'rig-milenko-',
+    'spirit-jeckel-jake': 'rig-jake-',
+    'spirit-jeckel-jack': 'rig-jack-',
+    'spirit-wraith-shangri-la': 'rig-shangrila-',
+    'spirit-wraith-hells-pit': 'rig-hellspit-',
+  };
+
+  assert.equal(Object.keys(rigPrefixMap).length, Object.keys(registry).length);
+
+  const globalDefIds = new Set<string>();
+  for (const [rigId, rig] of Object.entries(registry)) {
+    const combinedSvg = rig.parts.map((p) => p.svgPaths).join('\n');
+    const idMatches = [...combinedSvg.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]);
+    const prefix = rigPrefixMap[rigId];
+
+    assert.ok(prefix, `Missing scoped prefix mapping for ${rigId}`);
+    assert.ok(idMatches.length >= 2, `${rigId} should define TTYD shading defs with prefix ${prefix}`);
+    for (const id of idMatches) {
+      assert.ok(
+        id.startsWith(prefix),
+        `${rigId} SVG def id "${id}" must start with scoped prefix "${prefix}"`
+      );
+      assert.ok(!globalDefIds.has(id), `Duplicate SVG def ID "${id}" detected in ${rigId}`);
+      globalDefIds.add(id);
+    }
+  }
+
+  for (const opt of CARNIVAL_STYLE_OPTIONS) {
+    const combinedSvg = opt.rig.parts.map((p) => p.svgPaths).join('\n');
+    const idMatches = [...combinedSvg.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]);
+    for (const id of idMatches) {
+      assert.ok(!globalDefIds.has(id), `Style option ${opt.id} collides with rig SVG def ID "${id}"`);
+      globalDefIds.add(id);
+    }
+  }
+
+  for (const spiritId of [
+    'spirit-carnival-of-carnage',
+    'spirit-ringmaster',
+    'spirit-riddle-box',
+    'spirit-great-milenko',
+    'spirit-jeckel-jake',
+    'spirit-jeckel-jack',
+    'spirit-wraith-shangri-la',
+    'spirit-wraith-hells-pit',
+  ]) {
+    const combined = registry[spiritId].parts.map((p) => p.svgPaths).join('\n');
+    assert.ok(
+      combined.includes('data-twinkle="true"'),
+      `${spiritId} should include data-twinkle="true" animated accents`
+    );
+  }
+
+  for (const wraithId of ['spirit-wraith-shangri-la', 'spirit-wraith-hells-pit']) {
+    const backProp = registry[wraithId].parts.find((p) => p.id === 'backProp')?.svgPaths ?? '';
+    assert.ok(
+      !/<circle[^>]*opacity=/i.test(backProp),
+      `${wraithId} backProp must not contain translucent <circle> blobs that dilate into white sticker halos`
+    );
+  }
+});
+
 

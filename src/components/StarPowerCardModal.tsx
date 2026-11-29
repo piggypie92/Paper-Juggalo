@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { X, Sparkles, Layers, Image as ImageIcon } from 'lucide-react';
 import type { RigRegistryMap } from '../assets/rigs/rigRegistry';
 import type { JokerCardSpirit, RigVisualOverrides } from '../types/game';
+import { JeckelBrothersTandem } from './JeckelBrothersTandem';
 import { PaperDollRig } from './PaperDollRig';
 
 interface StarPowerCardModalProps {
@@ -160,23 +161,40 @@ export const StarPowerCardModal: React.FC<StarPowerCardModalProps> = ({
             ) : (
               <>
                 <div className="flex items-center justify-center gap-1 relative z-10 flex-1 py-1">
-                  {card.spiritRigIds.map((rigId, idx) => {
-                    const rig = rigs[rigId];
-                    if (!rig) return null;
-                    return (
-                      <PaperDollRig
-                        key={rigId}
-                        rig={rig}
-                        animation="float"
-                        width={card.isDualSpirit ? 92 : 126}
-                        height={card.isDualSpirit ? 110 : 148}
-                        animationDelayMs={idx * 420}
-                        strokeWidthOverride={visualOverrides.strokeWidth}
-                        stickerBorderOverride={visualOverrides.stickerBorderWidth}
-                        flipDurationMs={visualOverrides.flipDurationMs}
-                      />
-                    );
-                  })}
+                  {card.isDualSpirit &&
+                  card.spiritRigIds.includes('spirit-jeckel-jake') &&
+                  card.spiritRigIds.includes('spirit-jeckel-jack') &&
+                  rigs['spirit-jeckel-jake'] &&
+                  rigs['spirit-jeckel-jack'] ? (
+                    <JeckelBrothersTandem
+                      jakeRig={rigs['spirit-jeckel-jake']}
+                      jackRig={rigs['spirit-jeckel-jack']}
+                      animation="float"
+                      width={196}
+                      height={128}
+                      strokeWidthOverride={visualOverrides.strokeWidth}
+                      stickerBorderOverride={visualOverrides.stickerBorderWidth}
+                      flipDurationMs={visualOverrides.flipDurationMs}
+                    />
+                  ) : (
+                    card.spiritRigIds.map((rigId, idx) => {
+                      const rig = rigs[rigId];
+                      if (!rig) return null;
+                      return (
+                        <PaperDollRig
+                          key={rigId}
+                          rig={rig}
+                          animation="float"
+                          width={card.isDualSpirit ? 92 : 126}
+                          height={card.isDualSpirit ? 110 : 148}
+                          animationDelayMs={idx * 420}
+                          strokeWidthOverride={visualOverrides.strokeWidth}
+                          stickerBorderOverride={visualOverrides.stickerBorderWidth}
+                          flipDurationMs={visualOverrides.flipDurationMs}
+                        />
+                      );
+                    })
+                  )}
                 </div>
                 <span className="mt-1.5 text-xs text-stone-400 font-medium text-center">
                   {card.isDualSpirit

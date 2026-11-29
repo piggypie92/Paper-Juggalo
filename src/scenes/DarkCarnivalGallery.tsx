@@ -12,6 +12,7 @@ import type {
 import { findNearestGalleryTarget } from '../utils/galleryProximity';
 import { soundEngine } from '../utils/soundEngine';
 import { PaperDollRig } from '../components/PaperDollRig';
+import { JeckelBrothersTandem } from '../components/JeckelBrothersTandem';
 import { StarPowerCardModal } from '../components/StarPowerCardModal';
 
 const mechanics = mechanicsData as PaperMarioMechanicsConfig;
@@ -547,29 +548,42 @@ export const DarkCarnivalGallery: React.FC<DarkCarnivalGalleryProps> = ({
                 />
               )}
 
-              {/* Floating Spirit Rig(s) — Dual Tandem Render for Jeckel Brothers! */}
-              <div className="relative h-[168px] flex items-end justify-center gap-0">
-                {card.spiritRigIds.map((rigId, idx) => {
-                  const rig = rigs[rigId];
-                  if (!rig) return null;
-                  return (
-                    <div
-                      key={rigId}
-                      className={card.isDualSpirit ? (idx === 0 ? '-mr-3' : '-ml-3') : ''}
-                    >
-                      <PaperDollRig
-                        rig={rig}
-                        animation="float"
-                        width={card.isDualSpirit ? 98 : 122}
-                        height={card.isDualSpirit ? 116 : 144}
-                        animationDelayMs={card.order * 180 + idx * 460}
-                        strokeWidthOverride={config.rigVisualOverrides.strokeWidth}
-                        stickerBorderOverride={config.rigVisualOverrides.stickerBorderWidth}
-                        flipDurationMs={config.rigVisualOverrides.flipDurationMs}
-                      />
-                    </div>
-                  );
-                })}
+              {/* Floating Spirit Rig(s) — Live Cross-Brother Juggling Tandem for Jeckel Brothers! */}
+              <div className="relative h-[168px] flex items-end justify-center gap-0 overflow-visible">
+                {card.isDualSpirit &&
+                rigs[card.spiritRigIds[0]] &&
+                rigs[card.spiritRigIds[1]] ? (
+                  <JeckelBrothersTandem
+                    jakeRig={rigs[card.spiritRigIds[0]]}
+                    jackRig={rigs[card.spiritRigIds[1]]}
+                    width={216}
+                    height={140}
+                    animation="float"
+                    animationDelayMs={card.order * 180}
+                    strokeWidthOverride={config.rigVisualOverrides.strokeWidth}
+                    stickerBorderOverride={config.rigVisualOverrides.stickerBorderWidth}
+                    flipDurationMs={config.rigVisualOverrides.flipDurationMs}
+                  />
+                ) : (
+                  card.spiritRigIds.map((rigId, idx) => {
+                    const rig = rigs[rigId];
+                    if (!rig) return null;
+                    return (
+                      <div key={rigId}>
+                        <PaperDollRig
+                          rig={rig}
+                          animation="float"
+                          width={122}
+                          height={144}
+                          animationDelayMs={card.order * 180 + idx * 460}
+                          strokeWidthOverride={config.rigVisualOverrides.strokeWidth}
+                          stickerBorderOverride={config.rigVisualOverrides.stickerBorderWidth}
+                          flipDurationMs={config.rigVisualOverrides.flipDurationMs}
+                        />
+                      </div>
+                    );
+                  })
+                )}
               </div>
 
               {/* Stone & Gold Pedestal Base */}

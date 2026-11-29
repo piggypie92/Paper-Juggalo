@@ -1,38 +1,18 @@
 import type { PaperRigSpec } from '../../types/game';
 import {
-  CARNIVAL_OF_CARNAGE_FACE_NEUTRAL_SVG,
-  CARNIVAL_OF_CARNAGE_FACE_TALK_SVG,
-  CARNIVAL_OF_CARNAGE_HEAD_SVG,
-  CARNIVAL_OF_CARNAGE_TORSO_SVG,
-} from './carnivalOfCarnageVector';
-import {
-  RINGMASTER_FACE_NEUTRAL_SVG,
-  RINGMASTER_FACE_TALK_SVG,
-  RINGMASTER_HEAD_SVG,
-  RINGMASTER_LEFT_ARM_SVG,
-  RINGMASTER_RIGHT_ARM_SVG,
-  RINGMASTER_TORSO_SVG,
-} from './ringmasterVector';
-import {
-  RIDDLE_BOX_FACE_NEUTRAL_SVG,
-  RIDDLE_BOX_FACE_TALK_SVG,
-  RIDDLE_BOX_HEAD_SVG,
-  RIDDLE_BOX_TORSO_SVG,
-} from './riddleBoxVector';
-import {
-  GREAT_MILENKO_FACE_NEUTRAL_SVG,
-  GREAT_MILENKO_FACE_TALK_SVG,
-  GREAT_MILENKO_HEAD_SVG,
-  GREAT_MILENKO_LEFT_ARM_SVG,
-  GREAT_MILENKO_RIGHT_ARM_SVG,
-  GREAT_MILENKO_TORSO_SVG,
-} from './greatMilenkoVector';
+  buildFaithfulCocParts,
+  buildFaithfulJackParts,
+  buildFaithfulJakeParts,
+  buildFaithfulMilenkoParts,
+  buildFaithfulRiddleBoxParts,
+  buildFaithfulRingmasterParts,
+} from './faithfulVectorRestyler';
 
 // All 8 First Deck Joker's Card Star Spirit Modular Paper-Doll Rigs
 // (Card #5 splits into dual Jake & Jack Jeckel; Card #6 splits into Shangri-La & Hell's Pit)
 
 export const SPIRIT_RIGS: PaperRigSpec[] = [
-  // 1. CARNIVAL OF CARNAGE (1992) — Authentic Raw Vector Integration
+  // 1. CARNIVAL OF CARNAGE (1992) — TTYD Airbrush Faithful Raw Vector Integration
   {
     id: 'spirit-carnival-of-carnage',
     label: 'Carnival of Carnage',
@@ -41,43 +21,10 @@ export const SPIRIT_RIGS: PaperRigSpec[] = [
     strokeWidth: 3.5,
     stickerBorderWidth: 3.0,
     auraColor: '#f0027f',
-    parts: [
-      {
-        // Authentic dual magenta/cyan chains + split ICP medallion plaque
-        id: 'torso',
-        zIndex: 4,
-        pivotX: 60,
-        pivotY: 96,
-        svgPaths: CARNIVAL_OF_CARNAGE_TORSO_SVG,
-      },
-      {
-        // Authentic split hot-magenta/electric-cyan jester head, bells & puffy curls
-        id: 'head',
-        zIndex: 7,
-        pivotX: 60,
-        pivotY: 62,
-        svgPaths: CARNIVAL_OF_CARNAGE_HEAD_SVG,
-      },
-      {
-        // Authentic furrowed black brows, squinted eyes & fanged cyan grin
-        id: 'faceNeutral',
-        zIndex: 8,
-        pivotX: 60,
-        pivotY: 62,
-        svgPaths: CARNIVAL_OF_CARNAGE_FACE_NEUTRAL_SVG,
-      },
-      {
-        // Animated open-grin talking variant for DialogueBox
-        id: 'faceTalk',
-        zIndex: 8,
-        pivotX: 60,
-        pivotY: 62,
-        svgPaths: CARNIVAL_OF_CARNAGE_FACE_TALK_SVG,
-      },
-    ],
+    parts: buildFaithfulCocParts(),
   },
 
-  // 2. RINGMASTER (1994) — Authentic OG CD Raw Vector Integration
+  // 2. RINGMASTER (1994) — TTYD Airbrush Faithful OG CD Raw Vector Integration
   {
     id: 'spirit-ringmaster',
     label: 'Ringmaster',
@@ -86,59 +33,10 @@ export const SPIRIT_RIGS: PaperRigSpec[] = [
     strokeWidth: 3.5,
     stickerBorderWidth: 3.0,
     auraColor: '#a4874d',
-    parts: [
-      {
-        // Solid black collar/neck bridge uniting the outstretched sleeves behind the chin
-        id: 'torso',
-        zIndex: 3,
-        pivotX: 60,
-        pivotY: 106,
-        svgPaths: RINGMASTER_TORSO_SVG,
-      },
-      {
-        // Authentic outstretched left clawed hand & sleeve (sways menacingly)
-        id: 'leftArm',
-        zIndex: 5,
-        pivotX: 54,
-        pivotY: 106,
-        svgPaths: RINGMASTER_LEFT_ARM_SVG,
-      },
-      {
-        // Authentic outstretched right clawed hand & sleeve (gestures when speaking)
-        id: 'rightArm',
-        zIndex: 5,
-        pivotX: 66,
-        pivotY: 106,
-        svgPaths: RINGMASTER_RIGHT_ARM_SVG,
-      },
-      {
-        // Authentic tall antique-gold top hat, brim, pointed ears, and razor chin
-        id: 'head',
-        zIndex: 7,
-        pivotX: 60,
-        pivotY: 78,
-        svgPaths: RINGMASTER_HEAD_SVG,
-      },
-      {
-        // Authentic sinister gold eyes, hooked nose & fanged grin
-        id: 'faceNeutral',
-        zIndex: 8,
-        pivotX: 60,
-        pivotY: 78,
-        svgPaths: RINGMASTER_FACE_NEUTRAL_SVG,
-      },
-      {
-        // Animated laughing/chattering grin variant for DialogueBox
-        id: 'faceTalk',
-        zIndex: 8,
-        pivotX: 60,
-        pivotY: 78,
-        svgPaths: RINGMASTER_FACE_TALK_SVG,
-      },
-    ],
+    parts: buildFaithfulRingmasterParts(),
   },
 
-  // 3. RIDDLE BOX (1995) — Authentic Full Art Raw Vector Integration
+  // 3. RIDDLE BOX (1995) — TTYD Airbrush Faithful Full Art Raw Vector Integration
   {
     id: 'spirit-riddle-box',
     label: 'Riddle Box',
@@ -147,43 +45,10 @@ export const SPIRIT_RIGS: PaperRigSpec[] = [
     strokeWidth: 3.5,
     stickerBorderWidth: 3.0,
     auraColor: '#8cd024',
-    parts: [
-      {
-        // Authentic purple & neon-green jack-in-the-box with side crank and '?' mark
-        id: 'torso',
-        zIndex: 4,
-        pivotX: 60,
-        pivotY: 108,
-        svgPaths: RIDDLE_BOX_TORSO_SVG,
-      },
-      {
-        // Authentic springing jack-in-the-box clown head, slouchy green cap, purple hair & ruffled collar
-        id: 'head',
-        zIndex: 7,
-        pivotX: 60,
-        pivotY: 92,
-        svgPaths: RIDDLE_BOX_HEAD_SVG,
-      },
-      {
-        // Authentic furrowed purple brows, pitch-black eyes, clown nose, fanged grin & forked tongue
-        id: 'faceNeutral',
-        zIndex: 8,
-        pivotX: 60,
-        pivotY: 92,
-        svgPaths: RIDDLE_BOX_FACE_NEUTRAL_SVG,
-      },
-      {
-        // Animated cackling grin & flicking forked tongue variant for DialogueBox
-        id: 'faceTalk',
-        zIndex: 8,
-        pivotX: 60,
-        pivotY: 92,
-        svgPaths: RIDDLE_BOX_FACE_TALK_SVG,
-      },
-    ],
+    parts: buildFaithfulRiddleBoxParts(),
   },
 
-  // 4. THE GREAT MILENKO (1997) — Authentic Holographic 4-Foil Raw Vector Integration
+  // 4. THE GREAT MILENKO (1997) — TTYD Airbrush Faithful + Holographic 4-Foil Raw Vector Integration
   {
     id: 'spirit-great-milenko',
     label: 'The Great Milenko',
@@ -192,59 +57,10 @@ export const SPIRIT_RIGS: PaperRigSpec[] = [
     strokeWidth: 3.5,
     stickerBorderWidth: 3.0,
     auraColor: '#ef4fc9',
-    parts: [
-      {
-        // Detached floating head anchor (keeps white sticker halo cleanly around head & floating hands)
-        id: 'torso',
-        zIndex: 3,
-        pivotX: 60,
-        pivotY: 88,
-        svgPaths: GREAT_MILENKO_TORSO_SVG,
-      },
-      {
-        // Authentic star-studded silver turban, curled feather, gem, flowing hair & goatee
-        id: 'head',
-        zIndex: 5,
-        pivotX: 58,
-        pivotY: 66,
-        svgPaths: GREAT_MILENKO_HEAD_SVG,
-      },
-      {
-        // Free-floating left gloved hand with perched holographic bird
-        id: 'leftArm',
-        zIndex: 6,
-        pivotX: 24,
-        pivotY: 106,
-        svgPaths: GREAT_MILENKO_LEFT_ARM_SVG,
-      },
-      {
-        // Free-floating right gloved hand twirling holographic magic wand
-        id: 'rightArm',
-        zIndex: 6,
-        pivotX: 92,
-        pivotY: 104,
-        svgPaths: GREAT_MILENKO_RIGHT_ARM_SVG,
-      },
-      {
-        // Authentic X-eye, winking eye, curled mustache, nose ring & open laughing grin
-        id: 'faceNeutral',
-        zIndex: 8,
-        pivotX: 58,
-        pivotY: 66,
-        svgPaths: GREAT_MILENKO_FACE_NEUTRAL_SVG,
-      },
-      {
-        // Animated cackling grin & bouncing mustache variant for DialogueBox
-        id: 'faceTalk',
-        zIndex: 8,
-        pivotX: 58,
-        pivotY: 66,
-        svgPaths: GREAT_MILENKO_FACE_TALK_SVG,
-      },
-    ],
+    parts: buildFaithfulMilenkoParts(),
   },
 
-  // 5A. JAKE JECKEL (1999 — Smiling Candle Brother + Warm Fireballs)
+  // 5A. JAKE JECKEL (1999) — TTYD Airbrush Faithful Raw Vector Integration
   {
     id: 'spirit-jeckel-jake',
     label: 'Jake Jeckel',
@@ -253,88 +69,10 @@ export const SPIRIT_RIGS: PaperRigSpec[] = [
     strokeWidth: 3.5,
     stickerBorderWidth: 3.0,
     auraColor: '#f97316',
-    parts: [
-      {
-        // Juggled warm fireballs arcing overhead
-        id: 'backProp',
-        zIndex: 1,
-        pivotX: 60,
-        pivotY: 52,
-        svgPaths: `
-          <circle cx="18" cy="46" r="8" fill="#fb923c" stroke="#09090b" stroke-width="2.2" />
-          <circle cx="18" cy="45" r="4" fill="#fef08a" />
-          <circle cx="60" cy="14" r="8.5" fill="#f97316" stroke="#09090b" stroke-width="2.2" />
-          <circle cx="60" cy="13" r="4" fill="#fef08a" />
-          <circle cx="102" cy="46" r="8" fill="#fb923c" stroke="#09090b" stroke-width="2.2" />
-          <circle cx="102" cy="45" r="4" fill="#fef08a" />
-        `,
-      },
-      {
-        id: 'torso',
-        zIndex: 4,
-        pivotX: 60,
-        pivotY: 96,
-        svgPaths: `
-          <path d="M38 80 L82 80 L76 120 L60 126 L44 120 Z" fill="#18181b" stroke="#09090b" />
-          <path d="M52 80 L60 98 L68 80 Z" fill="#f97316" stroke="#09090b" stroke-width="2" />
-        `,
-      },
-      {
-        id: 'leftArm',
-        zIndex: 5,
-        pivotX: 38,
-        pivotY: 84,
-        svgPaths: `<path d="M38 82 L20 68 L26 62 L42 75 Z" fill="#27272a" stroke="#09090b" />`,
-      },
-      {
-        id: 'rightArm',
-        zIndex: 5,
-        pivotX: 82,
-        pivotY: 84,
-        svgPaths: `<path d="M82 82 L100 68 L94 62 L78 75 Z" fill="#27272a" stroke="#09090b" />`,
-      },
-      {
-        // Melted candle head + warm golden flame
-        id: 'head',
-        zIndex: 7,
-        pivotX: 60,
-        pivotY: 58,
-        svgPaths: `
-          <path d="M60 22 Q70 32 66 42 Q60 46 54 42 Q50 32 60 22 Z" fill="#f97316" stroke="#09090b" />
-          <path d="M60 29 Q64 35 62 40 Q60 42 58 40 Q56 35 60 29 Z" fill="#fef08a" />
-          <rect x="42" y="42" width="36" height="38" rx="6" fill="#fef3c7" stroke="#09090b" />
-          <path d="M42 46 Q47 54 52 46 Q57 52 62 46 Q67 55 72 46 L78 46" fill="#fde68a" stroke="#09090b" stroke-width="2" />
-        `,
-      },
-      {
-        // Smiling face (Jake = just/good brother)
-        id: 'faceNeutral',
-        zIndex: 8,
-        pivotX: 60,
-        pivotY: 58,
-        svgPaths: `
-          <circle cx="52" cy="59" r="3.4" fill="#09090b" />
-          <circle cx="68" cy="59" r="3.4" fill="#09090b" />
-          <circle cx="51" cy="58" r="1.2" fill="#fafaf9" />
-          <circle cx="67" cy="58" r="1.2" fill="#fafaf9" />
-          <path d="M49 68 Q60 76 71 68" stroke="#09090b" stroke-width="3" fill="none" stroke-linecap="round" />
-        `,
-      },
-      {
-        id: 'faceTalk',
-        zIndex: 8,
-        pivotX: 60,
-        pivotY: 58,
-        svgPaths: `
-          <circle cx="52" cy="59" r="3.4" fill="#09090b" />
-          <circle cx="68" cy="59" r="3.4" fill="#09090b" />
-          <ellipse cx="60" cy="70" rx="6.5" ry="4.5" fill="#ea580c" stroke="#09090b" stroke-width="2" />
-        `,
-      },
-    ],
+    parts: buildFaithfulJakeParts(),
   },
 
-  // 5B. JACK JECKEL (1999 — Scowling Candle Brother + Crimson Fireballs)
+  // 5B. JACK JECKEL (1999) — TTYD Airbrush Faithful Raw Vector Integration
   {
     id: 'spirit-jeckel-jack',
     label: 'Jack Jeckel',
@@ -343,87 +81,7 @@ export const SPIRIT_RIGS: PaperRigSpec[] = [
     strokeWidth: 3.5,
     stickerBorderWidth: 3.0,
     auraColor: '#ef4444',
-    parts: [
-      {
-        // 3 crimson juggled fireballs
-        id: 'backProp',
-        zIndex: 1,
-        pivotX: 60,
-        pivotY: 52,
-        svgPaths: `
-          <circle cx="18" cy="50" r="8" fill="#dc2626" stroke="#09090b" stroke-width="2.2" />
-          <circle cx="18" cy="49" r="3.8" fill="#fca5a5" />
-          <circle cx="60" cy="14" r="8.5" fill="#b91c1c" stroke="#09090b" stroke-width="2.2" />
-          <circle cx="60" cy="13" r="3.8" fill="#fb923c" />
-          <circle cx="102" cy="50" r="8" fill="#dc2626" stroke="#09090b" stroke-width="2.2" />
-          <circle cx="102" cy="49" r="3.8" fill="#fca5a5" />
-        `,
-      },
-      {
-        id: 'torso',
-        zIndex: 4,
-        pivotX: 60,
-        pivotY: 96,
-        svgPaths: `
-          <path d="M38 80 L82 80 L76 120 L60 126 L44 120 Z" fill="#450a0a" stroke="#09090b" />
-          <path d="M52 80 L60 98 L68 80 Z" fill="#dc2626" stroke="#09090b" stroke-width="2" />
-        `,
-      },
-      {
-        id: 'leftArm',
-        zIndex: 5,
-        pivotX: 38,
-        pivotY: 84,
-        svgPaths: `<path d="M38 82 L20 68 L26 62 L42 75 Z" fill="#7f1d1d" stroke="#09090b" />`,
-      },
-      {
-        id: 'rightArm',
-        zIndex: 5,
-        pivotX: 82,
-        pivotY: 84,
-        svgPaths: `<path d="M82 82 L100 68 L94 62 L78 75 Z" fill="#7f1d1d" stroke="#09090b" />`,
-      },
-      {
-        // Crimson flame candle head
-        id: 'head',
-        zIndex: 7,
-        pivotX: 60,
-        pivotY: 58,
-        svgPaths: `
-          <path d="M60 20 Q71 32 66 42 Q60 46 54 42 Q49 32 60 20 Z" fill="#dc2626" stroke="#09090b" />
-          <path d="M60 28 Q64 35 62 40 Q60 42 58 40 Q56 35 60 28 Z" fill="#fb923c" />
-          <rect x="42" y="42" width="36" height="38" rx="6" fill="#f5f5f4" stroke="#09090b" />
-          <path d="M42 46 Q48 55 53 46 Q59 53 64 46 Q70 55 78 46" fill="#fecaca" stroke="#09090b" stroke-width="2" />
-        `,
-      },
-      {
-        // Furrowed scowl (Jack = sinister brother)
-        id: 'faceNeutral',
-        zIndex: 8,
-        pivotX: 60,
-        pivotY: 58,
-        svgPaths: `
-          <line x1="46" y1="53" x2="57" y2="57" stroke="#09090b" stroke-width="3.2" stroke-linecap="round" />
-          <line x1="74" y1="53" x2="63" y2="57" stroke="#09090b" stroke-width="3.2" stroke-linecap="round" />
-          <circle cx="52" cy="60" r="2.8" fill="#dc2626" />
-          <circle cx="68" cy="60" r="2.8" fill="#dc2626" />
-          <path d="M49 72 Q60 65 71 72" stroke="#09090b" stroke-width="3" fill="none" stroke-linecap="round" />
-        `,
-      },
-      {
-        id: 'faceTalk',
-        zIndex: 8,
-        pivotX: 60,
-        pivotY: 58,
-        svgPaths: `
-          <line x1="46" y1="52" x2="57" y2="57" stroke="#09090b" stroke-width="3.2" stroke-linecap="round" />
-          <line x1="74" y1="52" x2="63" y2="57" stroke="#09090b" stroke-width="3.2" stroke-linecap="round" />
-          <circle cx="52" cy="60" r="3" fill="#ef4444" />
-          <circle cx="68" cy="60" r="3" fill="#ef4444" />
-          <path d="M50 71 Q60 64 70 71 L67 75 Q60 72 53 75 Z" fill="#09090b" />
-        `,
-      },
-    ],
+    parts: buildFaithfulJackParts(),
   },
 
   // 6. THE WRAITH: SHANGRI-LA (2002 — Light Aspect)
@@ -432,30 +90,49 @@ export const SPIRIT_RIGS: PaperRigSpec[] = [
     label: 'The Wraith: Shangri-La',
     category: 'spirit',
     viewBox: '0 0 120 140',
-    strokeWidth: 3.5,
+    strokeWidth: 3.3,
     stickerBorderWidth: 3.0,
     auraColor: '#38bdf8',
     parts: [
       {
-        // Celestial radiant halo
+        // Crisp solid celestial star halo rays (clean white die-cut sticker outline, zero blobbing)
         id: 'backProp',
         zIndex: 1,
         pivotX: 60,
-        pivotY: 50,
+        pivotY: 46,
         svgPaths: `
-          <circle cx="60" cy="48" r="36" fill="#38bdf8" opacity="0.22" stroke="#fde047" stroke-width="2.5" />
-          <circle cx="60" cy="48" r="44" fill="none" stroke="#bae6fd" stroke-width="1.5" stroke-dasharray="5 6" />
+          <defs>
+            <linearGradient id="rig-shangrila-robe" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#38bdf8" />
+              <stop offset="52%" stop-color="#1d4ed8" />
+              <stop offset="100%" stop-color="#172554" />
+            </linearGradient>
+            <linearGradient id="rig-shangrila-cowl" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#2563eb" />
+              <stop offset="60%" stop-color="#1e3a8a" />
+              <stop offset="100%" stop-color="#0f172a" />
+            </linearGradient>
+            <linearGradient id="rig-shangrila-gold" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#fef9c3" />
+              <stop offset="55%" stop-color="#facc15" />
+              <stop offset="100%" stop-color="#ca8a04" />
+            </linearGradient>
+          </defs>
+          <g data-twinkle="true">
+            <polygon points="60,4 65,20 82,12 72,27 92,29 76,38 92,48 74,49 78,60 60,52 42,60 46,49 28,48 44,38 28,29 48,27 38,12 55,20" fill="url(#rig-shangrila-gold)" stroke="#140a1d" stroke-width="2.2" stroke-linejoin="round" />
+          </g>
         `,
       },
       {
-        // Flowing celestial blue/indigo shroud
+        // Flowing celestial blue/indigo shroud with luminous stole
         id: 'torso',
         zIndex: 4,
         pivotX: 60,
         pivotY: 90,
         svgPaths: `
-          <path d="M32 66 L88 66 L96 120 Q78 112 60 128 Q42 112 24 120 Z" fill="#1d4ed8" stroke="#09090b" stroke-linejoin="round" />
-          <path d="M46 68 L60 122 L74 68 Z" fill="#38bdf8" opacity="0.4" />
+          <path d="M31 66 L89 66 L96 121 Q78 112 60 129 Q42 112 24 121 Z" fill="url(#rig-shangrila-robe)" stroke="#140a1d" stroke-linejoin="round" />
+          <path d="M46 67 L60 123 L74 67 Z" fill="#7dd3fc" stroke="#140a1d" stroke-width="2" stroke-linejoin="round" />
+          <path d="M54 67 L60 108 L66 67 Z" fill="#fef08a" opacity="0.85" />
         `,
       },
       {
@@ -463,39 +140,45 @@ export const SPIRIT_RIGS: PaperRigSpec[] = [
         zIndex: 5,
         pivotX: 36,
         pivotY: 78,
-        svgPaths: `<path d="M36 74 L18 86 L24 94 L40 84 Z" fill="#1e40af" stroke="#09090b" />`,
+        svgPaths: `
+          <path d="M36 74 L17 86 L23.5 95 L40 84 Z" fill="url(#rig-shangrila-cowl)" stroke="#140a1d" stroke-linejoin="round" />
+          <circle cx="19" cy="91" r="5.2" fill="#e0f2fe" stroke="#140a1d" stroke-width="2.4" />
+        `,
       },
       {
-        // Outstretched welcoming hand in golden light
+        // Outstretched welcoming hand bathed in golden Shangri-La light
         id: 'rightArm',
         zIndex: 6,
         pivotX: 84,
         pivotY: 78,
         svgPaths: `
-          <path d="M84 74 L104 68 L102 79 L84 85 Z" fill="#2563eb" stroke="#09090b" />
-          <circle cx="105" cy="72" r="7" fill="#fef08a" stroke="#09090b" />
+          <path d="M84 74 L103 67 L101 79 L84 85 Z" fill="url(#rig-shangrila-robe)" stroke="#140a1d" stroke-linejoin="round" />
+          <circle cx="105" cy="72" r="7.2" fill="url(#rig-shangrila-gold)" stroke="#140a1d" stroke-width="2.6" />
+          <circle cx="103.5" cy="70" r="2.2" fill="#ffffff" />
         `,
       },
       {
-        // Deep shadowed blue cowl
+        // Deep shadowed blue cowl with gold trim
         id: 'head',
         zIndex: 7,
         pivotX: 60,
         pivotY: 48,
         svgPaths: `
-          <path d="M32 62 Q30 16 60 14 Q90 16 88 62 Q72 68 60 68 Q48 68 32 62 Z" fill="#1e3a8a" stroke="#09090b" />
-          <ellipse cx="60" cy="46" rx="18" ry="18" fill="#09090b" stroke="#38bdf8" stroke-width="2" />
+          <path d="M31 62 Q29 15 60 13 Q91 15 89 62 Q72 69 60 69 Q48 69 31 62 Z" fill="url(#rig-shangrila-cowl)" stroke="#140a1d" stroke-linejoin="round" />
+          <path d="M38 59 Q37 24 60 22 Q83 24 82 59 Q70 64 60 64 Q50 64 38 59 Z" fill="#090714" stroke="#7dd3fc" stroke-width="2.2" />
         `,
       },
       {
-        // Glowing golden eyes inside shadow
+        // Glowing golden eyes inside deep shadow
         id: 'faceNeutral',
         zIndex: 8,
         pivotX: 60,
         pivotY: 48,
         svgPaths: `
-          <ellipse cx="52" cy="45" rx="4.2" ry="3.2" fill="#fde047" />
-          <ellipse cx="68" cy="45" rx="4.2" ry="3.2" fill="#fde047" />
+          <ellipse cx="52" cy="45" rx="4.4" ry="3.4" fill="#fde047" />
+          <ellipse cx="68" cy="45" rx="4.4" ry="3.4" fill="#fde047" />
+          <circle cx="51" cy="44" r="1.3" fill="#ffffff" />
+          <circle cx="67" cy="44" r="1.3" fill="#ffffff" />
         `,
       },
       {
@@ -504,9 +187,9 @@ export const SPIRIT_RIGS: PaperRigSpec[] = [
         pivotX: 60,
         pivotY: 48,
         svgPaths: `
-          <ellipse cx="52" cy="44" rx="5.2" ry="4.2" fill="#fef08a" />
-          <ellipse cx="68" cy="44" rx="5.2" ry="4.2" fill="#fef08a" />
-          <path d="M54 55 Q60 58 66 55" stroke="#fde047" stroke-width="2" fill="none" />
+          <path d="M47.5 45 Q52 40.5 56.5 45" stroke="#fef08a" stroke-width="3" fill="none" stroke-linecap="round" />
+          <path d="M63.5 45 Q68 40.5 72.5 45" stroke="#fef08a" stroke-width="3" fill="none" stroke-linecap="round" />
+          <path d="M53.5 54 Q60 59.5 66.5 54" stroke="#fde047" stroke-width="2.4" fill="none" stroke-linecap="round" />
         `,
       },
     ],
@@ -518,29 +201,49 @@ export const SPIRIT_RIGS: PaperRigSpec[] = [
     label: "The Wraith: Hell's Pit",
     category: 'spirit',
     viewBox: '0 0 120 140',
-    strokeWidth: 3.5,
+    strokeWidth: 3.3,
     stickerBorderWidth: 3.0,
     auraColor: '#b91c1c',
     parts: [
       {
-        // Rising pit flames behind shroud
+        // Crisp solid rising pit flames behind tattered shroud (no translucent halo-blob)
         id: 'backProp',
         zIndex: 1,
         pivotX: 60,
         pivotY: 96,
         svgPaths: `
-          <path d="M22 126 Q26 96 36 112 Q44 86 60 106 Q76 86 84 112 Q94 96 98 126 Z" fill="#ea580c" opacity="0.55" stroke="#09090b" stroke-width="2" />
+          <defs>
+            <linearGradient id="rig-hellspit-flame" x1="0%" y1="100%" x2="0%" y2="0%">
+              <stop offset="0%" stop-color="#991b1b" />
+              <stop offset="55%" stop-color="#ea580c" />
+              <stop offset="100%" stop-color="#fde047" />
+            </linearGradient>
+            <linearGradient id="rig-hellspit-shroud" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#450a0a" />
+              <stop offset="55%" stop-color="#1c080a" />
+              <stop offset="100%" stop-color="#090305" />
+            </linearGradient>
+            <linearGradient id="rig-hellspit-horn" x1="0%" y1="100%" x2="0%" y2="0%">
+              <stop offset="0%" stop-color="#7f1d1d" />
+              <stop offset="60%" stop-color="#dc2626" />
+              <stop offset="100%" stop-color="#fca5a5" />
+            </linearGradient>
+          </defs>
+          <g data-twinkle="true">
+            <path d="M20 124 Q22 92 34 108 Q42 82 60 100 Q78 82 86 108 Q98 92 100 124 Z" fill="url(#rig-hellspit-flame)" stroke="#140a1d" stroke-width="2.4" stroke-linejoin="round" />
+          </g>
         `,
       },
       {
-        // Tattered crimson-black shroud
+        // Tattered charred crimson-black shroud with ember core
         id: 'torso',
         zIndex: 4,
         pivotX: 60,
         pivotY: 92,
         svgPaths: `
-          <path d="M30 66 L90 66 L96 122 L82 110 L72 128 L60 112 L48 128 L38 110 L24 122 Z" fill="#1c080a" stroke="#09090b" stroke-linejoin="round" />
-          <path d="M44 68 L60 110 L76 68 Z" fill="#991b1b" opacity="0.65" />
+          <path d="M29 66 L91 66 L96 123 L82 110 L72 129 L60 112 L48 129 L38 110 L24 123 Z" fill="url(#rig-hellspit-shroud)" stroke="#140a1d" stroke-linejoin="round" />
+          <path d="M44 67 L60 110 L76 67 Z" fill="#b91c1c" stroke="#140a1d" stroke-width="2" stroke-linejoin="round" />
+          <path d="M53 67 L60 96 L67 67 Z" fill="#f97316" opacity="0.85" />
         `,
       },
       {
@@ -548,37 +251,45 @@ export const SPIRIT_RIGS: PaperRigSpec[] = [
         zIndex: 5,
         pivotX: 35,
         pivotY: 78,
-        svgPaths: `<path d="M35 74 L14 84 L20 94 L38 85 Z" fill="#7f1d1d" stroke="#09090b" />`,
+        svgPaths: `
+          <path d="M35 74 L14 84 L20 94.5 L38 85 Z" fill="#7f1d1d" stroke="#140a1d" stroke-linejoin="round" />
+          <path d="M14 84 L8 88 L15 90 L11 95 L20 94.5 Z" fill="#1c080a" stroke="#140a1d" stroke-width="2.2" stroke-linejoin="round" />
+        `,
       },
       {
         id: 'rightArm',
         zIndex: 5,
         pivotX: 85,
         pivotY: 78,
-        svgPaths: `<path d="M85 74 L106 84 L100 94 L82 85 Z" fill="#7f1d1d" stroke="#09090b" />`,
+        svgPaths: `
+          <path d="M85 74 L106 84 L100 94.5 L82 85 Z" fill="#7f1d1d" stroke="#140a1d" stroke-linejoin="round" />
+          <path d="M106 84 L112 88 L105 90 L109 95 L100 94.5 Z" fill="#1c080a" stroke="#140a1d" stroke-width="2.2" stroke-linejoin="round" />
+        `,
       },
       {
-        // Tattered cowl pierced by jagged crimson horns
+        // Tattered cowl pierced by curved shaded crimson horns
         id: 'head',
         zIndex: 7,
         pivotX: 60,
         pivotY: 48,
         svgPaths: `
-          <path d="M40 30 L24 8 L46 20 Z" fill="#b91c1c" stroke="#09090b" stroke-linejoin="round" />
-          <path d="M80 30 L96 8 L74 20 Z" fill="#b91c1c" stroke="#09090b" stroke-linejoin="round" />
-          <path d="M31 62 Q30 18 60 16 Q90 18 89 62 L76 69 L60 66 L44 69 Z" fill="#450a0a" stroke="#09090b" />
-          <ellipse cx="60" cy="47" rx="18" ry="18" fill="#09090b" stroke="#b91c1c" stroke-width="2" />
+          <path d="M40 31 Q28 20 22 7 Q38 14 48 22 Z" fill="url(#rig-hellspit-horn)" stroke="#140a1d" stroke-linejoin="round" />
+          <path d="M80 31 Q92 20 98 7 Q82 14 72 22 Z" fill="url(#rig-hellspit-horn)" stroke="#140a1d" stroke-linejoin="round" />
+          <path d="M30 62 Q29 17 60 15 Q91 17 90 62 L76 70 L60 66.5 L44 70 Z" fill="url(#rig-hellspit-shroud)" stroke="#140a1d" stroke-linejoin="round" />
+          <path d="M38 59 Q38 25 60 24 Q82 25 82 59 L70 64 L60 61.5 L50 64 Z" fill="#090305" stroke="#dc2626" stroke-width="2.2" />
         `,
       },
       {
-        // Glowing ember eyes
+        // Fierce glowing ember eyes
         id: 'faceNeutral',
         zIndex: 8,
         pivotX: 60,
         pivotY: 48,
         svgPaths: `
-          <polygon points="46,43 56,47 48,50" fill="#fb923c" />
-          <polygon points="74,43 64,47 72,50" fill="#fb923c" />
+          <polygon points="45,42 56.5,47 47.5,50.5" fill="#fb923c" />
+          <polygon points="75,42 63.5,47 72.5,50.5" fill="#fb923c" />
+          <circle cx="51" cy="46.5" r="1.4" fill="#fef08a" />
+          <circle cx="69" cy="46.5" r="1.4" fill="#fef08a" />
         `,
       },
       {
@@ -587,9 +298,9 @@ export const SPIRIT_RIGS: PaperRigSpec[] = [
         pivotX: 60,
         pivotY: 48,
         svgPaths: `
-          <polygon points="45,42 57,47 48,51" fill="#fde047" />
-          <polygon points="75,42 63,47 72,51" fill="#fde047" />
-          <path d="M51 56 L55 53 L60 57 L65 53 L69 56" stroke="#ef4444" stroke-width="2.2" fill="none" />
+          <polygon points="44.5,41 57,47 47.5,51" fill="#fde047" />
+          <polygon points="75.5,41 63,47 72.5,51" fill="#fde047" />
+          <path d="M50 56.5 L54.5 53 L60 57.5 L65.5 53 L70 56.5" stroke="#ef4444" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none" />
         `,
       },
     ],

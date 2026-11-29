@@ -30,6 +30,7 @@ import {
   resolveSpiritPower,
 } from '../utils/battleMath';
 import { soundEngine } from '../utils/soundEngine';
+import { JeckelBrothersTandem } from '../components/JeckelBrothersTandem';
 import { PaperDollRig } from '../components/PaperDollRig';
 
 const mechanics = mechanicsData as PaperMarioMechanicsConfig;
@@ -1133,22 +1134,38 @@ export const MidwayBattleStage: React.FC<MidwayBattleStageProps> = ({
         {spiritFlash && (
           <div className="spirit-banner-flash pointer-events-none absolute inset-0 z-40 flex flex-col items-center justify-center bg-black/55 px-6">
             <div className="flex items-center justify-center gap-2 mb-3">
-              {spiritFlash.card.spiritRigIds.map((rigId, idx) => {
-                const rig = rigs[rigId];
-                if (!rig) return null;
-                return (
-                  <PaperDollRig
-                    key={rigId}
-                    rig={rig}
-                    animation="float"
-                    width={136}
-                    height={158}
-                    animationDelayMs={idx * 250}
-                    strokeWidthOverride={config.rigVisualOverrides.strokeWidth}
-                    stickerBorderOverride={config.rigVisualOverrides.stickerBorderWidth}
-                  />
-                );
-              })}
+              {spiritFlash.card.isDualSpirit &&
+              spiritFlash.card.spiritRigIds.includes('spirit-jeckel-jake') &&
+              spiritFlash.card.spiritRigIds.includes('spirit-jeckel-jack') &&
+              rigs['spirit-jeckel-jake'] &&
+              rigs['spirit-jeckel-jack'] ? (
+                <JeckelBrothersTandem
+                  jakeRig={rigs['spirit-jeckel-jake']}
+                  jackRig={rigs['spirit-jeckel-jack']}
+                  animation="float"
+                  width={284}
+                  height={184}
+                  strokeWidthOverride={config.rigVisualOverrides.strokeWidth}
+                  stickerBorderOverride={config.rigVisualOverrides.stickerBorderWidth}
+                />
+              ) : (
+                spiritFlash.card.spiritRigIds.map((rigId, idx) => {
+                  const rig = rigs[rigId];
+                  if (!rig) return null;
+                  return (
+                    <PaperDollRig
+                      key={rigId}
+                      rig={rig}
+                      animation="float"
+                      width={136}
+                      height={158}
+                      animationDelayMs={idx * 250}
+                      strokeWidthOverride={config.rigVisualOverrides.strokeWidth}
+                      stickerBorderOverride={config.rigVisualOverrides.stickerBorderWidth}
+                    />
+                  );
+                })
+              )}
             </div>
             <div
               className="paper-card-panel rounded-xl px-6 py-3 text-center"

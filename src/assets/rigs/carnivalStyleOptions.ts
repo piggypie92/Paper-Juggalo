@@ -1,4 +1,10 @@
 import type { PaperRigSpec } from '../../types/game';
+import {
+  CARNIVAL_OF_CARNAGE_FACE_NEUTRAL_SVG,
+  CARNIVAL_OF_CARNAGE_FACE_TALK_SVG,
+  CARNIVAL_OF_CARNAGE_HEAD_SVG,
+  CARNIVAL_OF_CARNAGE_TORSO_SVG,
+} from './carnivalOfCarnageVector';
 
 export interface StylizedCardOption {
   id: string;
@@ -12,30 +18,246 @@ export interface StylizedCardOption {
 }
 
 /**
- * Five distinct Paper Mario: The Thousand-Year Door (TTYD) stylized interpretations
- * of Card #1 — Carnival of Carnage (1992).
- *
- * Every option applies authentic TTYD sprite craftsmanship observed in the reference sheets:
- * - Soft radial/linear airbrushed cel-shading gradients inside every modular piece
- * - Thick, consistent warm-dark ink outlines (#1b0f24) with crisp white die-cut sticker halo
- * - Articulated Paper-Doll limbs, expressive eyes, and animated talking face swaps
- * - Iconic Carnival of Carnage split Hot Magenta (#f0027f) / Electric Cyan (#00a0c6) & ICP chain DNA
+ * Helper that restyles the authentic 1992 Carnival of Carnage raw vector paths
+ * into rich Paper Mario: TTYD cel-shaded fills while preserving 100% of the
+ * original silhouette geometry.
+ */
+function restyleAuthenticCocSvg(
+  rawSvg: string,
+  options: {
+    magentaFill: string;
+    cyanFill: string;
+    inkStroke?: string;
+    outerStrokeWidth?: number;
+    faceBlackFill?: string;
+  }
+): string {
+  const {
+    magentaFill,
+    cyanFill,
+    inkStroke = '#140a1d',
+    outerStrokeWidth = 3.2,
+    faceBlackFill = '#140a1d',
+  } = options;
+
+  return rawSvg
+    // Main magenta silhouette contours (head & left chain)
+    .replace(
+      /fill="#f0027f" stroke="#f0027f" stroke-width="0\.59"/g,
+      `fill="${magentaFill}" stroke="${inkStroke}" stroke-width="${outerStrokeWidth}" stroke-linejoin="round" paint-order="stroke fill"`
+    )
+    // Main cyan silhouette contours (right chain & plaque frame)
+    .replace(
+      /fill="#00a0c6" stroke="#00a0c6" stroke-width="0\.59"/g,
+      `fill="${cyanFill}" stroke="${inkStroke}" stroke-width="${outerStrokeWidth}" stroke-linejoin="round" paint-order="stroke fill"`
+    )
+    // Inner unstroked magenta fills (plaque & ICP left glyphs)
+    .replace(/fill="#f0027f" stroke="none"/g, `fill="${magentaFill}" stroke="none"`)
+    // Inner unstroked cyan fills (right hood, curls, cheek shading, grin, ICP right glyphs)
+    .replace(/fill="#00a0c6" stroke="none"/g, `fill="${cyanFill}" stroke="none"`)
+    // Authentic furrowed black brows & squinted eyes
+    .replace(
+      /fill="#000000" stroke="#000000" stroke-width="0\.15"/g,
+      `fill="${faceBlackFill}" stroke="${inkStroke}" stroke-width="0.65" stroke-linejoin="round" paint-order="stroke fill"`
+    );
+}
+
+/**
+ * Shared clean hand-inked Paper Mario: TTYD Bezier silhouette that faithfully
+ * preserves every landmark of the authentic Carnival of Carnage (1992) artwork:
+ * - Twin swept magenta-left / cyan-right jester hood prongs & hanging bells
+ * - Billowing cloud-like puffy clown hair curls flanking the face
+ * - Narrow fierce sculpted jester face with split magenta/cyan shading & pointed chin
+ * - Furrowed V-brows, sinister squinted eyes, angular nose ridge & wicked fanged cyan grin
+ * - Dual magenta-left / cyan-right link chains suspending the split Cyan/Magenta ICP plaque
+ */
+function buildCleanTtydCocHead(prefix: string, strokeWidth = 3.2, chunky = false): string {
+  const scale = chunky ? 'translate(-4.5 -3.5) scale(1.075 1.055)' : '';
+  const openGroup = scale ? `<g transform="${scale}">` : '<g>';
+  return `
+    ${openGroup}
+      <!-- Twin Swept Jester Prongs (Left Hot Magenta, Right Electric Cyan) -->
+      <path d="M58 21 C45 6 24 8 22 25 C21 31 24 37 22 43 L28 45 C32 38 35 32 41 30 C44 33 43 41 42 47 L59 44 Z" fill="url(#${prefix}-mag)" stroke="#140a1d" stroke-width="${strokeWidth}" stroke-linejoin="round" />
+      <path d="M62 21 C75 6 96 8 98 25 C99 31 96 37 98 43 L92 45 C88 38 85 32 79 30 C76 33 77 41 78 47 L61 44 Z" fill="url(#${prefix}-cyn)" stroke="#140a1d" stroke-width="${strokeWidth}" stroke-linejoin="round" />
+
+      <!-- Glossy TTYD Airbrush Highlights on Prongs -->
+      <path d="M29 22 C33 14 45 13 53 19" fill="none" stroke="#ff9ed6" stroke-width="2.4" stroke-linecap="round" opacity="0.72" />
+      <path d="M91 22 C87 14 75 13 67 19" fill="none" stroke="#99f6ff" stroke-width="2.4" stroke-linecap="round" opacity="0.72" />
+
+      <!-- Hanging Split Jester Bells -->
+      <circle cx="24" cy="45" r="${chunky ? 6.6 : 5.8}" fill="url(#${prefix}-cyn)" stroke="#140a1d" stroke-width="${strokeWidth - 0.3}" />
+      <circle cx="22.3" cy="43.2" r="1.7" fill="#ffffff" opacity="0.75" />
+      <circle cx="96" cy="45" r="${chunky ? 6.6 : 5.8}" fill="url(#${prefix}-mag)" stroke="#140a1d" stroke-width="${strokeWidth - 0.3}" />
+      <circle cx="94.3" cy="43.2" r="1.7" fill="#ffffff" opacity="0.75" />
+
+      <!-- Billowing Puffy Clown Hair Curls (Left Magenta, Right Cyan) -->
+      <path d="M42 49 C34 45 25 50 26 57 C20 60 21 69 28 71 C27 78 36 82 43 77 C46 73 45 55 42 49 Z" fill="url(#${prefix}-mag)" stroke="#140a1d" stroke-width="${strokeWidth}" stroke-linejoin="round" />
+      <path d="M30 55 C28 58 29 63 33 64 M31 70 C33 74 37 74 39 71" fill="none" stroke="#ff9ed6" stroke-width="2" stroke-linecap="round" opacity="0.55" />
+
+      <path d="M78 49 C86 45 95 50 94 57 C100 60 99 69 92 71 C93 78 84 82 77 77 C74 73 75 55 78 49 Z" fill="url(#${prefix}-cyn)" stroke="#140a1d" stroke-width="${strokeWidth}" stroke-linejoin="round" />
+      <path d="M90 55 C92 58 91 63 87 64 M89 70 C87 74 83 74 81 71" fill="none" stroke="#99f6ff" stroke-width="2" stroke-linecap="round" opacity="0.55" />
+
+      <!-- Sculpted Fierce Carnival of Carnage Face & Pointed Chin -->
+      <path d="M40 46 C44 37 76 37 80 46 C84 55 82 68 75 77 C70 84 65 92 60 93 C55 92 50 84 45 77 C38 68 36 55 40 46 Z" fill="url(#${prefix}-face-mag)" stroke="#140a1d" stroke-width="${strokeWidth}" stroke-linejoin="round" />
+
+      <!-- Authentic Electric-Cyan Cheek, Brow-Bridge & Chin Split Shading -->
+      <path d="M60 40 C69 40 76 42 79 47 C82 55 80 67 74 75 C69 82 65 89 60 91 C57 88 55 84 54 81 C61 81 69 77 72 68 C74 61 70 55 62 56 C61 50 61 45 60 40 Z" fill="url(#${prefix}-face-cyn)" stroke="none" />
+      <path d="M41 58 C43 66 47 73 53 79 C55 83 57 88 60 91 C55 90 50 83 46 76 C41 69 39 63 41 58 Z" fill="url(#${prefix}-face-cyn)" stroke="none" opacity="0.88" />
+
+      <!-- Crisp Jester Cap Forehead Seam & Center Peak -->
+      <path d="M39 46 Q49 38 60 43 Q71 38 81 46" fill="none" stroke="#140a1d" stroke-width="${strokeWidth - 0.3}" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M46 44 Q60 40 74 44" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" opacity="0.35" />
+      <!-- Subtle TTYD Airbrush Cheek Specular Arcs -->
+      <path d="M43 63 C44 67 46 70 49 72" fill="none" stroke="#ffb5e0" stroke-width="1.8" stroke-linecap="round" opacity="0.52" />
+      <path d="M77 63 C76 67 74 70 71 72" fill="none" stroke="#a5f3fc" stroke-width="1.8" stroke-linecap="round" opacity="0.52" />
+    </g>
+  `;
+}
+
+function buildCleanTtydCocFace(
+  prefix: string,
+  talking: boolean,
+  options?: { glowEyes?: boolean; chunky?: boolean }
+): string {
+  const glowEyes = options?.glowEyes ?? false;
+  const chunky = options?.chunky ?? false;
+  const scale = chunky ? 'translate(-4.5 -3.5) scale(1.075 1.055)' : '';
+  const openGroup = scale ? `<g transform="${scale}">` : '<g>';
+  const browShiftY = talking ? -1.4 : 0;
+
+  return `
+    ${openGroup}
+      <!-- Authentic Furrowed V-Brows & Sinister Squinted Eyes -->
+      <g transform="translate(0 ${browShiftY})">
+        <path d="M43 52 C46 47 52 49 58 57 L55 59 C50 53 47 52 44 55 Z" fill="#140a1d" stroke="#140a1d" stroke-width="1.1" stroke-linejoin="round" />
+        <path d="M77 52 C74 47 68 49 62 57 L65 59 C70 53 73 52 76 55 Z" fill="#140a1d" stroke="#140a1d" stroke-width="1.1" stroke-linejoin="round" />
+
+        <!-- Wicked Eye Sockets -->
+        <path d="M45 57 C49 56 54 58 57 61 C53 63 47 63 45 59 Z" fill="#140a1d" />
+        <path d="M75 57 C71 56 66 58 63 61 C67 63 73 63 75 59 Z" fill="#140a1d" />
+
+        <!-- Expressive TTYD Eye Glints -->
+        ${
+          glowEyes
+            ? `
+          <ellipse cx="51.2" cy="59.6" rx="3.1" ry="1.8" fill="#ff52b3" />
+          <ellipse cx="68.8" cy="59.6" rx="3.1" ry="1.8" fill="#5ce8ff" />
+          <circle cx="50.4" cy="59.1" r="0.95" fill="#ffffff" />
+          <circle cx="68.0" cy="59.1" r="0.95" fill="#ffffff" />
+        `
+            : `
+          <ellipse cx="51.3" cy="59.7" rx="2.6" ry="1.5" fill="#ffffff" />
+          <ellipse cx="68.7" cy="59.7" rx="2.6" ry="1.5" fill="#ffffff" />
+          <circle cx="52.1" cy="59.7" r="1.15" fill="#140a1d" />
+          <circle cx="67.9" cy="59.7" r="1.15" fill="#140a1d" />
+        `
+        }
+      </g>
+
+      <!-- Sculpted Angular Nose Ridge Shadow (Authentic CoC, No Ball Nose) -->
+      <path d="M58 63 L60 67 L62 63" fill="none" stroke="#140a1d" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M56 66 Q60 69 64 66" fill="none" stroke="#140a1d" stroke-width="1.7" stroke-linecap="round" opacity="0.8" />
+
+      <!-- Wicked Fanged Cyan Grin -->
+      ${
+        talking
+          ? `
+        <path d="M48 72 Q60 76 72 72 Q69 86 60 87 Q51 86 48 72 Z" fill="#140a1d" stroke="#140a1d" stroke-width="2" stroke-linejoin="round" />
+        <!-- Upper Cyan Fangs -->
+        <path d="M50 73 L53 78 L56 74 L60 77.5 L64 74 L67 78 L70 73 Q60 75.5 50 73 Z" fill="url(#${prefix}-cyn)" stroke="#140a1d" stroke-width="1.1" stroke-linejoin="round" />
+        <!-- Lower Cyan Teeth -->
+        <path d="M53 82 L56 79.5 L60 82 L64 79.5 L67 82 Q60 85.5 53 82 Z" fill="url(#${prefix}-cyn)" stroke="#140a1d" stroke-width="1.1" stroke-linejoin="round" />
+      `
+          : `
+        <path d="M47.5 72 Q60 77.5 72.5 72 Q70 82 60 82.5 Q50 82 47.5 72 Z" fill="#140a1d" stroke="#140a1d" stroke-width="1.9" stroke-linejoin="round" />
+        <path d="M49.5 73.2 L53 78.2 L56.5 75.2 L60 79 L63.5 75.2 L67 78.2 L70.5 73.2 L68 79.6 Q60 81.6 52 79.6 Z" fill="url(#${prefix}-cyn)" stroke="#140a1d" stroke-width="1" stroke-linejoin="round" />
+      `
+      }
+    </g>
+  `;
+}
+
+function buildCleanTtydCocTorso(
+  prefix: string,
+  options?: {
+    chromeChains?: boolean;
+    goldPlaqueBorder?: boolean;
+    chunky?: boolean;
+  }
+): string {
+  const chromeChains = options?.chromeChains ?? false;
+  const goldPlaqueBorder = options?.goldPlaqueBorder ?? false;
+  const chunky = options?.chunky ?? false;
+  const leftChainFill = chromeChains ? `url(#${prefix}-chrome)` : `url(#${prefix}-mag)`;
+  const rightChainFill = chromeChains ? `url(#${prefix}-chrome)` : `url(#${prefix}-cyn)`;
+  const sw = chunky ? 3.4 : 3.0;
+  const plaqueY = chunky ? 105 : 107;
+  const plaqueH = chunky ? 25 : 23;
+
+  return `
+    <!-- Authentic Dual Hanging Chains (Left Magenta, Right Cyan) -->
+    <!-- Left Chain Links -->
+    <g>
+      <ellipse cx="42" cy="83" rx="6.2" ry="4.2" transform="rotate(-24 42 83)" fill="none" stroke="#140a1d" stroke-width="6.4" />
+      <ellipse cx="42" cy="83" rx="6.2" ry="4.2" transform="rotate(-24 42 83)" fill="none" stroke="${leftChainFill}" stroke-width="3.2" />
+      <ellipse cx="38" cy="93" rx="6.2" ry="4.2" transform="rotate(28 38 93)" fill="none" stroke="#140a1d" stroke-width="6.4" />
+      <ellipse cx="38" cy="93" rx="6.2" ry="4.2" transform="rotate(28 38 93)" fill="none" stroke="${leftChainFill}" stroke-width="3.2" />
+      <ellipse cx="44" cy="102" rx="6.2" ry="4.2" transform="rotate(-20 44 102)" fill="none" stroke="#140a1d" stroke-width="6.4" />
+      <ellipse cx="44" cy="102" rx="6.2" ry="4.2" transform="rotate(-20 44 102)" fill="none" stroke="${leftChainFill}" stroke-width="3.2" />
+    </g>
+
+    <!-- Right Chain Links -->
+    <g>
+      <ellipse cx="78" cy="83" rx="6.2" ry="4.2" transform="rotate(24 78 83)" fill="none" stroke="#140a1d" stroke-width="6.4" />
+      <ellipse cx="78" cy="83" rx="6.2" ry="4.2" transform="rotate(24 78 83)" fill="none" stroke="${rightChainFill}" stroke-width="3.2" />
+      <ellipse cx="82" cy="93" rx="6.2" ry="4.2" transform="rotate(-28 82 93)" fill="none" stroke="#140a1d" stroke-width="6.4" />
+      <ellipse cx="82" cy="93" rx="6.2" ry="4.2" transform="rotate(-28 82 93)" fill="none" stroke="${rightChainFill}" stroke-width="3.2" />
+      <ellipse cx="76" cy="102" rx="6.2" ry="4.2" transform="rotate(20 76 102)" fill="none" stroke="#140a1d" stroke-width="6.4" />
+      <ellipse cx="76" cy="102" rx="6.2" ry="4.2" transform="rotate(20 76 102)" fill="none" stroke="${rightChainFill}" stroke-width="3.2" />
+    </g>
+
+    <!-- Authentic Split-Polarity Rectangular ICP Plaque (Cyan Left / Magenta Right) -->
+    <rect x="33" y="${plaqueY}" width="54" height="${plaqueH}" rx="4" fill="url(#${prefix}-cyn)" stroke="#140a1d" stroke-width="${sw}" />
+    <path d="M60 ${plaqueY} L83 ${plaqueY} Q87 ${plaqueY} 87 ${plaqueY + 4} L87 ${plaqueY + plaqueH - 4} Q87 ${plaqueY + plaqueH} 83 ${plaqueY + plaqueH} L60 ${plaqueY + plaqueH} Z" fill="url(#${prefix}-mag)" stroke="none" />
+    <!-- Glossy Top Bevel Highlight -->
+    <line x1="36" y1="${plaqueY + 2.6}" x2="84" y2="${plaqueY + 2.6}" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" opacity="0.45" />
+    <!-- Crisp Outer Plaque Border -->
+    <rect x="33" y="${plaqueY}" width="54" height="${plaqueH}" rx="4" fill="none" stroke="${goldPlaqueBorder ? `url(#${prefix}-gold)` : '#140a1d'}" stroke-width="${goldPlaqueBorder ? 3.2 : sw}" />
+    ${goldPlaqueBorder ? `<rect x="31.5" y="${plaqueY - 1.5}" width="57" height="${plaqueH + 3}" rx="5" fill="none" stroke="#140a1d" stroke-width="2.2" />` : ''}
+
+    <!-- Inverted Block "ICP" Letters (Magenta I & Left-C on Cyan, Cyan Right-C & P on Magenta) -->
+    <g transform="translate(0 ${chunky ? -1 : 0})">
+      <!-- Letter I (Magenta on Cyan) -->
+      <path d="M38 111 H50 V114.5 H46.2 V122.5 H50 V126 H38 V122.5 H41.8 V114.5 H38 Z" fill="url(#${prefix}-mag)" stroke="#140a1d" stroke-width="1.3" stroke-linejoin="round" />
+      <!-- Letter C Left Half (Magenta on Cyan) -->
+      <path d="M60 111 H55 L51.5 114.5 V122.5 L55 126 H60 V122.3 H56.4 V114.7 H60 Z" fill="url(#${prefix}-mag)" stroke="#140a1d" stroke-width="1.2" stroke-linejoin="round" />
+      <!-- Letter C Right Half (Cyan on Magenta) -->
+      <path d="M60 111 H64.8 L67.8 114.2 V117 H63.6 V114.7 H60 Z M60 122.3 H63.6 V120 H67.8 V122.8 L64.8 126 H60 Z" fill="url(#${prefix}-cyn)" stroke="#140a1d" stroke-width="1.2" stroke-linejoin="round" />
+      <!-- Letter P (Cyan on Magenta) -->
+      <path d="M70.5 111 H79.5 L82.5 113.8 V119 L79.5 121.4 H74.8 V126 H70.5 Z M74.8 114.4 V118.2 H78.1 V114.4 Z" fill="url(#${prefix}-cyn)" stroke="#140a1d" stroke-width="1.3" stroke-linejoin="round" fill-rule="evenodd" />
+    </g>
+  `;
+}
+
+/**
+ * Five Paper Mario: The Thousand-Year Door (TTYD) stylized interpretations
+ * of Card #1 — Carnival of Carnage (1992) that ALL keep the unmistakable
+ * original silhouette, color split, fierce expression, dual chains, and ICP plaque.
  */
 export const CARNIVAL_STYLE_OPTIONS: StylizedCardOption[] = [
   // =========================================================================
-  // OPTION 1: TTYD STAR SPIRIT / SPECTRAL JESTER
-  // Inspired by Lady Bow, Ghost T., and Madame Flurrie
+  // OPTION 1: TTYD AIRBRUSH REMASTER (1:1 Authentic Silhouette + Cel-Shading)
   // =========================================================================
   {
-    id: 'coc-style-1-spirit',
+    id: 'coc-style-1-airbrush',
     optionNumber: 1,
-    title: 'Spectral Jester Wisp',
-    archetype: 'Floating Boo-Wisp Spirit',
-    styleInspiration: 'Lady Bow · Ghost T. · Madame Flurrie',
+    title: 'TTYD Airbrush Faithful',
+    archetype: 'Exact 1:1 Silhouette',
+    styleInspiration: 'Original Vector · Koops · Flurrie',
     highlights: [
-      'Plump pearl-shaded floating orb head with soft lavender rim lighting',
-      'Curled glossy split magenta/cyan jester prongs & bouncy jingle bells',
-      'Detached scalloped-cuff gloves & bobbing ICP medallion charm',
+      'Preserves 100% of your exact original 1992 Carnival of Carnage vector shape',
+      'Upgrades flat tones to glossy TTYD airbrushed magenta & cyan cel gradients',
+      'Adds bold #140a1d ink outlines, specular highlights & twinkling bell glints',
     ],
     recommendedAnim: 'float',
     rig: {
@@ -48,93 +270,52 @@ export const CARNIVAL_STYLE_OPTIONS: StylizedCardOption[] = [
       auraColor: '#f0027f',
       parts: [
         {
-          // Floating tapered ghostly tail + chunky split ICP amulet
           id: 'torso',
           zIndex: 4,
           pivotX: 60,
           pivotY: 96,
           svgPaths: `
             <defs>
-              <radialGradient id="coc1-face" cx="38%" cy="32%" r="68%">
-                <stop offset="0%" stop-color="#ffffff" />
-                <stop offset="72%" stop-color="#f2ecfa" />
-                <stop offset="100%" stop-color="#d2c3e6" />
-              </radialGradient>
               <linearGradient id="coc1-mag" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#ff5ab3" />
-                <stop offset="55%" stop-color="#f0027f" />
-                <stop offset="100%" stop-color="#9b0452" />
+                <stop offset="0%" stop-color="#ff6ac2" />
+                <stop offset="52%" stop-color="#f0027f" />
+                <stop offset="100%" stop-color="#8b0349" />
               </linearGradient>
               <linearGradient id="coc1-cyn" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#5be4ff" />
-                <stop offset="55%" stop-color="#00a0c6" />
-                <stop offset="100%" stop-color="#045d78" />
+                <stop offset="0%" stop-color="#6ef0ff" />
+                <stop offset="52%" stop-color="#00a0c6" />
+                <stop offset="100%" stop-color="#04566e" />
               </linearGradient>
-              <radialGradient id="coc1-bell" cx="35%" cy="30%" r="70%">
-                <stop offset="0%" stop-color="#fff3b0" />
-                <stop offset="65%" stop-color="#fbbf24" />
-                <stop offset="100%" stop-color="#b45309" />
+              <radialGradient id="coc1-spark" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#ffffff" />
+                <stop offset="100%" stop-color="#fef08a" />
               </radialGradient>
             </defs>
-            <!-- Soft swooping Lady Bow / Flurrie wisp tail -->
-            <path d="M39 85 C39 109 49 124 66 126 C77 127 86 120 84 113 C82 108 75 112 72 107 C79 101 82 93 81 85 Z" fill="url(#coc1-face)" stroke="#1b0f24" stroke-width="3.2" stroke-linejoin="round" />
-            <!-- Split ruffle jester collar -->
-            <path d="M36 83 L47 95 L60 87 L48 80 Z" fill="url(#coc1-mag)" stroke="#1b0f24" stroke-width="2.6" stroke-linejoin="round" />
-            <path d="M84 83 L73 95 L60 87 L72 80 Z" fill="url(#coc1-cyn)" stroke="#1b0f24" stroke-width="2.6" stroke-linejoin="round" />
-            <!-- Bead chain + glossy split ICP emblem -->
-            <path d="M46 89 Q60 104 74 89" fill="none" stroke="#1b0f24" stroke-width="5" stroke-linecap="round" />
-            <path d="M46 89 Q60 104 74 89" fill="none" stroke="#e2e8f0" stroke-width="2.4" stroke-dasharray="3.5 3.5" stroke-linecap="round" />
-            <rect x="44" y="98" width="32" height="17" rx="5" fill="url(#coc1-cyn)" stroke="#1b0f24" stroke-width="2.8" />
-            <path d="M49 98 L60 98 L60 115 L49 115 Q44 115 44 110 L44 103 Q44 98 49 98 Z" fill="url(#coc1-mag)" stroke="none" />
-            <rect x="44" y="98" width="32" height="17" rx="5" fill="none" stroke="#1b0f24" stroke-width="2.8" />
-            <text x="60" y="110.5" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="900" font-size="11.5" fill="#ffffff" stroke="#1b0f24" stroke-width="2.6" paint-order="stroke fill">ICP</text>
+            ${restyleAuthenticCocSvg(CARNIVAL_OF_CARNAGE_TORSO_SVG, {
+              magentaFill: 'url(#coc1-mag)',
+              cyanFill: 'url(#coc1-cyn)',
+              outerStrokeWidth: 1.5,
+            })}
+            <!-- Glossy TTYD Bevel Rim on Plaque -->
+            <line x1="37" y1="111.5" x2="82" y2="111.5" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" opacity="0.48" />
           `,
         },
         {
-          // Floating left gloved hand with cyan cuff
-          id: 'leftArm',
-          zIndex: 6,
-          pivotX: 30,
-          pivotY: 92,
-          svgPaths: `
-            <path d="M29 84 C20 82 14 89 16 96 C18 101 25 102 31 99 C35 97 37 92 34 87 Z" fill="url(#coc1-face)" stroke="#1b0f24" stroke-width="3" stroke-linejoin="round" />
-            <path d="M18 92 Q21 90 23 93" fill="none" stroke="#1b0f24" stroke-width="2" stroke-linecap="round" />
-            <ellipse cx="33" cy="91" rx="4.2" ry="6.5" fill="url(#coc1-mag)" stroke="#1b0f24" stroke-width="2.4" />
-          `,
-        },
-        {
-          // Floating right gloved hand with magenta cuff
-          id: 'rightArm',
-          zIndex: 6,
-          pivotX: 90,
-          pivotY: 92,
-          svgPaths: `
-            <path d="M91 84 C100 82 106 89 104 96 C102 101 95 102 89 99 C85 97 83 92 86 87 Z" fill="url(#coc1-face)" stroke="#1b0f24" stroke-width="3" stroke-linejoin="round" />
-            <path d="M102 92 Q99 90 97 93" fill="none" stroke="#1b0f24" stroke-width="2" stroke-linecap="round" />
-            <ellipse cx="87" cy="91" rx="4.2" ry="6.5" fill="url(#coc1-cyn)" stroke="#1b0f24" stroke-width="2.4" />
-          `,
-        },
-        {
-          // Plump TTYD orb clown head + glossy twin jester horns
           id: 'head',
           zIndex: 7,
           pivotX: 60,
           pivotY: 62,
           svgPaths: `
-            <!-- Left Magenta Jester Horn -->
-            <path d="M58 38 C46 14 18 12 16 32 C15 41 25 46 31 40 C34 36 33 30 39 32 C44 34 45 43 44 48 Z" fill="url(#coc1-mag)" stroke="#1b0f24" stroke-width="3.2" stroke-linejoin="round" />
-            <path d="M24 27 Q35 20 47 28" fill="none" stroke="#ff9bd2" stroke-width="2.4" stroke-linecap="round" opacity="0.7" />
-            <circle cx="17" cy="39" r="6" fill="url(#coc1-bell)" stroke="#1b0f24" stroke-width="2.6" />
-            <!-- Right Cyan Jester Horn -->
-            <path d="M62 38 C74 14 102 12 104 32 C105 41 95 46 89 40 C86 36 87 30 81 32 C76 34 75 43 76 48 Z" fill="url(#coc1-cyn)" stroke="#1b0f24" stroke-width="3.2" stroke-linejoin="round" />
-            <path d="M96 27 Q85 20 73 28" fill="none" stroke="#aef4ff" stroke-width="2.4" stroke-linecap="round" opacity="0.7" />
-            <circle cx="103" cy="39" r="6" fill="url(#coc1-bell)" stroke="#1b0f24" stroke-width="2.6" />
-            <!-- Plump rounded face orb -->
-            <ellipse cx="60" cy="64" rx="26" ry="24" fill="url(#coc1-face)" stroke="#1b0f24" stroke-width="3.2" />
-            <!-- Split crown headband -->
-            <path d="M36 51 Q48 42 60 46 Q49 36 37 44 Z" fill="url(#coc1-mag)" stroke="#1b0f24" stroke-width="2.6" stroke-linejoin="round" />
-            <path d="M84 51 Q72 42 60 46 Q71 36 83 44 Z" fill="url(#coc1-cyn)" stroke="#1b0f24" stroke-width="2.6" stroke-linejoin="round" />
-            <circle cx="60" cy="45" r="4.5" fill="url(#coc1-bell)" stroke="#1b0f24" stroke-width="2.4" />
+            ${restyleAuthenticCocSvg(CARNIVAL_OF_CARNAGE_HEAD_SVG, {
+              magentaFill: 'url(#coc1-mag)',
+              cyanFill: 'url(#coc1-cyn)',
+              outerStrokeWidth: 2.8,
+            })}
+            <!-- Subtle TTYD Specular Rim Highlights on Hood Prongs & Bells -->
+            <path d="M32 21 C37 13 47 11 54 15" fill="none" stroke="#ffb3df" stroke-width="2.2" stroke-linecap="round" opacity="0.72" />
+            <path d="M84 16 C90 20 93 27 90 34" fill="none" stroke="#a5f3fc" stroke-width="2.2" stroke-linecap="round" opacity="0.72" />
+            <polygon data-twinkle="true" points="22,36 23.4,39 26.5,40.2 23.4,41.4 22,44.4 20.6,41.4 17.5,40.2 20.6,39" fill="url(#coc1-spark)" stroke="#140a1d" stroke-width="0.9" stroke-linejoin="round" />
+            <polygon data-twinkle="true" points="92,37 93.4,40 96.5,41.2 93.4,42.4 92,45.4 90.6,42.4 87.5,41.2 90.6,40" fill="url(#coc1-spark)" stroke="#140a1d" stroke-width="0.9" stroke-linejoin="round" />
           `,
         },
         {
@@ -143,24 +324,13 @@ export const CARNIVAL_STYLE_OPTIONS: StylizedCardOption[] = [
           pivotX: 60,
           pivotY: 62,
           svgPaths: `
-            <!-- Painted diamond eye markings (magenta left, cyan right) -->
-            <polygon points="48,50 54,61 48,70 42,61" fill="url(#coc1-mag)" stroke="#1b0f24" stroke-width="1.6" stroke-linejoin="round" />
-            <polygon points="72,50 78,61 72,70 66,61" fill="url(#coc1-cyn)" stroke="#1b0f24" stroke-width="1.6" stroke-linejoin="round" />
-            <!-- Expressive glossy TTYD eyes + mischievous brows -->
-            <ellipse cx="48.5" cy="60.5" rx="3.4" ry="5.5" fill="#1b0f24" />
-            <ellipse cx="71.5" cy="60.5" rx="3.4" ry="5.5" fill="#1b0f24" />
-            <circle cx="47.4" cy="58.2" r="1.4" fill="#ffffff" />
-            <circle cx="70.4" cy="58.2" r="1.4" fill="#ffffff" />
-            <path d="M42 52.5 L54 55" stroke="#1b0f24" stroke-width="2.6" stroke-linecap="round" />
-            <path d="M78 52.5 L66 55" stroke="#1b0f24" stroke-width="2.6" stroke-linecap="round" />
-            <!-- Cheek blushes & bulbous clown nose -->
-            <ellipse cx="40" cy="69" rx="3.8" ry="2.2" fill="#f0027f" opacity="0.35" />
-            <ellipse cx="80" cy="69" rx="3.8" ry="2.2" fill="#00a0c6" opacity="0.35" />
-            <ellipse cx="60" cy="66.5" rx="5.2" ry="4.1" fill="url(#coc1-mag)" stroke="#1b0f24" stroke-width="2.2" />
-            <circle cx="58.3" cy="65.2" r="1.3" fill="#ffffff" opacity="0.85" />
-            <!-- Mischievous TTYD curved grin -->
-            <path d="M46 74 Q60 84 74 74 Q60 77 46 74 Z" fill="#1b0f24" stroke="#1b0f24" stroke-width="1.8" stroke-linejoin="round" />
-            <path d="M54 77.5 Q60 82 66 77.5 Q60 79.5 54 77.5 Z" fill="#f43f5e" />
+            ${restyleAuthenticCocSvg(CARNIVAL_OF_CARNAGE_FACE_NEUTRAL_SVG, {
+              magentaFill: 'url(#coc1-mag)',
+              cyanFill: 'url(#coc1-cyn)',
+            })}
+            <!-- Crisp TTYD Specular Glints Aligned Inside Authentic Squinted Eyes -->
+            <circle cx="51.5" cy="58.4" r="1.3" fill="#ffffff" />
+            <circle cx="65.2" cy="57.7" r="1.3" fill="#ffffff" />
           `,
         },
         {
@@ -169,14 +339,12 @@ export const CARNIVAL_STYLE_OPTIONS: StylizedCardOption[] = [
           pivotX: 60,
           pivotY: 62,
           svgPaths: `
-            <polygon points="48,49 54,60 48,69 42,60" fill="url(#coc1-mag)" stroke="#1b0f24" stroke-width="1.6" stroke-linejoin="round" />
-            <polygon points="72,49 78,60 72,69 66,60" fill="url(#coc1-cyn)" stroke="#1b0f24" stroke-width="1.6" stroke-linejoin="round" />
-            <path d="M45 60 Q48.5 55 52 60" fill="none" stroke="#1b0f24" stroke-width="2.8" stroke-linecap="round" />
-            <path d="M68 60 Q71.5 55 75 60" fill="none" stroke="#1b0f24" stroke-width="2.8" stroke-linecap="round" />
-            <ellipse cx="60" cy="65.5" rx="5.2" ry="4.1" fill="url(#coc1-mag)" stroke="#1b0f24" stroke-width="2.2" />
-            <circle cx="58.3" cy="64.2" r="1.3" fill="#ffffff" opacity="0.85" />
-            <path d="M47 73 Q60 87 73 73 Q60 75 47 73 Z" fill="#1b0f24" stroke="#1b0f24" stroke-width="2" stroke-linejoin="round" />
-            <ellipse cx="60" cy="79.5" rx="6.5" ry="3.2" fill="#f43f5e" />
+            ${restyleAuthenticCocSvg(CARNIVAL_OF_CARNAGE_FACE_TALK_SVG, {
+              magentaFill: 'url(#coc1-mag)',
+              cyanFill: 'url(#coc1-cyn)',
+            })}
+            <circle cx="51.5" cy="57.8" r="1.4" fill="#ffffff" />
+            <circle cx="65.2" cy="57.1" r="1.4" fill="#ffffff" />
           `,
         },
       ],
@@ -184,19 +352,18 @@ export const CARNIVAL_STYLE_OPTIONS: StylizedCardOption[] = [
   },
 
   // =========================================================================
-  // OPTION 2: TTYD SHAMAN ROBED ORACLE
-  // Inspired by Merlon, Merlee, Merluvlee, and Chet Rippo
+  // OPTION 2: TTYD SMOOTH INK REDRAW (Clean Hand-Inked Vector)
   // =========================================================================
   {
-    id: 'coc-style-2-shaman',
+    id: 'coc-style-2-ink-redraw',
     optionNumber: 2,
-    title: 'Dark Carnival Shaman',
-    archetype: 'Hooded Mystic Oracle',
-    styleInspiration: 'Merlon · Merlee · Merluvlee · Chet Rippo',
+    title: 'TTYD Smooth Ink Redraw',
+    archetype: 'Clean Bezier Redraw',
+    styleInspiration: 'Mario · Goombella · Lady Bow',
     highlights: [
-      'Sweeping bell-shaped split magenta/cyan mystic cloak with stitched hem',
-      'Deep shadowy hood cavity with glowing dual-color vertical pill eyes',
-      'Oversized circular ICP chest brooch & stubby pointed carnival slippers',
+      'Clean hand-inked Bezier redraw of the exact jester silhouette, curls & pointed chin',
+      'Smooth Paper Mario airbrush cel-shading with crisp dark-ink line weight',
+      'Sculpted dual magenta/cyan link chains & beveled split-polarity ICP plaque',
     ],
     recommendedAnim: 'float',
     rig: {
@@ -209,159 +376,76 @@ export const CARNIVAL_STYLE_OPTIONS: StylizedCardOption[] = [
       auraColor: '#00a0c6',
       parts: [
         {
-          // Pointed mystic slippers under robe
-          id: 'leftLeg',
-          zIndex: 2,
-          pivotX: 46,
-          pivotY: 118,
-          svgPaths: `
-            <path d="M49 116 L32 121 Q27 123 30 127 Q41 130 53 125 Z" fill="#9b0452" stroke="#1b0f24" stroke-width="3" stroke-linejoin="round" />
-          `,
-        },
-        {
-          id: 'rightLeg',
-          zIndex: 2,
-          pivotX: 74,
-          pivotY: 118,
-          svgPaths: `
-            <path d="M71 116 L88 121 Q93 123 90 127 Q79 130 67 125 Z" fill="#045d78" stroke="#1b0f24" stroke-width="3" stroke-linejoin="round" />
-          `,
-        },
-        {
-          // Bell-shaped split shaman cloak + oversized ICP brooch
           id: 'torso',
           zIndex: 4,
           pivotX: 60,
-          pivotY: 94,
+          pivotY: 96,
           svgPaths: `
             <defs>
-              <linearGradient id="coc2-robe-l" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#ff49a8" />
-                <stop offset="60%" stop-color="#d60070" />
-                <stop offset="100%" stop-color="#7c0240" />
+              <linearGradient id="coc2-mag" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#ff69c0" />
+                <stop offset="55%" stop-color="#f0027f" />
+                <stop offset="100%" stop-color="#960350" />
               </linearGradient>
-              <linearGradient id="coc2-robe-r" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#43dcff" />
-                <stop offset="60%" stop-color="#0095b8" />
-                <stop offset="100%" stop-color="#034c63" />
+              <linearGradient id="coc2-cyn" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#6ef0ff" />
+                <stop offset="55%" stop-color="#00a0c6" />
+                <stop offset="100%" stop-color="#045973" />
               </linearGradient>
-              <radialGradient id="coc2-hood-void" cx="50%" cy="62%" r="60%">
-                <stop offset="0%" stop-color="#3a1c52" />
-                <stop offset="65%" stop-color="#190b28" />
-                <stop offset="100%" stop-color="#09040f" />
+              <radialGradient id="coc2-face-mag" cx="34%" cy="30%" r="72%">
+                <stop offset="0%" stop-color="#ff7ac8" />
+                <stop offset="60%" stop-color="#f0027f" />
+                <stop offset="100%" stop-color="#9b0454" />
               </radialGradient>
-              <linearGradient id="coc2-brooch" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#fde68a" />
-                <stop offset="55%" stop-color="#f59e0b" />
-                <stop offset="100%" stop-color="#92400e" />
+              <linearGradient id="coc2-face-cyn" x1="15%" y1="10%" x2="85%" y2="100%">
+                <stop offset="0%" stop-color="#58e7ff" />
+                <stop offset="55%" stop-color="#00a0c6" />
+                <stop offset="100%" stop-color="#055f7a" />
               </linearGradient>
             </defs>
-            <!-- Left Magenta Cloak Panel -->
-            <path d="M60 66 L36 70 Q28 98 24 118 Q42 124 60 122 Z" fill="url(#coc2-robe-l)" stroke="#1b0f24" stroke-width="3.2" stroke-linejoin="round" />
-            <!-- Right Cyan Cloak Panel -->
-            <path d="M60 66 L84 70 Q92 98 96 118 Q78 124 60 122 Z" fill="url(#coc2-robe-r)" stroke="#1b0f24" stroke-width="3.2" stroke-linejoin="round" />
-            <!-- Cream scalloped robe trim -->
-            <path d="M26 112 Q42 117 60 115 Q78 117 94 112" fill="none" stroke="#f8fafc" stroke-width="3.2" stroke-linecap="round" />
-            <path d="M25 117 Q42 122 60 120 Q78 122 95 117" fill="none" stroke="#1b0f24" stroke-width="2" />
-            <!-- Center seam & silver chain drape -->
-            <path d="M40 75 Q60 89 80 75" fill="none" stroke="#cbd5e1" stroke-width="3.2" stroke-dasharray="4 3" stroke-linecap="round" />
-            <!-- Oversized Merlon-style circular ICP chest brooch -->
-            <circle cx="60" cy="87" r="14" fill="url(#coc2-brooch)" stroke="#1b0f24" stroke-width="3" />
-            <circle cx="60" cy="87" r="10.2" fill="#180c24" stroke="#1b0f24" stroke-width="1.6" />
-            <text x="60" y="90.8" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="900" font-size="10.5" fill="#ffffff">ICP</text>
+            ${buildCleanTtydCocTorso('coc2')}
           `,
         },
         {
-          // Floating gloved shaman hands (Merlon style)
-          id: 'leftArm',
-          zIndex: 6,
-          pivotX: 28,
-          pivotY: 92,
-          svgPaths: `
-            <path d="M22 86 C14 85 12 95 18 100 C23 104 31 101 32 95 C33 90 28 86 22 86 Z" fill="#f8fafc" stroke="#1b0f24" stroke-width="3" stroke-linejoin="round" />
-            <path d="M18 93 Q21 91 23 94" fill="none" stroke="#1b0f24" stroke-width="2" stroke-linecap="round" />
-          `,
-        },
-        {
-          id: 'rightArm',
-          zIndex: 6,
-          pivotX: 92,
-          pivotY: 92,
-          svgPaths: `
-            <path d="M98 86 C106 85 108 95 102 100 C97 104 89 101 88 95 C87 90 92 86 98 86 Z" fill="#f8fafc" stroke="#1b0f24" stroke-width="3" stroke-linejoin="round" />
-            <path d="M102 93 Q99 91 97 94" fill="none" stroke="#1b0f24" stroke-width="2" stroke-linecap="round" />
-          `,
-        },
-        {
-          // Deep shaman jester hood with twin draped horns
           id: 'head',
           zIndex: 7,
           pivotX: 60,
-          pivotY: 54,
-          svgPaths: `
-            <!-- Twin jester hood ears -->
-            <path d="M56 30 C41 11 16 14 14 35 C13 44 24 47 29 41 C33 35 37 36 42 42 Z" fill="url(#coc2-robe-l)" stroke="#1b0f24" stroke-width="3.2" stroke-linejoin="round" />
-            <circle cx="15" cy="40" r="5.5" fill="url(#coc2-brooch)" stroke="#1b0f24" stroke-width="2.6" />
-            <path d="M64 30 C79 11 104 14 106 35 C107 44 96 47 91 41 C87 35 83 36 78 42 Z" fill="url(#coc2-robe-r)" stroke="#1b0f24" stroke-width="3.2" stroke-linejoin="round" />
-            <circle cx="105" cy="40" r="5.5" fill="url(#coc2-brooch)" stroke="#1b0f24" stroke-width="2.6" />
-            <!-- Main hood dome -->
-            <path d="M33 66 Q32 30 60 28 Q88 30 87 66 Q76 74 60 74 Q44 74 33 66 Z" fill="url(#coc2-robe-r)" stroke="#1b0f24" stroke-width="3.2" stroke-linejoin="round" />
-            <path d="M33 66 Q32 30 60 28 L60 74 Q44 74 33 66 Z" fill="url(#coc2-robe-l)" stroke="none" />
-            <path d="M33 66 Q32 30 60 28 Q88 30 87 66 Q76 74 60 74 Q44 74 33 66 Z" fill="none" stroke="#1b0f24" stroke-width="3.2" stroke-linejoin="round" />
-            <!-- Deep mystical shadow face cavity -->
-            <path d="M40 62 Q40 40 60 40 Q80 40 80 62 Q72 70 60 70 Q48 70 40 62 Z" fill="url(#coc2-hood-void)" stroke="#1b0f24" stroke-width="3" />
-            <!-- Scalloped clown ruff collar below hood cavity -->
-            <path d="M31 71 Q41 66 51 74 Q42 81 32 76 Z" fill="#f8fafc" stroke="#1b0f24" stroke-width="2.6" stroke-linejoin="round" />
-            <path d="M89 71 Q79 66 69 74 Q78 81 88 76 Z" fill="#f8fafc" stroke="#1b0f24" stroke-width="2.6" stroke-linejoin="round" />
-          `,
+          pivotY: 62,
+          svgPaths: buildCleanTtydCocHead('coc2', 3.2, false),
         },
         {
-          // Glowing Merlon-style vertical pill eyes (split magenta & cyan!)
           id: 'faceNeutral',
           zIndex: 8,
           pivotX: 60,
-          pivotY: 54,
-          svgPaths: `
-            <rect x="46.5" y="47.5" width="9.2" height="15.5" rx="4.6" fill="#ff49a8" opacity="0.28" />
-            <rect x="64.3" y="47.5" width="9.2" height="15.5" rx="4.6" fill="#43dcff" opacity="0.28" />
-            <rect x="48" y="49" width="6.2" height="12.5" rx="3.1" fill="#ff49a8" stroke="#1b0f24" stroke-width="1.6" />
-            <rect x="65.8" y="49" width="6.2" height="12.5" rx="3.1" fill="#43dcff" stroke="#1b0f24" stroke-width="1.6" />
-            <circle cx="50.5" cy="52" r="1.4" fill="#ffffff" />
-            <circle cx="68.3" cy="52" r="1.4" fill="#ffffff" />
-            <path d="M51 64.5 Q60 69.5 69 64.5" fill="none" stroke="#fde047" stroke-width="2.4" stroke-linecap="round" />
-          `,
+          pivotY: 62,
+          svgPaths: buildCleanTtydCocFace('coc2', false),
         },
         {
           id: 'faceTalk',
           zIndex: 8,
           pivotX: 60,
-          pivotY: 54,
-          svgPaths: `
-            <path d="M47 55 Q51 49 55 55" fill="none" stroke="#ff49a8" stroke-width="3.2" stroke-linecap="round" />
-            <path d="M65 55 Q69 49 73 55" fill="none" stroke="#43dcff" stroke-width="3.2" stroke-linecap="round" />
-            <path d="M51.5 62.5 Q60 70.5 68.5 62.5 Q60 64.5 51.5 62.5 Z" fill="#fde047" stroke="#1b0f24" stroke-width="1.6" stroke-linejoin="round" />
-          `,
+          pivotY: 62,
+          svgPaths: buildCleanTtydCocFace('coc2', true),
         },
       ],
     },
   },
 
   // =========================================================================
-  // OPTION 3: TTYD CHIBI MIDWAY PARTNER
-  // Inspired by Mario, Koops, Goombella, and Dupree
+  // OPTION 3: TTYD ARTICULATED STAR SPIRIT (Original Bust + Floating Hands)
   // =========================================================================
   {
-    id: 'coc-style-3-partner',
+    id: 'coc-style-3-star-spirit',
     optionNumber: 3,
-    title: 'Chibi Harlequin Partner',
-    archetype: 'Playable TTYD Hero Style',
-    styleInspiration: 'Mario · Koops · Goombella · Dupree',
+    title: 'Articulated Star Spirit',
+    archetype: 'Original Bust + Hands',
+    styleInspiration: 'Madame Flurrie · Ghost T. · Milenko',
     highlights: [
-      'Chunky 1:1 TTYD hero proportions that match Juggalo Soul & Violent J',
-      'Split magenta/cyan harlequin hoodie with glossy ICP chain & shoes',
-      'Full walking legs & swinging arms ready for field or battle animations',
+      'Authentic CoC jester silhouette, curls, fierce face & split ICP plaque intact',
+      'Adds detached floating Paper Mario gloved hands with split jester cuffs',
+      'Hands sway & gesture dynamically during float, talk & battle powers',
     ],
-    recommendedAnim: 'walk',
+    recommendedAnim: 'float',
     rig: {
       id: 'spirit-carnival-of-carnage',
       label: 'Carnival of Carnage (Style 3)',
@@ -372,169 +456,105 @@ export const CARNIVAL_STYLE_OPTIONS: StylizedCardOption[] = [
       auraColor: '#f0027f',
       parts: [
         {
-          // Chunky TTYD rounded clown shoes
-          id: 'leftLeg',
-          zIndex: 2,
-          pivotX: 48,
-          pivotY: 112,
-          svgPaths: `
-            <path d="M36 114 C34 124 44 127 55 125 C58 124 58 116 54 112 Z" fill="url(#coc3-mag)" stroke="#1b0f24" stroke-width="3" stroke-linejoin="round" />
-            <path d="M37 122 Q46 125 56 123" fill="none" stroke="#fafaf9" stroke-width="2.4" stroke-linecap="round" />
-          `,
-        },
-        {
-          id: 'rightLeg',
-          zIndex: 2,
-          pivotX: 72,
-          pivotY: 112,
-          svgPaths: `
-            <path d="M66 112 C62 116 62 124 65 125 C76 127 86 124 84 114 Z" fill="url(#coc3-cyn)" stroke="#1b0f24" stroke-width="3" stroke-linejoin="round" />
-            <path d="M64 123 Q74 125 83 122" fill="none" stroke="#fafaf9" stroke-width="2.4" stroke-linecap="round" />
-          `,
-        },
-        {
-          // Split harlequin hoodie torso + chunky chain + ICP badge
           id: 'torso',
           zIndex: 4,
           pivotX: 60,
-          pivotY: 94,
+          pivotY: 96,
           svgPaths: `
             <defs>
-              <radialGradient id="coc3-skin" cx="40%" cy="35%" r="65%">
-                <stop offset="0%" stop-color="#ffffff" />
-                <stop offset="78%" stop-color="#f3f0f8" />
-                <stop offset="100%" stop-color="#d4cce0" />
-              </radialGradient>
               <linearGradient id="coc3-mag" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#ff5eb5" />
-                <stop offset="58%" stop-color="#f0027f" />
-                <stop offset="100%" stop-color="#9e0355" />
+                <stop offset="0%" stop-color="#ff72c6" />
+                <stop offset="52%" stop-color="#f0027f" />
+                <stop offset="100%" stop-color="#8d034c" />
               </linearGradient>
               <linearGradient id="coc3-cyn" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#5ae6ff" />
-                <stop offset="58%" stop-color="#00a0c6" />
-                <stop offset="100%" stop-color="#035e78" />
+                <stop offset="0%" stop-color="#75f2ff" />
+                <stop offset="52%" stop-color="#00a0c6" />
+                <stop offset="100%" stop-color="#04556e" />
               </linearGradient>
-              <linearGradient id="coc3-glove" x1="0%" y1="0%" x2="0%" y2="100%">
+              <radialGradient id="coc3-face-mag" cx="36%" cy="28%" r="72%">
+                <stop offset="0%" stop-color="#ff85ce" />
+                <stop offset="58%" stop-color="#f0027f" />
+                <stop offset="100%" stop-color="#960452" />
+              </radialGradient>
+              <linearGradient id="coc3-face-cyn" x1="15%" y1="10%" x2="85%" y2="100%">
+                <stop offset="0%" stop-color="#61e9ff" />
+                <stop offset="55%" stop-color="#00a0c6" />
+                <stop offset="100%" stop-color="#055d78" />
+              </linearGradient>
+              <radialGradient id="coc3-glove" cx="35%" cy="30%" r="70%">
                 <stop offset="0%" stop-color="#ffffff" />
-                <stop offset="100%" stop-color="#cbd5e1" />
-              </linearGradient>
+                <stop offset="72%" stop-color="#f1eef7" />
+                <stop offset="100%" stop-color="#c9c0dc" />
+              </radialGradient>
             </defs>
-            <!-- Rounded Mario/Koops bean torso -->
-            <rect x="37" y="76" width="46" height="40" rx="14" fill="url(#coc3-cyn)" stroke="#1b0f24" stroke-width="3.2" />
-            <path d="M51 76 L60 76 L60 116 L51 116 Q37 116 37 102 L37 90 Q37 76 51 76 Z" fill="url(#coc3-mag)" stroke="none" />
-            <rect x="37" y="76" width="46" height="40" rx="14" fill="none" stroke="#1b0f24" stroke-width="3.2" />
-            <!-- Jester collar points -->
-            <polygon points="39,77 48,89 57,80" fill="#ffffff" stroke="#1b0f24" stroke-width="2.4" stroke-linejoin="round" />
-            <polygon points="81,77 72,89 63,80" fill="#ffffff" stroke="#1b0f24" stroke-width="2.4" stroke-linejoin="round" />
-            <!-- Silver chain + ICP tag -->
-            <path d="M46 82 Q60 95 74 82" fill="none" stroke="#1b0f24" stroke-width="4.5" stroke-linecap="round" />
-            <path d="M46 82 Q60 95 74 82" fill="none" stroke="#e2e8f0" stroke-width="2.2" stroke-dasharray="3 3" stroke-linecap="round" />
-            <rect x="46" y="92" width="28" height="15" rx="4" fill="#180c24" stroke="#fbbf24" stroke-width="2.2" />
-            <text x="60" y="103" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="900" font-size="10.5" fill="#ffffff">ICP</text>
+            ${buildCleanTtydCocTorso('coc3')}
           `,
         },
         {
+          // Detached floating TTYD left gloved hand with scalloped magenta jester cuff
           id: 'leftArm',
-          zIndex: 5,
-          pivotX: 39,
-          pivotY: 84,
+          zIndex: 6,
+          pivotX: 24,
+          pivotY: 96,
           svgPaths: `
-            <path d="M39 81 L24 91 L30 98 L41 90 Z" fill="url(#coc3-mag)" stroke="#1b0f24" stroke-width="2.8" stroke-linejoin="round" />
-            <circle cx="24" cy="96" r="7" fill="url(#coc3-glove)" stroke="#1b0f24" stroke-width="2.8" />
+            <path d="M27 89 C23 86 19 88 20 93 L25 101 C28 100 30 95 27 89 Z" fill="url(#coc3-mag)" stroke="#140a1d" stroke-width="2.6" stroke-linejoin="round" />
+            <path d="M23 90 C15 86 9 91 10 97 C10.5 103 17 106 23 103 C27 101 27.5 94 23 90 Z" fill="url(#coc3-glove)" stroke="#140a1d" stroke-width="2.8" stroke-linejoin="round" />
+            <path d="M13 94 L18 96 M13.5 99 L18.5 99.5" fill="none" stroke="#140a1d" stroke-width="1.8" stroke-linecap="round" />
           `,
         },
         {
+          // Detached floating TTYD right gloved hand with scalloped cyan jester cuff
           id: 'rightArm',
-          zIndex: 5,
-          pivotX: 81,
-          pivotY: 84,
+          zIndex: 6,
+          pivotX: 96,
+          pivotY: 96,
           svgPaths: `
-            <path d="M81 81 L96 91 L90 98 L79 90 Z" fill="url(#coc3-cyn)" stroke="#1b0f24" stroke-width="2.8" stroke-linejoin="round" />
-            <circle cx="96" cy="96" r="7" fill="url(#coc3-glove)" stroke="#1b0f24" stroke-width="2.8" />
+            <path d="M93 89 C97 86 101 88 100 93 L95 101 C92 100 90 95 93 89 Z" fill="url(#coc3-cyn)" stroke="#140a1d" stroke-width="2.6" stroke-linejoin="round" />
+            <path d="M97 90 C105 86 111 91 110 97 C109.5 103 103 106 97 103 C93 101 92.5 94 97 90 Z" fill="url(#coc3-glove)" stroke="#140a1d" stroke-width="2.8" stroke-linejoin="round" />
+            <path d="M107 94 L102 96 M106.5 99 L101.5 99.5" fill="none" stroke="#140a1d" stroke-width="1.8" stroke-linecap="round" />
           `,
         },
         {
-          // Oversized chibi clown head + floppy jester hat
           id: 'head',
           zIndex: 7,
           pivotX: 60,
-          pivotY: 56,
-          svgPaths: `
-            <path d="M58 34 C44 10 18 14 18 34 C18 42 29 44 35 37 C39 32 45 36 47 44 Z" fill="url(#coc3-mag)" stroke="#1b0f24" stroke-width="3.2" stroke-linejoin="round" />
-            <circle cx="19" cy="39" r="5.2" fill="#fbbf24" stroke="#1b0f24" stroke-width="2.6" />
-            <path d="M62 34 C76 10 102 14 102 34 C102 42 91 44 85 37 C81 32 75 36 73 44 Z" fill="url(#coc3-cyn)" stroke="#1b0f24" stroke-width="3.2" stroke-linejoin="round" />
-            <circle cx="101" cy="39" r="5.2" fill="#fbbf24" stroke="#1b0f24" stroke-width="2.6" />
-            <!-- Soft rounded chibi face -->
-            <path d="M36 56 C36 38 46 33 60 33 C74 33 84 38 84 56 C84 72 72 79 60 79 C48 79 36 72 36 56 Z" fill="url(#coc3-skin)" stroke="#1b0f24" stroke-width="3.2" />
-            <!-- Split jester cap rim -->
-            <path d="M35 47 Q47 36 60 40 L60 32 Q46 28 35 41 Z" fill="url(#coc3-mag)" stroke="#1b0f24" stroke-width="2.8" stroke-linejoin="round" />
-            <path d="M85 47 Q73 36 60 40 L60 32 Q74 28 85 41 Z" fill="url(#coc3-cyn)" stroke="#1b0f24" stroke-width="2.8" stroke-linejoin="round" />
-          `,
+          pivotY: 62,
+          svgPaths: buildCleanTtydCocHead('coc3', 3.2, false),
         },
         {
           id: 'faceNeutral',
           zIndex: 8,
           pivotX: 60,
-          pivotY: 56,
-          svgPaths: `
-            <!-- Classic TTYD Goombella/Mario expressive eyes + wicked paint -->
-            <polygon points="48,44 53,54 48,64 43,54" fill="url(#coc3-mag)" />
-            <polygon points="72,44 77,54 72,64 67,54" fill="url(#coc3-cyn)" />
-            <ellipse cx="49" cy="54" rx="4.2" ry="6.2" fill="#ffffff" stroke="#1b0f24" stroke-width="2.2" />
-            <ellipse cx="71" cy="54" rx="4.2" ry="6.2" fill="#ffffff" stroke="#1b0f24" stroke-width="2.2" />
-            <ellipse cx="50.2" cy="54.5" rx="2.1" ry="3.6" fill="#1b0f24" />
-            <ellipse cx="69.8" cy="54.5" rx="2.1" ry="3.6" fill="#1b0f24" />
-            <circle cx="49.5" cy="52.6" r="1" fill="#ffffff" />
-            <circle cx="69.1" cy="52.6" r="1" fill="#ffffff" />
-            <!-- Angled confident eyebrows -->
-            <path d="M42 47 L54 49.5" stroke="#1b0f24" stroke-width="3" stroke-linecap="round" />
-            <path d="M78 47 L66 49.5" stroke="#1b0f24" stroke-width="3" stroke-linecap="round" />
-            <!-- Round nose + cheeky grin -->
-            <circle cx="60" cy="61" r="4" fill="url(#coc3-mag)" stroke="#1b0f24" stroke-width="2.2" />
-            <path d="M47 68 Q60 76 73 68" fill="none" stroke="#1b0f24" stroke-width="3" stroke-linecap="round" />
-            <polygon points="52,70 55,74 58,70.5" fill="#ffffff" stroke="#1b0f24" stroke-width="1.2" />
-          `,
+          pivotY: 62,
+          svgPaths: buildCleanTtydCocFace('coc3', false),
         },
         {
           id: 'faceTalk',
           zIndex: 8,
           pivotX: 60,
-          pivotY: 56,
-          svgPaths: `
-            <polygon points="48,43 53,53 48,63 43,53" fill="url(#coc3-mag)" />
-            <polygon points="72,43 77,53 72,63 67,53" fill="url(#coc3-cyn)" />
-            <ellipse cx="49" cy="53" rx="4.2" ry="6.2" fill="#ffffff" stroke="#1b0f24" stroke-width="2.2" />
-            <ellipse cx="71" cy="53" rx="4.2" ry="6.2" fill="#ffffff" stroke="#1b0f24" stroke-width="2.2" />
-            <ellipse cx="50.2" cy="53.5" rx="2.1" ry="3.6" fill="#1b0f24" />
-            <ellipse cx="69.8" cy="53.5" rx="2.1" ry="3.6" fill="#1b0f24" />
-            <path d="M42 45.5 L54 48" stroke="#1b0f24" stroke-width="3" stroke-linecap="round" />
-            <path d="M78 45.5 L66 48" stroke="#1b0f24" stroke-width="3" stroke-linecap="round" />
-            <circle cx="60" cy="60" r="4" fill="url(#coc3-mag)" stroke="#1b0f24" stroke-width="2.2" />
-            <path d="M48 67 Q60 78 72 67 Z" fill="#1b0f24" stroke="#1b0f24" stroke-width="2" stroke-linejoin="round" />
-            <ellipse cx="60" cy="72.5" rx="6" ry="2.8" fill="#fb7185" />
-          `,
+          pivotY: 62,
+          svgPaths: buildCleanTtydCocFace('coc3', true),
         },
       ],
     },
   },
 
   // =========================================================================
-  // OPTION 4: TTYD TWILIGHT PATCHWORK DOLL
-  // Inspired by Eve, Eve's Children, Stranded Toad, and Admiral Bobbery
+  // OPTION 4: TWILIGHT CUTOUT FOIL (High-Contrast Shadow-Box & Chrome Chains)
   // =========================================================================
   {
-    id: 'coc-style-4-twilight',
+    id: 'coc-style-4-twilight-foil',
     optionNumber: 4,
-    title: 'Twilight Patchwork Jester',
-    archetype: 'Twilight Town Plush Doll',
-    styleInspiration: 'Eve · Twilight Town · Bobbery',
+    title: 'Twilight Cutout Foil',
+    archetype: 'Dark Theatrical Foil',
+    styleInspiration: 'Twilight Town · Merlon · Bobbery',
     highlights: [
-      'Chapter 4 Twilight Town gothic-cute stitched seam aesthetic',
-      'Deep shadowed upper mask with glowing golden eyes & stitched cyan/magenta halves',
-      'Hand-sewn patchwork tunic with quilted ICP tag & stuffed mittens',
+      'Authentic CoC silhouette rendered with deep midnight-violet shadow contrast',
+      'Glowing dual-color magenta & cyan eyes beneath his furrowed V-brows',
+      'Metallic chrome link chains, gold-beveled ICP plaque & twinkling stars',
     ],
-    recommendedAnim: 'idle',
+    recommendedAnim: 'float',
     rig: {
       id: 'spirit-carnival-of-carnage',
       label: 'Carnival of Carnage (Style 4)',
@@ -545,148 +565,94 @@ export const CARNIVAL_STYLE_OPTIONS: StylizedCardOption[] = [
       auraColor: '#c026d3',
       parts: [
         {
-          id: 'leftLeg',
-          zIndex: 2,
-          pivotX: 48,
-          pivotY: 116,
+          id: 'backProp',
+          zIndex: 1,
+          pivotX: 60,
+          pivotY: 56,
           svgPaths: `
-            <ellipse cx="47" cy="122" rx="10" ry="6.5" fill="#2e1938" stroke="#110817" stroke-width="3" />
+            <polygon data-twinkle="true" points="16,20 18.5,25 23.5,27 18.5,29 16,34 13.5,29 8.5,27 13.5,25" fill="#fde047" stroke="#140a1d" stroke-width="1.8" stroke-linejoin="round" />
+            <polygon data-twinkle="true" points="104,20 106.5,25 111.5,27 106.5,29 104,34 101.5,29 96.5,27 101.5,25" fill="#5ce8ff" stroke="#140a1d" stroke-width="1.8" stroke-linejoin="round" />
           `,
         },
         {
-          id: 'rightLeg',
-          zIndex: 2,
-          pivotX: 72,
-          pivotY: 116,
-          svgPaths: `
-            <ellipse cx="73" cy="122" rx="10" ry="6.5" fill="#2e1938" stroke="#110817" stroke-width="3" />
-          `,
-        },
-        {
-          // Stitched Twilight Town patchwork apron/tunic
           id: 'torso',
           zIndex: 4,
           pivotX: 60,
           pivotY: 96,
           svgPaths: `
             <defs>
-              <radialGradient id="coc4-mag" cx="35%" cy="30%" r="75%">
-                <stop offset="0%" stop-color="#f472b6" />
-                <stop offset="55%" stop-color="#db2777" />
-                <stop offset="100%" stop-color="#701040" />
+              <linearGradient id="coc4-mag" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#ff52b3" />
+                <stop offset="50%" stop-color="#c9026b" />
+                <stop offset="100%" stop-color="#4e0430" />
+              </linearGradient>
+              <linearGradient id="coc4-cyn" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#5eeeff" />
+                <stop offset="50%" stop-color="#0085a8" />
+                <stop offset="100%" stop-color="#062e45" />
+              </linearGradient>
+              <radialGradient id="coc4-face-mag" cx="35%" cy="32%" r="72%">
+                <stop offset="0%" stop-color="#e11d85" />
+                <stop offset="62%" stop-color="#7c0a4a" />
+                <stop offset="100%" stop-color="#25092d" />
               </radialGradient>
-              <radialGradient id="coc4-cyn" cx="35%" cy="30%" r="75%">
-                <stop offset="0%" stop-color="#67e8f9" />
-                <stop offset="55%" stop-color="#0891b2" />
-                <stop offset="100%" stop-color="#0e475c" />
-              </radialGradient>
-              <radialGradient id="coc4-void" cx="50%" cy="40%" r="65%">
-                <stop offset="0%" stop-color="#271738" />
-                <stop offset="100%" stop-color="#0d0614" />
-              </radialGradient>
+              <linearGradient id="coc4-face-cyn" x1="10%" y1="0%" x2="90%" y2="100%">
+                <stop offset="0%" stop-color="#22d3ee" />
+                <stop offset="58%" stop-color="#086d8a" />
+                <stop offset="100%" stop-color="#131a3a" />
+              </linearGradient>
+              <linearGradient id="coc4-chrome" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#ffffff" />
+                <stop offset="50%" stop-color="#cbd5e1" />
+                <stop offset="100%" stop-color="#475569" />
+              </linearGradient>
+              <linearGradient id="coc4-gold" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#fef08a" />
+                <stop offset="55%" stop-color="#f59e0b" />
+                <stop offset="100%" stop-color="#92400e" />
+              </linearGradient>
             </defs>
-            <path d="M35 80 Q60 76 85 80 L90 116 Q60 123 30 116 Z" fill="url(#coc4-void)" stroke="#110817" stroke-width="3.2" stroke-linejoin="round" />
-            <!-- Patchwork split cloth overlay -->
-            <path d="M36 82 L60 82 L60 118 Q44 119 32 114 Z" fill="url(#coc4-mag)" stroke="#110817" stroke-width="2.4" />
-            <path d="M60 82 L84 82 L88 114 Q76 119 60 118 Z" fill="url(#coc4-cyn)" stroke="#110817" stroke-width="2.4" />
-            <!-- Stitched center seam -->
-            <line x1="60" y1="82" x2="60" y2="118" stroke="#110817" stroke-width="2.4" />
-            <path d="M56 88 L64 88 M56 95 L64 95 M56 112 L64 112" stroke="#110817" stroke-width="2" stroke-linecap="round" />
-            <!-- Sewn cloth ICP patch -->
-            <rect x="44" y="96" width="32" height="16" rx="4" fill="#f1f5f9" stroke="#110817" stroke-width="2.4" />
-            <path d="M47 94 L47 98 M73 94 L73 98 M47 110 L47 114 M73 110 L73 114" stroke="#110817" stroke-width="1.8" stroke-linecap="round" />
-            <text x="60" y="107.8" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="900" font-size="11" fill="#110817">ICP</text>
+            ${buildCleanTtydCocTorso('coc4', { chromeChains: true, goldPlaqueBorder: true })}
           `,
         },
         {
-          id: 'leftArm',
-          zIndex: 5,
-          pivotX: 35,
-          pivotY: 88,
-          svgPaths: `
-            <path d="M35 84 Q20 92 22 104 Q28 109 34 102 Q37 96 36 88 Z" fill="url(#coc4-cyn)" stroke="#110817" stroke-width="3" stroke-linejoin="round" />
-          `,
-        },
-        {
-          id: 'rightArm',
-          zIndex: 5,
-          pivotX: 85,
-          pivotY: 88,
-          svgPaths: `
-            <path d="M85 84 Q100 92 98 104 Q92 109 86 102 Q83 96 84 88 Z" fill="url(#coc4-mag)" stroke="#110817" stroke-width="3" stroke-linejoin="round" />
-          `,
-        },
-        {
-          // Rounded plush Twilight hood + stitched jester horns + shadowy upper face
           id: 'head',
           zIndex: 7,
           pivotX: 60,
-          pivotY: 58,
-          svgPaths: `
-            <!-- Stitched droopy horns -->
-            <path d="M55 34 C41 16 17 20 17 38 C17 45 27 48 33 41 C38 35 43 38 46 44 Z" fill="url(#coc4-mag)" stroke="#110817" stroke-width="3.2" stroke-linejoin="round" />
-            <path d="M27 28 L31 34 M36 25 L38 31" stroke="#110817" stroke-width="1.8" stroke-linecap="round" />
-            <circle cx="17" cy="43" r="5" fill="#fde047" stroke="#110817" stroke-width="2.4" />
-            <path d="M65 34 C79 16 103 20 103 38 C103 45 93 48 87 41 C82 35 77 38 74 44 Z" fill="url(#coc4-cyn)" stroke="#110817" stroke-width="3.2" stroke-linejoin="round" />
-            <path d="M93 28 L89 34 M84 25 L82 31" stroke="#110817" stroke-width="1.8" stroke-linecap="round" />
-            <circle cx="103" cy="43" r="5" fill="#fde047" stroke="#110817" stroke-width="2.4" />
-            <!-- Plump Eve-style dark plush head with stitched pale lower muzzle -->
-            <ellipse cx="60" cy="59" rx="28" ry="25" fill="url(#coc4-void)" stroke="#110817" stroke-width="3.4" />
-            <path d="M35 61 Q47 54 60 60 Q73 54 85 61 Q82 82 60 83 Q38 82 35 61 Z" fill="#dff8f9" stroke="#110817" stroke-width="2.8" stroke-linejoin="round" />
-            <!-- Split blush tint & vertical center doll stitch -->
-            <path d="M36 62 Q47 56 60 61 L60 82 Q40 81 36 62 Z" fill="#f9a8d4" opacity="0.35" />
-            <line x1="60" y1="60" x2="60" y2="83" stroke="#110817" stroke-width="2.2" />
-            <path d="M56 76 L64 76 M57 80 L63 80" stroke="#110817" stroke-width="1.9" stroke-linecap="round" />
-          `,
+          pivotY: 62,
+          svgPaths: buildCleanTtydCocHead('coc4', 3.4, false),
         },
         {
-          // Glowing Twilight Town yellow/gold round eyes + stitched red grin
           id: 'faceNeutral',
           zIndex: 8,
           pivotX: 60,
-          pivotY: 58,
-          svgPaths: `
-            <circle cx="48.5" cy="49.5" r="5" fill="#fde047" stroke="#110817" stroke-width="2" />
-            <circle cx="71.5" cy="49.5" r="5" fill="#fde047" stroke="#110817" stroke-width="2" />
-            <circle cx="47.2" cy="47.9" r="1.5" fill="#ffffff" />
-            <circle cx="70.2" cy="47.9" r="1.5" fill="#ffffff" />
-            <!-- Small stitched button clown nose -->
-            <circle cx="60" cy="60.5" r="3.4" fill="#f0027f" stroke="#110817" stroke-width="2" />
-            <path d="M47 68.5 Q60 76.5 73 68.5" fill="none" stroke="#110817" stroke-width="3" stroke-linecap="round" />
-            <path d="M51 67.5 L51 72.5 M69 67.5 L69 72.5" stroke="#110817" stroke-width="2" stroke-linecap="round" />
-          `,
+          pivotY: 62,
+          svgPaths: buildCleanTtydCocFace('coc4', false, { glowEyes: true }),
         },
         {
           id: 'faceTalk',
           zIndex: 8,
           pivotX: 60,
-          pivotY: 58,
-          svgPaths: `
-            <path d="M44 49.5 Q48.5 44.5 53 49.5" fill="none" stroke="#fde047" stroke-width="3.2" stroke-linecap="round" />
-            <path d="M67 49.5 Q71.5 44.5 76 49.5" fill="none" stroke="#fde047" stroke-width="3.2" stroke-linecap="round" />
-            <circle cx="60" cy="60" r="3.4" fill="#f0027f" stroke="#110817" stroke-width="2" />
-            <path d="M49 67.5 Q60 80 71 67.5 Q60 69.5 49 67.5 Z" fill="#110817" stroke="#110817" stroke-width="2.2" stroke-linejoin="round" />
-            <ellipse cx="60" cy="73.5" rx="5.5" ry="2.6" fill="#f43f5e" />
-          `,
+          pivotY: 62,
+          svgPaths: buildCleanTtydCocFace('coc4', true, { glowEyes: true }),
         },
       ],
     },
   },
 
   // =========================================================================
-  // OPTION 5: TTYD GLITZ PIT SHOWSTOPPER
-  // Inspired by Grubba, Wonky, and Dazzle
+  // OPTION 5: TTYD MIDWAY BOSS COLLAR (Authentic CoC + Harlequin Mantle)
   // =========================================================================
   {
-    id: 'coc-style-5-showstopper',
+    id: 'coc-style-5-boss-mantle',
     optionNumber: 5,
-    title: 'Glitz Pit Showstopper',
-    archetype: 'Loud Midway Promoter',
-    styleInspiration: 'Grubba · Wonky · Dazzle',
+    title: 'TTYD Midway Boss Mantle',
+    archetype: 'Flared Jester Collar',
+    styleInspiration: 'Grubba · Koops · Wonky · Mario',
     highlights: [
-      'Broad theatrical cartoon jaw with big segmented glossy teeth grin',
-      'Flashy spiked star-crown jester hood & diamond carnival shades',
-      'Heavy gold-link bling ICP chain & big gesturing 4-finger showman hands',
+      'Authentic CoC head, curls & split ICP plaque framed by a flared harlequin collar',
+      'Wider glossy TTYD cartoon eyes & extra-bold 3.6px comic-ink outlines',
+      'Heavier heroic presence built to match Juggalo Soul, Violent J & boss battles',
     ],
     recommendedAnim: 'idle',
     rig: {
@@ -694,143 +660,141 @@ export const CARNIVAL_STYLE_OPTIONS: StylizedCardOption[] = [
       label: 'Carnival of Carnage (Style 5)',
       category: 'spirit',
       viewBox: '0 0 120 140',
-      strokeWidth: 3.3,
+      strokeWidth: 3.6,
       stickerBorderWidth: 3.0,
       auraColor: '#fbbf24',
       parts: [
         {
-          // Broad showman tux torso + heavy gold chain + ICP plaque
-          id: 'torso',
-          zIndex: 4,
+          // Flared split magenta/cyan jester collar & shadowed cape mantle behind chains
+          id: 'backProp',
+          zIndex: 2,
           pivotX: 60,
-          pivotY: 100,
+          pivotY: 94,
           svgPaths: `
             <defs>
               <linearGradient id="coc5-mag" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#ff5ab3" />
-                <stop offset="55%" stop-color="#f0027f" />
-                <stop offset="100%" stop-color="#8b0349" />
+                <stop offset="0%" stop-color="#ff78ca" />
+                <stop offset="48%" stop-color="#f0027f" />
+                <stop offset="100%" stop-color="#960452" />
               </linearGradient>
               <linearGradient id="coc5-cyn" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#67e8f9" />
-                <stop offset="55%" stop-color="#00a0c6" />
-                <stop offset="100%" stop-color="#045269" />
+                <stop offset="0%" stop-color="#7ef4ff" />
+                <stop offset="48%" stop-color="#00a8cf" />
+                <stop offset="100%" stop-color="#045973" />
               </linearGradient>
-              <linearGradient id="coc5-gold" x1="0%" y1="0%" x2="0%" y2="100%">
+              <radialGradient id="coc5-face-mag" cx="38%" cy="28%" r="70%">
+                <stop offset="0%" stop-color="#ff8dd4" />
+                <stop offset="56%" stop-color="#f0027f" />
+                <stop offset="100%" stop-color="#9c0456" />
+              </radialGradient>
+              <linearGradient id="coc5-face-cyn" x1="15%" y1="10%" x2="85%" y2="100%">
+                <stop offset="0%" stop-color="#6df0ff" />
+                <stop offset="54%" stop-color="#00a5cc" />
+                <stop offset="100%" stop-color="#05627d" />
+              </linearGradient>
+              <linearGradient id="coc5-mantle" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#2a1242" />
+                <stop offset="100%" stop-color="#11071e" />
+              </linearGradient>
+              <radialGradient id="coc5-gold" cx="35%" cy="30%" r="70%">
                 <stop offset="0%" stop-color="#fef08a" />
-                <stop offset="55%" stop-color="#f59e0b" />
+                <stop offset="65%" stop-color="#f59e0b" />
                 <stop offset="100%" stop-color="#b45309" />
-              </linearGradient>
-              <radialGradient id="coc5-face" cx="42%" cy="32%" r="68%">
-                <stop offset="0%" stop-color="#ffffff" />
-                <stop offset="78%" stop-color="#efeaf6" />
-                <stop offset="100%" stop-color="#cabfe0" />
               </radialGradient>
             </defs>
-            <!-- Broad harlequin jacket -->
-            <path d="M29 82 L91 82 L84 123 Q60 129 36 123 Z" fill="url(#coc5-cyn)" stroke="#1b0f24" stroke-width="3.2" stroke-linejoin="round" />
-            <path d="M29 82 L60 82 L60 126 Q47 126 36 123 Z" fill="url(#coc5-mag)" stroke="none" />
-            <path d="M29 82 L91 82 L84 123 Q60 129 36 123 Z" fill="none" stroke="#1b0f24" stroke-width="3.2" stroke-linejoin="round" />
-            <!-- Tux lapels -->
-            <polygon points="41,82 55,98 46,102 35,88" fill="#180c24" stroke="#1b0f24" stroke-width="2.2" stroke-linejoin="round" />
-            <polygon points="79,82 65,98 74,102 85,88" fill="#180c24" stroke="#1b0f24" stroke-width="2.2" stroke-linejoin="round" />
-            <!-- Heavy gold bling chain -->
-            <path d="M41 85 Q60 105 79 85" fill="none" stroke="#1b0f24" stroke-width="6.2" stroke-linecap="round" />
-            <path d="M41 85 Q60 105 79 85" fill="none" stroke="url(#coc5-gold)" stroke-width="3.2" stroke-dasharray="4 2.8" stroke-linecap="round" />
-            <!-- Gold-framed ICP medallion -->
-            <rect x="42" y="99" width="36" height="19" rx="4" fill="url(#coc5-gold)" stroke="#1b0f24" stroke-width="2.8" />
-            <rect x="45.5" y="102.5" width="29" height="12" rx="2" fill="#180c24" />
-            <text x="60" y="112" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="900" font-size="11" fill="#ffffff">ICP</text>
+            <path d="M22 88 L42 78 L60 90 L78 78 L98 88 L88 108 L60 116 L32 108 Z" fill="url(#coc5-mantle)" stroke="#140a1d" stroke-width="3.4" stroke-linejoin="round" />
+            <!-- Left Flared Magenta Jester Collar Points -->
+            <path d="M60 88 L41 79 L21 89 L32 102 L46 95 L56 105 Z" fill="url(#coc5-mag)" stroke="#140a1d" stroke-width="3.2" stroke-linejoin="round" />
+            <!-- Right Flared Cyan Jester Collar Points -->
+            <path d="M60 88 L79 79 L99 89 L88 102 L74 95 L64 105 Z" fill="url(#coc5-cyn)" stroke="#140a1d" stroke-width="3.2" stroke-linejoin="round" />
+            <!-- Collar Tip Bells -->
+            <circle cx="21" cy="90" r="4.2" fill="url(#coc5-gold)" stroke="#140a1d" stroke-width="2.2" />
+            <circle cx="99" cy="90" r="4.2" fill="url(#coc5-gold)" stroke="#140a1d" stroke-width="2.2" />
           `,
         },
         {
-          // Big expressive gesturing showman left hand
-          id: 'leftArm',
-          zIndex: 6,
-          pivotX: 30,
-          pivotY: 94,
-          svgPaths: `
-            <path d="M31 87 C22 83 14 87 13 94 C12 100 18 106 26 105 C32 104 35 98 34 91 Z" fill="#ffffff" stroke="#1b0f24" stroke-width="3" stroke-linejoin="round" />
-            <path d="M16 93 L22 95 M16 98 L23 99" stroke="#1b0f24" stroke-width="2" stroke-linecap="round" />
-          `,
+          id: 'torso',
+          zIndex: 4,
+          pivotX: 60,
+          pivotY: 98,
+          svgPaths: buildCleanTtydCocTorso('coc5', { chunky: true }),
         },
         {
-          // Big expressive gesturing showman right hand
-          id: 'rightArm',
-          zIndex: 6,
-          pivotX: 90,
-          pivotY: 94,
-          svgPaths: `
-            <path d="M89 87 C98 83 106 87 107 94 C108 100 102 106 94 105 C88 104 85 98 86 91 Z" fill="#ffffff" stroke="#1b0f24" stroke-width="3" stroke-linejoin="round" />
-            <path d="M104 93 L98 95 M104 98 L97 99" stroke="#1b0f24" stroke-width="2" stroke-linecap="round" />
-          `,
-        },
-        {
-          // Dramatic swept jester crown + bold angular showman head
+          // Chunkier wide-swept jester horns + fuller TTYD curls + authentic narrow chin
           id: 'head',
           zIndex: 7,
           pivotX: 60,
-          pivotY: 56,
+          pivotY: 58,
           svgPaths: `
-            <!-- Swept sharp jester horns with floating star charms (Dazzle nod) -->
-            <path d="M58 34 L36 12 Q16 14 13 33 Q24 38 35 32 L45 43 Z" fill="url(#coc5-mag)" stroke="#1b0f24" stroke-width="3.2" stroke-linejoin="round" />
-            <polygon points="15,38 18,44 24,44 19,48 21,54 15,50 9,54 11,48 6,44 12,44" fill="url(#coc5-gold)" stroke="#1b0f24" stroke-width="2.2" stroke-linejoin="round" />
-            <path d="M62 34 L84 12 Q104 14 107 33 Q96 38 85 32 L75 43 Z" fill="url(#coc5-cyn)" stroke="#1b0f24" stroke-width="3.2" stroke-linejoin="round" />
-            <polygon points="105,38 108,44 114,44 109,48 111,54 105,50 99,54 101,48 96,44 102,44" fill="url(#coc5-gold)" stroke="#1b0f24" stroke-width="2.2" stroke-linejoin="round" />
-            <!-- Broad expressive Grubba/Wonky silhouette head -->
-            <path d="M32 58 C32 37 44 31 60 31 C76 31 88 37 88 58 C88 76 76 85 60 85 C44 85 32 76 32 58 Z" fill="url(#coc5-face)" stroke="#1b0f24" stroke-width="3.2" />
-            <!-- Split crown visor -->
-            <path d="M33 44 Q46 34 60 38 L60 30 Q45 27 33 38 Z" fill="url(#coc5-mag)" stroke="#1b0f24" stroke-width="2.6" stroke-linejoin="round" />
-            <path d="M87 44 Q74 34 60 38 L60 30 Q75 27 87 38 Z" fill="url(#coc5-cyn)" stroke="#1b0f24" stroke-width="2.6" stroke-linejoin="round" />
+            <g transform="translate(-3.6 -3) scale(1.06 1.04)">
+              <!-- Extra-Plump Swept Jester Horns -->
+              <path d="M58 21 C43 3 20 7 18 27 C17 34 22 40 20 45 L28 47 C32 39 36 32 42 30 C44 34 43 41 42 47 L59 44 Z" fill="url(#coc5-mag)" stroke="#140a1d" stroke-width="3.6" stroke-linejoin="round" />
+              <path d="M62 21 C77 3 100 7 102 27 C103 34 98 40 100 45 L92 47 C88 39 84 32 78 30 C76 34 77 41 78 47 L61 44 Z" fill="url(#coc5-cyn)" stroke="#140a1d" stroke-width="3.6" stroke-linejoin="round" />
+              <path d="M26 22 C31 12 45 11 53 18" fill="none" stroke="#ffaadf" stroke-width="2.8" stroke-linecap="round" opacity="0.78" />
+              <path d="M94 22 C89 12 75 11 67 18" fill="none" stroke="#a8f8ff" stroke-width="2.8" stroke-linecap="round" opacity="0.78" />
+              <!-- Gold-Rimmed Split Bells -->
+              <circle cx="21" cy="47" r="6.8" fill="url(#coc5-cyn)" stroke="#140a1d" stroke-width="3.2" />
+              <circle cx="19" cy="45" r="2" fill="#ffffff" opacity="0.82" />
+              <circle cx="99" cy="47" r="6.8" fill="url(#coc5-mag)" stroke="#140a1d" stroke-width="3.2" />
+              <circle cx="97" cy="45" r="2" fill="#ffffff" opacity="0.82" />
+              <!-- Plump Cloud Curls -->
+              <path d="M41 49 C32 45 23 50 24 58 C18 62 20 71 27 73 C26 80 36 83 43 78 Z" fill="url(#coc5-mag)" stroke="#140a1d" stroke-width="3.5" stroke-linejoin="round" />
+              <path d="M79 49 C88 45 97 50 96 58 C102 62 100 71 93 73 C94 80 84 83 77 78 Z" fill="url(#coc5-cyn)" stroke="#140a1d" stroke-width="3.5" stroke-linejoin="round" />
+              <!-- Bold Sculpted CoC Head & Pointed Chin -->
+              <path d="M38 46 C42 36 78 36 82 46 C86 55 83 68 76 77 C71 84 65 92 60 93 C55 92 49 84 44 77 C37 68 34 55 38 46 Z" fill="url(#coc5-face-mag)" stroke="#140a1d" stroke-width="3.6" stroke-linejoin="round" />
+              <path d="M60 39 C70 39 77 41 81 47 C84 55 81 67 75 75 C70 82 65 89 60 91 C57 88 55 84 54 81 C62 81 70 77 73 68 C75 61 71 55 62 56 Z" fill="url(#coc5-face-cyn)" stroke="none" />
+              <path d="M40 58 C42 66 46 73 53 79 C55 83 57 88 60 91 C55 90 50 83 45 76 C40 69 38 63 40 58 Z" fill="url(#coc5-face-cyn)" stroke="none" opacity="0.88" />
+              <!-- Chunky Cap Brow Band -->
+              <path d="M38 46 Q49 38 60 43 Q71 38 82 46" fill="none" stroke="#140a1d" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
+            </g>
           `,
         },
         {
-          // Sharp showman eyes + big Wonky-style grinning teeth bar
+          // Wider Expressive TTYD Boss Eyes + Authentic Furrowed V-Brows & Fanged Grin
           id: 'faceNeutral',
           zIndex: 8,
           pivotX: 60,
-          pivotY: 56,
+          pivotY: 58,
           svgPaths: `
-            <!-- Vertical pointed clown diamond paint + expressive Grubba/Wonky eyes -->
-            <polygon points="47,42 54.5,53.5 47,64.5 39.5,53.5" fill="url(#coc5-mag)" stroke="#1b0f24" stroke-width="1.8" stroke-linejoin="round" />
-            <polygon points="73,42 80.5,53.5 73,64.5 65.5,53.5" fill="url(#coc5-cyn)" stroke="#1b0f24" stroke-width="1.8" stroke-linejoin="round" />
-            <ellipse cx="47.5" cy="53.5" rx="4.5" ry="5.5" fill="#ffffff" stroke="#1b0f24" stroke-width="2.2" />
-            <ellipse cx="72.5" cy="53.5" rx="4.5" ry="5.5" fill="#ffffff" stroke="#1b0f24" stroke-width="2.2" />
-            <circle cx="48.4" cy="54" r="2.4" fill="#1b0f24" />
-            <circle cx="71.6" cy="54" r="2.4" fill="#1b0f24" />
-            <circle cx="47.6" cy="52.6" r="0.95" fill="#ffffff" />
-            <circle cx="70.8" cy="52.6" r="0.95" fill="#ffffff" />
-            <!-- Confident showman eyebrows -->
-            <path d="M39 46.5 L55 50" stroke="#1b0f24" stroke-width="3.2" stroke-linecap="round" />
-            <path d="M81 46.5 L65 50" stroke="#1b0f24" stroke-width="3.2" stroke-linecap="round" />
-            <!-- Big glossy clown nose -->
-            <ellipse cx="60" cy="60.5" rx="5.5" ry="4" fill="url(#coc5-mag)" stroke="#1b0f24" stroke-width="2.4" />
-            <circle cx="58.2" cy="59.3" r="1.2" fill="#ffffff" opacity="0.85" />
-            <!-- Wide segmented Wonky/Grubba cartoon grin -->
-            <path d="M39 68 Q60 80 81 68 Q78 79 60 80 Q42 79 39 68 Z" fill="#ffffff" stroke="#1b0f24" stroke-width="2.8" stroke-linejoin="round" />
-            <line x1="49" y1="71" x2="49" y2="78" stroke="#1b0f24" stroke-width="2" />
-            <line x1="56" y1="73" x2="56" y2="79.5" stroke="#1b0f24" stroke-width="2" />
-            <line x1="64" y1="73" x2="64" y2="79.5" stroke="#1b0f24" stroke-width="2" />
-            <line x1="71" y1="71" x2="71" y2="78" stroke="#1b0f24" stroke-width="2" />
+            <g transform="translate(-3.6 -3) scale(1.06 1.04)">
+              <ellipse cx="50" cy="58.5" rx="5.4" ry="4.4" fill="#ffffff" stroke="#140a1d" stroke-width="2.6" />
+              <ellipse cx="70" cy="58.5" rx="5.4" ry="4.4" fill="#ffffff" stroke="#140a1d" stroke-width="2.6" />
+              <circle cx="51.4" cy="59" r="2.2" fill="#140a1d" />
+              <circle cx="68.6" cy="59" r="2.2" fill="#140a1d" />
+              <circle cx="50.6" cy="57.7" r="0.9" fill="#ffffff" />
+              <circle cx="67.8" cy="57.7" r="0.9" fill="#ffffff" />
+              <!-- Heavy Furrowed V-Brows Over Eyes -->
+              <path d="M41 51 C46 46 53 49 58.5 57.5 L54.5 59.5 C49.5 54 46 53 42.5 55.5 Z" fill="#140a1d" stroke="#140a1d" stroke-width="1.2" stroke-linejoin="round" />
+              <path d="M79 51 C74 46 67 49 61.5 57.5 L65.5 59.5 C70.5 54 74 53 77.5 55.5 Z" fill="#140a1d" stroke="#140a1d" stroke-width="1.2" stroke-linejoin="round" />
+              <path d="M58 63.5 L60 67.2 L62 63.5" fill="none" stroke="#140a1d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+              <!-- Bold Fanged Cyan Grin -->
+              <path d="M46.5 71.5 Q60 77.5 73.5 71.5 Q70.5 82.5 60 83 Q49.5 82.5 46.5 71.5 Z" fill="#140a1d" stroke="#140a1d" stroke-width="2.2" stroke-linejoin="round" />
+              <path d="M49 73 L53 78.2 L56.5 75.2 L60 79.2 L63.5 75.2 L67 78.2 L71 73 L68.2 80 Q60 82 51.8 80 Z" fill="url(#coc5-cyn)" stroke="#140a1d" stroke-width="1.1" stroke-linejoin="round" />
+            </g>
           `,
         },
         {
           id: 'faceTalk',
           zIndex: 8,
           pivotX: 60,
-          pivotY: 56,
+          pivotY: 58,
           svgPaths: `
-            <polygon points="47,41 54.5,52.5 47,63.5 39.5,52.5" fill="url(#coc5-mag)" stroke="#1b0f24" stroke-width="1.8" stroke-linejoin="round" />
-            <polygon points="73,41 80.5,52.5 73,63.5 65.5,52.5" fill="url(#coc5-cyn)" stroke="#1b0f24" stroke-width="1.8" stroke-linejoin="round" />
-            <ellipse cx="47.5" cy="52.5" rx="4.5" ry="5.5" fill="#ffffff" stroke="#1b0f24" stroke-width="2.2" />
-            <ellipse cx="72.5" cy="52.5" rx="4.5" ry="5.5" fill="#ffffff" stroke="#1b0f24" stroke-width="2.2" />
-            <circle cx="48.4" cy="53" r="2.4" fill="#1b0f24" />
-            <circle cx="71.6" cy="53" r="2.4" fill="#1b0f24" />
-            <path d="M39 45 L55 48.5" stroke="#1b0f24" stroke-width="3.2" stroke-linecap="round" />
-            <path d="M81 45 L65 48.5" stroke="#1b0f24" stroke-width="3.2" stroke-linecap="round" />
-            <ellipse cx="60" cy="59.5" rx="5.5" ry="4" fill="url(#coc5-mag)" stroke="#1b0f24" stroke-width="2.4" />
-            <path d="M40 67 Q60 84 80 67 Q75 82 60 82 Q45 82 40 67 Z" fill="#991b1b" stroke="#1b0f24" stroke-width="2.8" stroke-linejoin="round" />
-            <path d="M44 68.5 Q60 73 76 68.5 L74 72.5 Q60 76 46 72.5 Z" fill="#ffffff" stroke="#1b0f24" stroke-width="1.6" />
+            <g transform="translate(-3.6 -3) scale(1.06 1.04)">
+              <g transform="translate(0 -1.5)">
+                <ellipse cx="50" cy="58.5" rx="5.4" ry="4.4" fill="#ffffff" stroke="#140a1d" stroke-width="2.6" />
+                <ellipse cx="70" cy="58.5" rx="5.4" ry="4.4" fill="#ffffff" stroke="#140a1d" stroke-width="2.6" />
+                <circle cx="51.4" cy="59" r="2.2" fill="#140a1d" />
+                <circle cx="68.6" cy="59" r="2.2" fill="#140a1d" />
+                <circle cx="50.6" cy="57.7" r="0.9" fill="#ffffff" />
+                <circle cx="67.8" cy="57.7" r="0.9" fill="#ffffff" />
+                <path d="M41 51 C46 46 53 49 58.5 57.5 L54.5 59.5 C49.5 54 46 53 42.5 55.5 Z" fill="#140a1d" stroke="#140a1d" stroke-width="1.2" stroke-linejoin="round" />
+                <path d="M79 51 C74 46 67 49 61.5 57.5 L65.5 59.5 C70.5 54 74 53 77.5 55.5 Z" fill="#140a1d" stroke="#140a1d" stroke-width="1.2" stroke-linejoin="round" />
+              </g>
+              <path d="M58 63 L60 66.7 L62 63" fill="none" stroke="#140a1d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M47 71.5 Q60 76 73 71.5 Q70 86.5 60 87.5 Q50 86.5 47 71.5 Z" fill="#140a1d" stroke="#140a1d" stroke-width="2.2" stroke-linejoin="round" />
+              <path d="M49.5 72.8 L53 78 L56.5 74.2 L60 77.8 L63.5 74.2 L67 78 L70.5 72.8 Q60 75.5 49.5 72.8 Z" fill="url(#coc5-cyn)" stroke="#140a1d" stroke-width="1.1" stroke-linejoin="round" />
+              <path d="M52.5 82.5 L56 80 L60 82.5 L64 80 L67.5 82.5 Q60 86 52.5 82.5 Z" fill="url(#coc5-cyn)" stroke="#140a1d" stroke-width="1.1" stroke-linejoin="round" />
+            </g>
           `,
         },
       ],
